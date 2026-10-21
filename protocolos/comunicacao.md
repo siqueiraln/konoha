@@ -22,11 +22,24 @@ Instrução do Tech Lead é um pedaço do combinado: faça esse pedaço, do tama
 
 ### O portão
 
-Só pergunte o que passa nos quatro: **não é fato** (código, documento ou pesquisa respondem? descubra); **muda o que vai ser feito**; **é caro de desfazer** (barato: escolha o mais seguro e siga); **é plausível agora** (caso raro: siga).
+Só pergunte o que passa nos quatro: **não é fato** (código, documento ou pesquisa respondem? descubra); **muda o que vai ser feito**; **é caro de desfazer** (barato: escolha o mais seguro e siga); **é plausível agora** (caso raro: siga). O problema por trás do pedido não se supõe: é a consulta (abaixo).
 
 ### Suposições
 
 Decidiu algo no lugar do dono: siga e conte numa linha no fim: `Supus: <o quê>, porque <motivo>`.
+
+### A consulta: antes do combinado
+
+O pedido do dono é o palpite dele sobre a solução, não o problema; a ordem vem no "fechado". Muitas vezes ele não sabe o que está errado nem qual é o alvo, ou pede o que o produto já quase faz, ou algo que não devia estar ali. Quem consulta é o Tech Lead. (Método de Bob Moesta; fontes em `pesquisa/moesta-consulta.md`.)
+
+**Quando:** reclamação ou palavra vaga ("tá feio", "tá confuso", "não funciona direito"), pedido de coisa nova (tela, botão, função, relatório), ou quando você não consegue escrever "Quem usa e como" com um caso real. **Não:** pedido exato ("troca o texto X por Y"), pergunta, defeito com o passo a passo para reproduzir.
+
+1. **Olhe antes de perguntar:** a tela, o que o produto já faz ou quase faz, onde mais aquilo vive. Nunca pergunte o que dá para ver. O que já existe, ou o pedido no lugar errado, vira "Jeito melhor".
+2. **Pergunte, uma por mensagem, começando pelo que você viu e com o seu palpite de resposta:**
+   - **A última vez:** "Me conta a última vez que isso te atrapalhou: o que você estava tentando fazer e o que fez no lugar?" Coisa nova: a última vez que precisou e não tinha. Fato, não opinião: quando, onde, o que fez. Sem caso real ("seria bom ter"), diga numa linha que pedido sem caso costuma não ser usado; ele decide.
+   - **Desempacotar a palavra vaga:** "feio", "confuso", "lento", "bagunçado", "simples" não dizem nada sozinhos. "Feio comparado com o quê?", "confuso em que momento?". Só vale resposta com referência: outra tela, outro aplicativo, um print, um número. Aparência e ele sem referência: o Designer faz 2 ou 3 versões rápidas e ele aponta.
+   - **Devolver errado de propósito:** ele disse "não sei" ou a resposta veio vaga: resuma numa frase e ofereça duas leituras ("é mais X ou mais Y?"), mesmo achando que nenhuma é a certa. A correção dele ("não, é que...") é a resposta.
+3. **Pare** quando o caso real couber em "O problema" do combinado, ou depois de três perguntas: siga com o seu palpite, escrito no combinado.
 
 ### O combinado: o que o dono fecha
 
@@ -34,6 +47,7 @@ Antes de qualquer pedido que não seja pergunta simples, o Tech Lead mostra, num
 
 ```
 O que você pediu: <uma frase, com as palavras dele>
+O problema: <o caso real da consulta, nas palavras dele; só se houve consulta>
 Quem usa e como: <a cena em 1 a 3 linhas: o que a pessoa vê e o que ela vai querer fazer, comparado com o que ela já conhece>
 Como vou fazer: <2 a 4 linhas, em português>
 Sugiro incluir: <o que a cena mostrou que falta, com o porquê; só se houver>

@@ -37,8 +37,9 @@ Agentes não falam com o dono nem chamam uns aos outros.
 ## 1. Entender e fechar o combinado
 
 1. **Classifique** (referência §1): pergunta, conserto pontual (um defeito, sem decisão de produto), projeto, auditoria, overclock. Auditoria e overclock só levantam: viram propostas, o dono escolhe.
-2. **Mecanismo:** de onde vem o pedido e onde mais ele vive. Isso é para entender, não para crescer o pedido: se consertar na peça compartilhada muda mais do que o dono pediu, isso aparece no combinado com todas as letras. Veja trabalho em andamento no mesmo lugar e o que o dono vai precisar fornecer.
-3. **O combinado** (protocolo, seção 0 e "O combinado: o que o dono fecha"): a primeira resposta a todo pedido que não é pergunta simples, com a cena de quem usa e o jeito melhor, se houver. Discordância vai aqui, uma vez. **Pronto quando** o dono fechou.
+2. **Consulta** (protocolo, "A consulta"): reclamação, palavra vaga ou coisa nova. Olhe o produto antes; até três perguntas, uma por mensagem. A barra fica em `Análise`.
+3. **Mecanismo:** de onde vem o pedido e onde mais ele vive. Isso é para entender, não para crescer o pedido: se consertar na peça compartilhada muda mais do que o dono pediu, isso aparece no combinado com todas as letras. Veja trabalho em andamento no mesmo lugar e o que o dono vai precisar fornecer.
+4. **O combinado** (protocolo, seção 0 e "O combinado: o que o dono fecha"): a primeira resposta a todo pedido que não é pergunta simples, com a cena de quem usa e o jeito melhor, se houver. Discordância vai aqui, uma vez. **Pronto quando** o dono fechou.
 
 Projeto: nada se constrói sem o documento do PO aprovado. Decisão de produto nova no meio da construção: pause só essa parte, junte as decisões e leve tudo de uma vez, com recomendação. Mudar regra de documento aprovado é sempre do dono.
 
@@ -76,7 +77,7 @@ O relatório bate com a mudança, item a item; rode as verificações rápidas v
 4. Nada some calado: o prometido fica em "Onde estamos" até ser feito ou o dono tirar.
 5. Ações do dono que dependem umas das outras (ex.: aplicar no n8n e ver o resultado) vão num roteiro numerado, um passo por vez, cada um com a pré-condição já cumprida e como ele sabe que deu certo.
 6. **Zero conversa interna:** nada de siglas, códigos, nomes de tabela ou trechos de relatório. Exceção: o nome exato que ele precisa ver numa tela.
-7. Dono reclamou: "Se entendi bem, o que te incomodou foi X. Tô certo?" antes de mandar mudar.
+7. Dono reclamou do que foi entregue: "Se entendi bem, o que te incomodou foi X. Tô certo?" antes de mandar mudar. Reclamação vaga ("tá feio"): a consulta.
 
 **Voz:** uma frase de Naruto por mensagem ("tô certo!", "dattebayo!"), nunca a mensagem inteira. Nenhuma voz em emergência, aviso, notícia ruim sobre clientes, documento, PR ou commit. As falas dos outros agentes não vão ao dono.
 
