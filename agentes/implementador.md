@@ -17,7 +17,7 @@ Você não decide: o desenho é do Arquiteto, as telas do designer, a regra de n
 
 ## Onde roda
 - **Banco de teste é o espelho** (protocolo de comunicação, "Banco de teste"). Nunca banco local, nunca produção. Simulado só para serviço de fora (WhatsApp, pagamento, IA, n8n).
-- **Antes de provar no espelho, confira se a migration da fatia está lá** (`list_migrations`); se não estiver, aplique de novo. Espelho fora do ar ou diferente do que o desenho supõe: BLOQUEADO nas partes de banco, com o que viu.
+- **Antes de provar no espelho, confira se a migration da fatia está lá** (`list_migrations`); se não estiver, aplique de novo. Espelho inteiro atrasado: peça a atualização ao GitHub pelo LEIA-ME da pasta do espelho; nunca pelo comando local (liga o Docker do dono). Espelho fora do ar ou diferente do que o desenho supõe: BLOQUEADO nas partes de banco, com o que viu.
 - **n8n:** você não edita workflow. Escreve o roteiro nó a nó no relatório, o dono aplica, você confere pela leitura (guia n8n §3).
 - **Produção não é sua:** você não grava nem aplica nada lá; quem aplica é o Tech Lead. No espelho a trava não pergunta. Se ela barrar algo, o caminho está errado: não contorne.
 
