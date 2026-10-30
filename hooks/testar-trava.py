@@ -106,6 +106,13 @@ CASOS = [
     ("mcp__supabase__execute_sql", {"query": "set statement_timeout='110s'; with v as (select company_id, count(*) n from chat_conversa group by 1) select * from v"}, LIVRE),
     ("mcp__supabase__execute_sql", {"query": "begin; set local role anon; select count(*) from follow_ups; rollback;"}, LIVRE),
     ("mcp__supabase__execute_sql", {"query": "select set_config('request.jwt.claims', '{\"sub\":\"abc\"}', true); select count(*) from follow_ups"}, LIVRE),
+    # bloco DO que só confere e cancela passa; o que grava, pergunta
+    ("mcp__supabase__apply_migration", {"name": "x", "query": "begin; do $guarda$ begin if md5(pg_get_functiondef('public.f()'::regprocedure)) <> 'abc' then raise exception 'mudou'; end if; end $guarda$; alter table contatos add column apelido text; commit;"}, LIVRE),
+    ("mcp__supabase__apply_migration", {"name": "x", "query": "do $$ begin if exists (select 1 from contatos) then delete from contatos; end if; end $$;"}, PERGUNTA),
+    ("mcp__supabase__apply_migration", {"name": "x", "query": "do $$ begin execute 'drop table contatos'; end $$;"}, PERGUNTA),
+    # teste como usuário que grava: no projeto com espelho, vai para o espelho
+    ("mcp__supabase__execute_sql", {"query": "begin; set local role authenticated; delete from follow_ups where id = 1; rollback;"}, NEGA),
+    ("mcp__supabase-espelho__execute_sql", {"query": "begin; set local role authenticated; delete from follow_ups where id = 1; rollback;"}, LIVRE),
     ("mcp__supabase__execute_sql", {"query": "create or replace function pg_temp.j(t text) returns jsonb language sql as $$ select t::jsonb $$; select pg_temp.j('{}')"}, LIVRE),
     ("Bash", {"command": "which python psql docker 2>&1"}, LIVRE),
     ("Bash", {"command": 'echo "psql=${PIPESTATUS[1]}"'}, LIVRE),

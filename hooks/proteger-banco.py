@@ -103,6 +103,12 @@ FERRAMENTAS_SUPABASE_QUE_ALTERAM = re.compile(
     r"update_storage_config|create_storage_bucket|delete_storage_bucket)$"
 )
 
+# Prova de permissão fingindo ser usuário. Em projeto com espelho, isso é teste e não roda
+# na produção (30/10/2026: era a maior parte das perguntas ao dono, com o espelho desconectado).
+TESTE_COMO_USUARIO = re.compile(
+    r"\bset\s+(local\s+)?role\s+(authenticated|anon)\b|request\.jwt\.", re.IGNORECASE
+)
+
 # Ferramentas de banco: valem pelo nome da ação, venham do servidor que vierem.
 FERRAMENTAS_DE_BANCO = ("__execute_sql", "__apply_migration", "__deploy_edge_function")
 
@@ -290,6 +296,17 @@ def so_explain(sql: str) -> bool:
     )
 
 
+def do_so_confere(bruto: str, cwd: str) -> bool:
+    """Bloco DO que só lê e cancela com RAISE se algo não bate (guarda no começo da migration)."""
+    m = re.match(r"\s*do\s+(?:language\s+plpgsql\s+)?\$(\w*)\$(.*)\$\1\$\s*(?:language\s+plpgsql\s*)?$", bruto, re.S | re.I)
+    if not m:
+        return False
+    corpo = re.sub(r"\b(begin|end\s+if|end|if|then|elsif|else|declare|raise\s+(exception|notice)|not|exists|perform)\b", " ", m.group(2), flags=re.I)
+    corpo = re.sub(r"\b\w+\s+(text|int|integer|bigint|boolean|record|uuid)\s*;", " ", corpo, flags=re.I)
+    corpo = re.sub(r":=", " ", corpo)
+    return not sql_grava(corpo) and not traduzir.funcoes_chamadas_que_gravam(corpo, cwd)
+
+
 def mudanca_comum(sql: str, cwd: str) -> bool:
     """Só acrescenta ou ajusta, ou só apaga na empresa de teste? Então não precisa do dono."""
     empresa = (projeto.config(cwd).get("empresa_teste") or {}).get("id") or ""
@@ -300,6 +317,8 @@ def mudanca_comum(sql: str, cwd: str) -> bool:
             sessao = re.sub(padrao, " ", sessao, flags=re.IGNORECASE)
         limpo = traduzir._limpar(sessao)
         if not limpo:
+            continue
+        if do_so_confere(bruto, cwd):
             continue
         if re.match(r"(set|reset|do|call|copy|lock|execute|prepare|security label)\b", limpo):
             return False
@@ -337,6 +356,12 @@ def decidir(chamada: dict):
             if sql_grava(entrada.get("query", "")):
                 if mudanca_comum(entrada.get("query", ""), cwd):
                     return None
+                if projeto.config(cwd).get("banco_espelho") and TESTE_COMO_USUARIO.search(entrada.get("query", "")):
+                    return (
+                        "deny",
+                        "Teste fingindo ser usuário que grava vai no ESPELHO, não na produção. Se a conexão "
+                        "do espelho caiu, pare e avise o dono numa linha para reconectar; não teste na produção.",
+                    )
                 return ("ask", traduzir.resumo_migration(entrada.get("query", ""))[0])
             funcoes = traduzir.funcoes_chamadas_que_gravam(entrada.get("query", ""), cwd)
             if funcoes:

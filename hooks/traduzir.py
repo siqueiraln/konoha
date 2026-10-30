@@ -156,7 +156,15 @@ def _comando(s: str):
     if m := re.match(r"drop (?:materialized )?view " + IE + N, s):
         return f"⚠️ apaga a visão {_nome(m.group(1))}"
     if m := re.match(r"create policy " + N + r" on " + N + r"(.*)", s):
-        aberta = any(re.search(rf"\bto [^;]*\b{p}\b", m.group(3)) for p in PAPEIS_ABERTOS) or re.search(r"using \(\s*true\s*\)", m.group(3))
+        resto = m.group(3)
+        # Restritiva só fecha acesso. Permissiva abre para todos com "true" ou, para papel aberto, sem filtro.
+        aberta = not re.search(r"\bas restrictive\b", resto) and (
+            re.search(r"(using|with check) \(\s*true\s*\)", resto)
+            or (
+                any(re.search(rf"\bto [^;]*\b{p}\b", resto) for p in PAPEIS_ABERTOS)
+                and not re.search(r"\b(using|with check) \(", resto)
+            )
+        )
         texto = f"cria uma regra de acesso na tabela {_nome(m.group(2))}"
         return ("⚠️ " + texto + " que vale para qualquer um") if aberta else ("🔐 " + texto)
     if m := re.match(r"drop policy " + IE + N + r" on " + N, s):

@@ -106,6 +106,7 @@ A máquina do dono é uma só. Teste pelo caminho dos arquivos afetados; na conf
 Tudo que toca banco se muda e se prova no **espelho** (`banco_espelho` no `.claude/konoha.local.json`): a estrutura da produção, sem dado de cliente. Não se cria banco local. Projeto sem espelho: devolva BLOQUEADO ("sem banco de teste").
 
 - **Alvo pelo nome da ferramenta:** `mcp__<mcp do espelho>__` é espelho e passa sem perguntar; qualquer outra ferramenta do Supabase é produção.
+- **Conexão do espelho caiu** (ferramenta some, erro de login ou 401): pare e avise o dono numa linha para reconectar. Nunca troque pelo conector do aplicativo nem teste na produção; a trava barra teste fingindo ser usuário fora do espelho. As conexões usam uma chave fixa (`SUPABASE_TOKEN` no Windows, da conta do dono, que é membro das duas organizações), não login.
 - Toda mudança de banco passa pelo espelho antes da produção, com o mesmo conteúdo do arquivo do repositório.
 - Prova ao vivo com a tela apontada para o espelho, pelo comando do LEIA-ME da pasta do espelho. Nunca o comando de desenvolvimento puro com configuração de produção.
 - Teste escrito de banco: dentro de `begin` … `rollback`, como usuário comum (como dono do banco não prova permissão).
