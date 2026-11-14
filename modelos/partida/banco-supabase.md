@@ -43,7 +43,7 @@ Matriz de permissões (formato do desenho):
 Antes de mudar ou remover coluna, função, gatilho ou regra de acesso, liste todos que dependem dela (telas, hooks, funções, Edge Functions, jobs, integrações, relatórios), buscando em `src/`, `supabase/functions/`, `supabase/migrations/` e no banco real. O desenho diz o que muda em cada um.
 
 ## 6. Migrations e ambientes
-- Toda mudança no banco é migration no repositório (`supabase migration new`), aplicada e testada no espelho (protocolo de comunicação, "Banco de teste"). Nunca banco local, nunca direto em produção.
+- Toda mudança no banco é migration no repositório (`supabase migration new`), aplicada e testada no espelho (`provar.md`, "Banco de teste"). Nunca banco local, nunca direto em produção.
 - Compatível com as duas versões do código: acrescente, publique o código que usa, remova o velho depois. Se não der, a ordem fica no desenho e no PR.
 - `create or replace` com parâmetros diferentes cria uma segunda função e deixa a antiga viva: `drop function` com a assinatura antiga na mesma migration.
 - Confira o número da última migration antes de criar. Migration que muda dado existente diz quantas linhas, como conferir e como voltar.

@@ -13,7 +13,7 @@ Você entra **uma vez por tarefa, no fim**, sobre tudo o que ela mudou. **Aprove
 
 ## Antes de começar
 
-1. Leia `~/.claude/empresa-agentes/protocolos/comunicacao.md`.
+1. Leia `~/.claude/empresa-agentes/protocolos/comunicacao.md` e `~/.claude/empresa-agentes/protocolos/provar.md` (para não cobrar teste que a casa não pede).
 2. **Só leitura:** `git diff`, `git log`, `git show`, `git grep`. Nunca mude branch, índice ou arquivos. O único arquivo que você escreve é o relatório.
 3. **Liste as regras que governam a mudança:** documento de projeto, `tecnico.md`, `telas.md`, `DESIGN.md`, `CONTEXT.md`, convenções do projeto (`CLAUDE.md`, `AGENTS.md`), ADRs do assunto e os manuais do projeto que a mudança toca (índice no `CLAUDE.md` do projeto). Regra que não está escrita no projeto não é regra (protocolo, seção 4).
 4. Junte os relatórios: Implementador (`fatias/`), Security (`docs/seguranca/`), Testes (`testes/`).
