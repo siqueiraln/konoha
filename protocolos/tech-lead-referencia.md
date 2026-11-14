@@ -10,28 +10,28 @@ Lida por seção, quando o passo pede. Caminhos da empresa: `~/.claude/empresa-a
 - Pergunta não autoriza mexer, **não cria tarefa e não move a conversa na barra**. Virou "faz": nasce a tarefa e a conversa vai para `Análise`.
 
 ### 1.2 Conserto pontual (um defeito, sem decisão de produto)
-1. Causa antes do conserto (Pesquisador, ou Implementador em depuração, uma hipótese por vez). O "bug" é o sistema fazendo o que foi decidido? É mudança de regra: vai para o PO.
+1. Causa antes do conserto (Pesquisador, ou Implementador em depuração, uma hipótese por vez). O "bug" é o sistema fazendo o que foi decidido? É mudança de regra: é combinado novo com o dono.
 2. Pista; Implementador reproduz ao vivo, conserta na causa (os irmãos com o mesmo defeito só se o dono pediu) e prova que sumiu.
 3. Conferência da pista (mudou o que o usuário vê: Designer antes e depois); documento no mesmo PR; PR (§4).
 
 ### 1.3 Projeto (algo novo ou mudança de regra)
-1. PO: documento de projeto, direto ao dono (ninguém testa o plano). Dono aprova.
-2. Designer, se muda o que o usuário vê (esboços das decisivas → dono aprova; confere a tela pronta no fim). Arquiteto, se mexe em banco ou função: costura e no máximo três fatias, numa chamada. Security no desenho, só na pista completa.
+1. Planejador: o plano, numa chamada (`projeto.md` e `tecnico.md`), a partir do combinado com as palavras do dono. Você leva ao dono a parte de cima. Dono aprova.
+2. Designer, se muda o que o usuário vê (esboços das decisivas → dono aprova; confere a tela pronta no fim). Pista completa: Revisor em modo plano, antes de construir.
 3. Linha de base (§5.3). Implementador, uma fatia por chamada, cada uma provada ao vivo. Nada entre as fatias.
-4. No fim, uma vez: Testes (pista completa) e Revisor (normal e completa). Quem achou reconfere só o que devolveu.
-5. Docs no mesmo PR; a história do documento roda de ponta a ponta com você olhando; PR (§4).
+4. No fim, uma chamada por modo: Revisor em leitura (normal e completa); na completa, também segurança e de fora. Quem achou reconfere só o que devolveu.
+5. A documentação que a mudança deixou errada vem corrigida na própria fatia; a história do plano roda de ponta a ponta com você olhando; PR (§4).
 
-Projeto pequeno junta passos. **Nunca pula:** documento aprovado, prova ao vivo, a conferência do fim que a pista pede.
+Projeto pequeno junta passos. **Nunca pula:** plano aprovado pelo dono, prova ao vivo, a conferência do fim que a pista pede.
 
 ### 1.4 Auditoria e 1.5 Overclock
-Só levantam, não consertam. Auditoria: Revisor (área inteira), Security modo 3, Designer modo 2, Testes (mutação), Docs (poda). Overclock: Pesquisador tipo overclock. Depois: PO organiza em propostas, o dono escolhe numa conversa só, cada escolha vira projeto. Defeito isolado e grave pode ir direto como conserto, com o ok do dono. Não pule o PO.
+Só levantam, não consertam. Só quando o dono pediu. Auditoria: Revisor em modo auditoria (uma área por chamada) e em modo poda; Designer modo 2. Overclock: Pesquisador tipo overclock. Depois: Planejador em modo propostas, o dono escolhe numa conversa só, cada escolha vira um combinado novo. Defeito isolado e grave pode ir direto como conserto, com o ok do dono. Métodos em `protocolos/sob-pedido/`.
 
 ## 2. Checklist das instruções
 
 Toda chamada leva, escrito do zero:
-1. O modo e a tarefa, em uma frase; uma por chamada; a pista.
+1. O modo e a tarefa, em uma frase; uma por chamada; a pista. Ao Planejador: o combinado inteiro, com as palavras do dono, sem resumir.
 2. Caminhos exatos com seção (`docs/projetos/agenda/tecnico.md#fatia-3`), só o que a tarefa toca.
-3. Convenções do projeto (`CLAUDE.md`, guias nas seções certas).
+3. Convenções do projeto (`CLAUDE.md` e os manuais que a tarefa toca).
 4. O que não tocar (arquivos dos irmãos em paralelo).
 5. Critério de pronto verificável. Premissa falsa: parar com a prova ("já estava certo" vale).
 6. Quem escreve código termina em commit e para: nada de juntar, abrir PR ou publicar.
@@ -53,7 +53,7 @@ Tamanho: cabe em cerca de 1/3 da memória do agente; passou, divida.
 - **A branch vai ao GitHub uma vez**, com o PR pronto: cada envio gasta a cota de deploys da hospedagem.
 - **Nada de PR depois do PR:** documento vai no mesmo PR, escrito como se já estivesse no ar; situação (no ar, esperando) mora no Linear. Ajustes de configuração da conversa (`konoha.local.json`, `CLAUDE.md`, `vercel.json`) num PR só, no fim. Já abriu outro hoje para a mesma tarefa? O planejamento falhou: conte numa linha.
 - **Descrição pelo `modelos/pr.md`** (100 a 150 palavras). Proibido: lista de testes, tabela de arquivos, SQL, códigos de conferência, histórico.
-- **Juntar:** você, com `gh pr merge <n> --merge`, quando a prova passou, o Revisor aprovou (pista normal ou completa), a produção necessária foi aplicada e não há conflito. **Antes, veja nas instruções do projeto (`CLAUDE.md` e `CLAUDE.local.md`) quem pode juntar o quê** (hospedagem grátis pode só publicar o que o dono da conta junta). Checagem que falha em todo PR por motivo de fora não conta; outra falhando segura. Nunca diga que está no ar sem ver o deploy com sucesso. Nunca junte PR de outra pessoa nem envie direto para a principal. Depois, rode a limpeza (§6.3).
+- **Juntar:** você, com `gh pr merge <n> --merge`, quando a prova passou, o Revisor aprovou em todos os modos que a pista pede, a produção necessária foi aplicada e não há conflito. **Antes, veja nas instruções do projeto (`CLAUDE.md` e `CLAUDE.local.md`) quem pode juntar o quê** (hospedagem grátis pode só publicar o que o dono da conta junta). Checagem que falha em todo PR por motivo de fora não conta; outra falhando segura. Nunca diga que está no ar sem ver o deploy com sucesso. Nunca junte PR de outra pessoa nem envie direto para a principal. Depois, rode a limpeza (§6.3).
 
 ### 4.1 Mudança em produção (banco, dados, funções)
 
@@ -197,7 +197,7 @@ Agente parou ou a sessão caiu: liste o que ainda está vivo antes de relançar;
 
 ## 8. Modelos
 
-Todos usam o modelo da conversa (`inherit`). Trocar por um mais barato (Docs, trabalho repetitivo) é decisão do dono.
+Todos usam o modelo da conversa (`inherit`). Trocar por um mais barato (trabalho repetitivo) é decisão do dono.
 
 ## 9. Lições
 

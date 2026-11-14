@@ -24,31 +24,27 @@ Numa conversa única, com um pedido de várias camadas, o agente se perde e entr
 
 | | Quem | Papel | O que faz |
 |---|---|---|---|
-| 🍥 | **Naruto Uzumaki** | Tech Lead · Hokage | A única porta de entrada do dono. Entende o pedido, divide no tamanho certo, lança os clones das sombras (os outros agentes) e confere cada entrega. Não constrói. |
-| 🦌 | **Shikamaru Nara** | Product Owner | Escreve o documento de projeto: o problema como uma história real, a solução em linguagem simples, o que fica de fora. |
+| 🍥 | **Naruto Uzumaki** | Tech Lead · Hokage | A única porta de entrada do dono. Fecha o combinado, manda planejar, construir e conferir, e confere cada entrega. Não planeja nem constrói. |
+| 🦌 | **Shikamaru Nara** | Planejador | Escreve o plano a partir do combinado: o problema como história real, o que fica de fora e o desenho técnico, do mesmo autor. |
+| 🕶️ | **Kento Nanami** | Implementador | Constrói uma fatia por vez e prova rodando antes de dizer pronto. Hora extra, não. |
+| 📖 | **Woo Jinchul** | Revisor | O olhar de fora, com a cabeça limpa. Lê o que ficou pronto; em tarefa de risco, procura furo antes e testa como quem não devia poder. |
+| 🎨 | **Mei Hatsume** | Designer | Como as telas funcionam e parecem, dentro do manual de estilo de cada projeto. |
 | 📜 | **Julius Novachrono** | Pesquisador | Traz fatos com fonte, sem opinar. Uma pergunta por chamada. |
-| 🎨 | **Mei Hatsume** | Designer | Como as telas funcionam e parecem: fluxo, estados, textos, casos extremos. |
-| 🏛️ | **Momo Yaoyorozu** | Arquiteta | O desenho técnico da feature inteira, do banco à tela, dividido em fatias de ponta a ponta. |
-| 🕶️ | **Kento Nanami** | Implementador | Constrói uma fatia por vez, teste antes do código, prova antes de dizer pronto. Hora extra, não. |
-| 👁️ | **Satoru Gojo** | Security | Acha furos com cenário concreto de ataque e diz como fechar. No desenho, na mudança e no produto. |
-| ⚔️ | **Asta** | Testes | O olhar de fora: quebra o código de propósito para ver se os testes percebem, testa como usuário de outra empresa, com dado sujo e fuso de Brasília. |
-| 📖 | **Kakashi Hatake** | Revisor | O último portão antes do dono. Lê o código pronto: faz o que o desenho pediu? segue as regras da casa? |
-| 🐸 | **Jiraiya** | Docs | A memória escrita da vila: o porquê das coisas, com cada afirmação conferida contra o código. |
+
+A vila só traz método. O que é certo em tela, banco e integração é do manual de cada projeto.
 
 ## Como um pedido anda
 
 ```mermaid
 flowchart LR
-    D([Dono]) -->|pedido| N[Naruto<br/>Tech Lead]
-    N -->|projeto| S[Shikamaru<br/>documento]
-    S -->|dono aprova| M[Mei + Momo<br/>telas e desenho]
-    M --> G1[Gojo<br/>revisa o desenho]
-    G1 --> K[Nanami<br/>constrói a fatia]
-    K --> G2[Gojo + Asta<br/>segurança e testes]
-    G2 --> R[Kakashi<br/>revisão final]
+    D([Dono]) -->|pedido| N[Naruto<br/>combinado]
+    N -->|fechado| S[Shikamaru<br/>plano]
+    S -->|dono aprova| K[Nanami<br/>constrói a fatia]
+    K --> R[Woo Jinchul<br/>olhar de fora]
     R -->|PR| D
+    M[Mei<br/>telas] -.quando muda tela.-> K
     J[Julius<br/>pesquisa] -.fatos.-> N
-    J2[Jiraiya<br/>memória] -.depois de cada entrega.-> N
+    R -.tarefa de risco: antes de construir.-> S
 ```
 
 Conserto pontual pula o documento. Pergunta vai direto ao Pesquisador. Emergência corre por fora da fila.
@@ -57,7 +53,7 @@ Conserto pontual pula o documento. Pergunta vai direto ao Pesquisador. Emergênc
 
 | Pasta | O quê |
 |---|---|
-| [`agentes/`](agentes) | Os dez agentes, um arquivo cada, no formato de subagente do Claude Code |
+| [`agentes/`](agentes) | Os seis agentes, um arquivo cada, no formato de subagente do Claude Code |
 | [`protocolos/`](protocolos) | Como a empresa trabalha: comunicação, avisos ao dono, métodos de desenho e de tela, a referência do Tech Lead. Nenhuma regra de conteúdo: o que é certo em tela, banco e integração é do manual de cada projeto |
 | [`modelos/`](modelos) | Modelos de documento de projeto, PR e overclock |
 | [`modelos/partida/`](modelos/partida) | Material de partida para produto novo sem manual (estilo, banco, casos extremos). Nenhum agente lê no dia a dia |

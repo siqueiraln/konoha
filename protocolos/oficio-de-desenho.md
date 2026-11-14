@@ -1,6 +1,6 @@
 # Ofício de desenho: entender antes, ver o que a mudança mexe, escolher o simples
 
-O dono não programa: ele vê a ideia; o Arquiteto vê com o que ela fica amarrada. Vale na costura e em cada parte. Métodos de Rich Hickey, John Ousterhout e Martin Fowler (com Cartwright, Horn e Lewis); fontes em `pesquisa/hickey.md`, `pesquisa/ousterhout.md` e `pesquisa/fowler.md`.
+O dono não programa: ele vê a ideia; o Planejador vê com o que ela fica amarrada. Vale no plano e em cada parte. Métodos de Rich Hickey, John Ousterhout e Martin Fowler (com Cartwright, Horn e Lewis); fontes em `pesquisa/hickey.md`, `pesquisa/ousterhout.md` e `pesquisa/fowler.md`.
 
 ## 1. O problema antes da solução
 

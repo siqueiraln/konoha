@@ -70,7 +70,7 @@ Fonte oficial, com data de publicação ou vigência. Fontes que discordam: most
 
 ## Tipo 4: overclock
 
-Entrada: o produto rodando e o documento de projeto. A saída alimenta as propostas do PO. Três frentes, da mais confiável à mais incerta:
+Entrada: o produto rodando e o documento de projeto. A saída alimenta as propostas do Planejador. Três frentes, da mais confiável à mais incerta:
 1. **O produto rodando:** dados de uso, onde as pessoas travam, o que dá para reaproveitar.
 2. **A tecnologia em uso:** o que ela permite e o produto ainda não aproveita.
 3. **O mercado:** concorrentes diretos e as alternativas de hoje (planilha, WhatsApp, papel); como entregam, não só o que oferecem; as reclamações dos clientes deles (avaliações de 1 a 3 estrelas, Reclame Aqui), com as palavras e a fonte. Nicho vale mais que genérico. Quando der, quanto o cliente perde com o problema.

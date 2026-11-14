@@ -80,8 +80,8 @@ O Tech Lead escolhe a pista antes de começar e diz qual em cada instrução. Na
 | Pista | A tarefa mexe em | Quem trabalha e confere |
 |---|---|---|
 | **Rápida** | Só tela | Implementador, com a tela aberta mostrando certo |
-| **Normal** (o padrão, inclusive banco e função do servidor) | Qualquer funcionalidade | Arquiteto (só se mexe em banco ou função) + Implementador (prova ao vivo) + Revisor (uma leitura, no fim) |
-| **Completa** | Dinheiro, dado de cliente, quem vê o quê entre empresas, apagar dados, ou "faz com cuidado" | Arquiteto + Security (uma vez, no desenho) + Implementador + Testes (uma vez, no fim) + Revisor (uma vez, no fim) |
+| **Normal** (o padrão, inclusive banco e função do servidor) | Qualquer funcionalidade | Planejador (só se mexe em banco ou função, ou é projeto) + Implementador (prova ao vivo) + Revisor em modo leitura (uma vez, no fim) |
+| **Completa** | Dinheiro, dado de cliente, quem vê o quê entre empresas, apagar dados, ou "faz com cuidado" | Planejador + Revisor em modo plano (antes de construir) + Implementador + Revisor nos modos segurança, de fora e leitura (uma vez cada, no fim) |
 
 A pista decide só quem confere; pensar em quem usa não depende dela ("O combinado é contrato").
 

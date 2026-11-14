@@ -1,6 +1,6 @@
 # Provar: para quem constrói e para quem confere
 
-Lido pelo Implementador, pelo Testes e pelo Revisor. Ninguém mais precisa.
+Lido pelo Implementador e pelo Revisor. Ninguém mais precisa.
 
 ## Quanto testar
 

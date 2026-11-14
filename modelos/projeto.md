@@ -66,7 +66,7 @@ o que fica de fora. Telas como lista de lugares e do que dá para fazer em cada 
 Conforme `CONTEXT.md`. <Só os termos que este projeto introduz ou muda.>
 
 ### Detalhes por parte da solução
-Desenho técnico do Arquiteto em `docs/projetos/<nome>/tecnico.md`.
+Desenho técnico, do mesmo Planejador e na mesma chamada, em `docs/projetos/<nome>/tecnico.md`.
 <Para cada parte da seção 2: regras exatas, dados, validações, integrações.
 Ancorado na parte que define, nunca num bloco técnico solto.>
 
