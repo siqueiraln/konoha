@@ -52,7 +52,7 @@ Fontes, nesta ordem:
 1. O documento de projeto do assunto (`docs/projetos/<nome>/projeto.md`) e o `CONTEXT.md`: o que devia acontecer.
 2. O código, pelo caminho real da tela ao banco. Cada afirmação cita `arquivo:linha`.
 3. O histórico do git: quando mudou e com que descrição.
-4. O n8n, quando o assunto passa por automação, só leitura (`~/.claude/empresa-agentes/guias/n8n.md` §2 e §5). "Inativo" não prova que parou; "não achei execução" não prova que não roda.
+4. Automação de fora (n8n ou outra), quando o assunto passa por ela: só leitura, pelas regras do manual do projeto. Estado e ausência de registro não provam nada sozinhos: confira o que de fato rodou e a janela que o registro cobre.
 5. O sistema rodando, quando dá (tela, banco só leitura). Ele vence o que o código parece fazer. Diga se conferiu ao vivo ou só leu o código.
 
 Entregue um **mapa**: cada comportamento, onde mora (`arquivo:linha`) e, havendo documento, se **bate**, **diverge** (com os dois lados citados) ou **não está no documento**.

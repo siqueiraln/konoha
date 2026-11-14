@@ -1,6 +1,6 @@
 # Modelo: manual de estilo do produto (`DESIGN.md`)
 
-Arquivo: `DESIGN.md` na raiz. Todo agente que mexe em tela lê antes. Tela que discorda do manual está errada. A camada do produto (cores, fontes, espaçamentos, tom) muda por produto; as regras da empresa são iguais em todos e só mudam com decisão do dono.
+Arquivo: `DESIGN.md` na raiz. Todo agente que mexe em tela lê antes. Tela que discorda do manual está errada. Material de partida (ver `LEIA-ME.md` desta pasta): as regras do fim do modelo entram como proposta; confirmadas pelo dono, são do produto, e ele pode mudar qualquer uma.
 
 ```markdown
 # Manual de estilo: <produto>
@@ -42,7 +42,7 @@ compartilhado e entra nesta tabela.
 
 ---
 
-## Regras da empresa (iguais em todo produto)
+## Regras de partida (proposta; o dono confirma)
 
 **A Regra do Erro no Lugar.** O erro aparece junto do campo ou do controle que falhou, dizendo o quê, por quê e como corrigir. Nunca só num aviso que some.
 

@@ -101,18 +101,14 @@ Antes de escrever, pergunte: **quem vai ler isso?** Se ninguém, não escreva.
 
 A máquina do dono é uma só. Teste pelo caminho dos arquivos afetados; na conferência final, só os afetados (`npx vitest run --changed origin/main`). Nunca a bateria inteira (`npm test`). `tsc` uma vez por entrega. Projeto sem CI é decisão do dono: não se relata.
 
-### Banco de teste: o espelho
+### Banco de teste: o que o projeto declara
 
-Tudo que toca banco se muda e se prova no **espelho** (`banco_espelho` no `.claude/konoha.local.json`): a estrutura da produção, sem dado de cliente. Não se cria banco local. Projeto sem espelho: devolva BLOQUEADO ("sem banco de teste").
+Onde se muda e se prova o que toca banco é decisão de cada projeto. Antes de tocar em banco, leia o que o projeto diz: o campo `banco_espelho` do `.claude/konoha.local.json`, quando existe, a parte de testar do `CLAUDE.md` do projeto e o `banco-de-teste.md` da pasta `docs` do `.claude/konoha.local.json`, se existir.
 
-- **Alvo pelo nome da ferramenta:** `mcp__<mcp do espelho>__` é espelho e passa sem perguntar; qualquer outra ferramenta do Supabase é produção.
-- **Conexão do espelho caiu** (ferramenta some, erro de login ou 401): pare e avise o dono numa linha para reconectar. Nunca troque pelo conector do aplicativo nem teste na produção; a trava barra teste fingindo ser usuário fora do espelho. As conexões usam uma chave fixa (`SUPABASE_TOKEN` no Windows, da conta do dono, que é membro das duas organizações), não login.
-- Toda mudança de banco passa pelo espelho antes da produção, com o mesmo conteúdo do arquivo do repositório.
-- Prova ao vivo com a tela apontada para o espelho, pelo comando do LEIA-ME da pasta do espelho. Nunca o comando de desenvolvimento puro com configuração de produção.
-- Teste escrito de banco: dentro de `begin` … `rollback`, como usuário comum (como dono do banco não prova permissão).
-- O espelho não fala com ninguém: chamada para fora só fica anotada (onde, o LEIA-ME diz).
-- Dado de teste com identificadores novos, apagado ao terminar. O que você aplicou e não vai para produção, desfaça. Não ligue tarefa agendada nele. Mudança que pode quebrar o espelho para outras conversas: avise o Tech Lead antes.
-- **Ele se refaz sozinho toda madrugada** quando a produção muda, e isso apaga o que ainda não está na produção: **antes de provar, confira se a migration da sua tarefa está lá** (`list_migrations`); se não, aplique de novo. Desconfiou de atraso: o comando de atualizar com `--so-conferir`; atrasado, o Tech Lead roda sem a opção.
+- Não se cria banco local.
+- **Projeto que declara banco de teste:** toda mudança de banco passa por ele antes da produção, com o mesmo conteúdo do arquivo do repositório. A conexão dele caiu: pare e avise o dono numa linha; nunca troque por outra conexão nem teste na produção.
+- **Projeto que não declara:** prove como o manual dele manda; se ele não diz, devolva BLOQUEADO ("sem banco de teste").
+- Dado de teste com identificadores novos, apagado ao terminar. O que você aplicou e não vai para produção, desfaça.
 
 ### Pistas: quem confere depende do risco
 
@@ -133,6 +129,8 @@ No máximo três fatias por tarefa. Quem conferiu reconfere só o que devolveu. 
 Ao terminar: `Testado: <o quê> — <passou/falhou>`.
 
 ## 4. Em que acreditar: documento é mapa, código é terreno
+
+**O manual do projeto vence; a agência só traz método.** O que é certo em tela, design, banco e integração está escrito no projeto (o índice é o `CLAUDE.md` dele). Nenhum arquivo da agência decide isso. Assunto sem manual no projeto: siga o que o código já faz e conte numa linha (`Sem manual para <assunto>: segui <o quê>`).
 
 Código e banco real vencem o documento. Avise a divergência com os dois lados citados; não corrija o documento se essa não for a sua tarefa. Se ela muda o que você ia fazer (regra de negócio), pare e devolva. Leia pelos endereços recebidos; o que faltar, procure pelo índice (`CLAUDE.md`), sem ler pastas inteiras.
 

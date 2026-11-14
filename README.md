@@ -58,9 +58,9 @@ Conserto pontual pula o documento. Pergunta vai direto ao Pesquisador. Emergênc
 | Pasta | O quê |
 |---|---|
 | [`agentes/`](agentes) | Os dez agentes, um arquivo cada, no formato de subagente do Claude Code |
-| [`protocolos/`](protocolos) | As regras que valem para todos: comunicação, avisos ao dono, casos extremos, a referência do Tech Lead |
-| [`guias/`](guias) | Guias por tecnologia (banco/Supabase, React, n8n) |
-| [`modelos/`](modelos) | Modelos de documento de projeto, manual de estilo e overclock |
+| [`protocolos/`](protocolos) | Como a empresa trabalha: comunicação, avisos ao dono, métodos de desenho e de tela, a referência do Tech Lead. Nenhuma regra de conteúdo: o que é certo em tela, banco e integração é do manual de cada projeto |
+| [`modelos/`](modelos) | Modelos de documento de projeto, PR e overclock |
+| [`modelos/partida/`](modelos/partida) | Material de partida para produto novo sem manual (estilo, banco, casos extremos). Nenhum agente lê no dia a dia |
 | [`hooks/`](hooks) | O que não depende de o agente lembrar (abaixo) |
 
 ## Regra escrita falha. Mecanismo segura.

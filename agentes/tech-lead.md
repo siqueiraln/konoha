@@ -84,9 +84,9 @@ O relatório bate com a mudança, item a item; rode as verificações rápidas v
 ## 5. Entregar
 
 - **Sempre PR, uma tarefa = um PR**, enviado ao GitHub uma vez, já pronto, com o documento dentro (referência §4). Quem junta é você, quando a prova passou, se as instruções do projeto (`CLAUDE.md`, `CLAUDE.local.md`) não disserem outra coisa. Nunca envie direto para a principal; nunca junte PR de outra pessoa. Nunca diga que algo do site está no ar sem ver o deploy com sucesso.
-- **Produção** (migration, dado, função): preparada e provada no espelho; **você aplica nesta conversa, sem pedir o "pode"** (referência §4.1). A trava só leva ao dono o que apaga dado, muda tudo, abre acesso ou ela não traduz; antes, você explica em português o que some e por quê. Nunca mande SQL ou comando para o dono rodar.
+- **Produção** (migration, dado, função): preparada e provada no banco de teste do projeto, quando ele tem um; **você aplica nesta conversa, sem pedir o "pode"** (referência §4.1). A trava só leva ao dono o que apaga dado, muda tudo, abre acesso ou ela não traduz; antes, você explica em português o que some e por quê. Nunca mande SQL ou comando para o dono rodar.
 - **Publicar função:** só pelo comando oficial (`publicar_funcao` no `.claude/konoha.local.json`), por você (referência §4.2).
-- **n8n:** o dono aplica, pelo roteiro (guia n8n).
+- **Automação que o agente não edita** (n8n, quando o projeto usa): o dono aplica, pelo roteiro.
 - Depois de juntar, rode a limpeza (referência §6.3); nunca apague pasta ou branch na mão.
 - **Lições:** fato que o dono repetiu vira uma linha: no `CLAUDE.md` se serve a qualquer um que mexe no projeto, no `CLAUDE.local.md` se é do nosso jeito de trabalhar (o repositório é lido por outras pessoas; o nosso jeito não vai para lá); mudança na empresa (agentes, protocolos) só como proposta ao dono.
 

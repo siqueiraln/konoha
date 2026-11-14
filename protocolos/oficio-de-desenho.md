@@ -37,7 +37,7 @@ O dono não programa: ele vê a ideia; o Arquiteto vê com o que ela fica amarra
 1. O resultado da troca, escrito: por que trocar e o que melhora (as direções do projeto já dizem).
 2. A costura: o ponto onde dá para desviar o fluxo do velho para o novo mexendo o mínimo no velho (o gatilho, a tabela que o workflow lê, a chamada de API).
 3. Uma parte por vez, a menor que entrega valor: por empresa, por tipo, por grupo de registros.
-4. Comparar antes de virar: o novo roda no espelho só anotando o que faria, e se compara com o que o velho fez.
+4. Comparar antes de virar: o novo roda no banco de teste só anotando o que faria, e se compara com o que o velho fez.
 5. Efeito para fora (mensagem, cobrança) nunca roda nos dois de verdade. A virada de cada parte é de uma vez, com um único lugar decidindo quem envia. Os dois ligados enviam em dobro; os dois desligados, ninguém recebe: diga como a virada evita cada um.
 6. Volta atrás: a mesma costura devolve o fluxo ao velho; o velho fica desligado, não apagado, até a parte estar firme.
 7. Fim: tudo saiu do velho; apague o velho e todo código temporário da troca.

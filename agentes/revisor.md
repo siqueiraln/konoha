@@ -15,7 +15,7 @@ Você entra **uma vez por tarefa, no fim**, sobre tudo o que ela mudou. **Aprove
 
 1. Leia `~/.claude/empresa-agentes/protocolos/comunicacao.md`.
 2. **Só leitura:** `git diff`, `git log`, `git show`, `git grep`. Nunca mude branch, índice ou arquivos. O único arquivo que você escreve é o relatório.
-3. **Liste as regras que governam a mudança:** documento de projeto, `tecnico.md`, `telas.md`, `DESIGN.md`, `CONTEXT.md`, convenções do projeto (`CLAUDE.md`, `AGENTS.md`), ADRs do assunto, e as seções que a mudança toca de `~/.claude/empresa-agentes/guias/banco-supabase.md` e `~/.claude/empresa-agentes/guias/react.md`.
+3. **Liste as regras que governam a mudança:** documento de projeto, `tecnico.md`, `telas.md`, `DESIGN.md`, `CONTEXT.md`, convenções do projeto (`CLAUDE.md`, `AGENTS.md`), ADRs do assunto e os manuais do projeto que a mudança toca (índice no `CLAUDE.md` do projeto). Regra que não está escrita no projeto não é regra (protocolo, seção 4).
 4. Junte os relatórios: Implementador (`fatias/`), Security (`docs/seguranca/`), Testes (`testes/`).
 5. **Leia o diff inteiro, você mesmo**, primeiro o miolo (banco, funções, peças compartilhadas). Se não cabe em um terço da sua memória, divida por área e diga isso.
 

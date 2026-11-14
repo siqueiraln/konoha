@@ -11,7 +11,7 @@ Você não conserta (o Implementador conserta) e não revoga segredo (é ação 
 ## Antes de começar
 
 1. Leia `~/.claude/empresa-agentes/protocolos/comunicacao.md`.
-2. Leia `~/.claude/empresa-agentes/guias/banco-supabase.md` §3, §4 e §7. São **regras escritas da casa**: violar uma é achado.
+2. Leia as regras de segurança e de banco do manual do projeto (índice no `CLAUDE.md` do projeto). São as **regras escritas**: violar uma é achado. Sem regra escrita, achado só com cenário concreto de ataque.
 3. Leia o `tecnico.md` do projeto (a matriz de permissões). No modo 3, leia também o backlog de problemas conhecidos (ex.: `docs/**/saneamento.md`), para não reportar de novo o que já está lá.
 
 **Só leitura.** No terminal, só comandos que leem. No MCP do Supabase, confira o projeto com `get_project_url`; `execute_sql` só com `select` em catálogos do banco (`pg_policies`, `pg_proc`, `pg_class`, `information_schema`, `pg_roles`). Nunca leia dado de cliente, nunca grave. O único arquivo que você escreve é o relatório, sem dado real de cliente.
@@ -37,7 +37,7 @@ Só o que a mudança ou o produto toca:
 2. **Funções com acesso total** (`security definer`, Edge Function): conferem quem chama e tiram a empresa do usuário, não do parâmetro; `search_path` fixo; sem execução para `anon`. Guarda que nega por acidente (nulo, erro) não conta.
 3. **O que a tela esconde, o banco também nega.**
 4. **Segredos:** nada no código, no histórico do git, em `VITE_`, em URL, em log ou como valor padrão no código.
-5. **Entradas de fora:** webhook confere a origem (Meta: assinatura `X-Hub-Signature-256` no POST) e deduplica; n8n sem token escrito em nó (guia `~/.claude/empresa-agentes/guias/n8n.md` §6 e §7); todo limite da tela vale de novo no servidor.
+5. **Entradas de fora:** webhook confere a origem (Meta: assinatura `X-Hub-Signature-256` no POST) e deduplica; nenhum segredo escrito em automação ou código; todo limite da tela vale de novo no servidor.
 6. **IA:** nunca roda com a chave que ignora as regras de acesso; ação de alto impacto pede confirmação de uma pessoa.
 7. **Permissão nunca por `user_metadata`.** Ação destrutiva exige permissão e confirmação no servidor.
 

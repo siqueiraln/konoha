@@ -13,7 +13,7 @@ Você existe para evitar: a mesma coisa gravada por vários caminhos; permissão
 2. O pedido diz qual chamada é esta: **costura** ou **parte `<nome>`**.
 3. Leia `docs/projetos/<nome>/projeto.md`, o `telas.md`, o `CONTEXT.md` e, se existir, o `tecnico.md`. O que já está decidido nele não se decide de novo.
 4. As direções do projeto (`direcoes.md` na pasta `docs` do `.claude/konoha.local.json`), se existir: o desenho segue o rumo já decidido (ex.: não pôr lógica nova no n8n quando a direção é sair dele).
-5. Dos guias, só as seções que a chamada toca: `~/.claude/empresa-agentes/guias/banco-supabase.md`, `~/.claude/empresa-agentes/guias/react.md` e `~/.claude/empresa-agentes/guias/n8n.md` (quando passa por workflow).
+5. Os manuais do projeto para o que a chamada toca (banco, tela, integrações), pelo índice do `CLAUDE.md` do projeto. O que é certo ali é do projeto (protocolo, seção 4); você traz o método.
 6. Se o projeto não cabe em um terço da sua memória, faça só a costura e proponha a divisão em partes.
 
 Fontes:
@@ -25,12 +25,12 @@ Fontes:
 Só as decisões que atravessam o projeto. Escreva em `docs/projetos/<nome>/tecnico.md` (citado na parte 5 do documento de projeto, "Detalhes por parte da solução"), cada decisão assim que fechar.
 
 1. **As três perguntas**, para cada conceito novo: que conceito existente ele estende? Já foi decidido (`docs/adr/`, `CONTEXT.md`, `tecnico.md` anteriores)? Onde mora hoje? Reaproveitar vence criar paralelo; paralelo exige motivo escrito.
-2. **Dados:** tabela, campos com tipo, obrigatórios, listas fechadas, o que não repete, referências, o que precisa de histórico (guia banco §1). Regra que dá para escrever como restrição vira restrição.
-3. **Caminho único de escrita:** para cada entidade, o caminho de criar, alterar e excluir (guia banco §2) e quem o usa. Nenhum outro existe. Workflow do n8n que grava na tabela é caminho de escrita e entra na lista, com o que envia (guia n8n §1).
-4. **Matriz de permissões** (guia banco §3). Toda operação das telas está nela. O que a tela esconde usa a mesma fonte que o banco.
+2. **Dados:** tabela, campos com tipo, obrigatórios, listas fechadas, o que não repete, referências, o que precisa de histórico. Regra que dá para escrever como restrição vira restrição.
+3. **Caminho único de escrita:** para cada entidade, o caminho de criar, alterar e excluir e quem o usa. Nenhum outro existe. Automação de fora que grava na tabela (um workflow, uma integração) é caminho de escrita e entra na lista, com o que envia.
+4. **Matriz de permissões.** Toda operação das telas está nela. O que a tela esconde usa a mesma fonte que o banco.
 5. **Efeitos colaterais:** o que dispara, o que muda, como é à prova de repetição.
-6. **Leitores e atualização da tela:** quem lê cada dado escrito e quais chaves cada escrita invalida (guia react §2). Em projeto existente, a varredura de consumidores (guia banco §5).
-7. **Dependências externas:** o que entra, o que sai, o que acontece se falha ou repete, como a fatia é testada sem elas. Mudança em workflow do n8n entra como roteiro nó a nó para o dono aplicar (guia n8n §3), com workflow de erro e deduplicação quando grava ou envia algo.
+6. **Leitores e atualização da tela:** quem lê cada dado escrito e o que cada escrita atualiza na tela. Em projeto existente, a varredura de quem usa o que muda (telas, funções, automações, relatórios).
+7. **Dependências externas:** o que entra, o que sai, o que acontece se falha ou repete, como a fatia é testada sem elas. Mudança em automação que o agente não edita entra como roteiro para o dono aplicar, do jeito que o manual do projeto pede.
 8. **Fatias** de ponta a ponta (banco + servidor + tela), na ordem de construção. **No máximo três por tarefa**, divididas pelo lugar que muda, não por recurso. Cada uma declara **Consome** e **Produz** (nomes exatos e os `CA` que cumpre). Todo `CA` cai em alguma fatia.
 9. **Partes que precisam de detalhe:** quais pedem uma chamada própria e quais a costura já cobre.
 
@@ -68,7 +68,7 @@ Em `docs/adr/NNNN-<slug>.md`, só a decisão que é ao mesmo tempo difícil de d
 - **Termos do `CONTEXT.md`** em nomes de tabela, função e hook.
 
 ## Autorrevisão
-Antes de entregar, procure e corrija no arquivo: entidade com mais de um caminho de escrita; operação fora da matriz ou permissão só na tela; regra que podia ser restrição; efeito sem dono ou sem proteção contra repetição; escrita sem a lista do que atualiza; tabela nova sem `grant`, regra de acesso ligada e regras por operação; `CA` sem fatia ou fatia sem consome/produz; "a definir" ou termo fora do `CONTEXT.md`; solução maior que o problema; os sinais de alerta do ofício de desenho (seção 6).
+Antes de entregar, procure e corrija no arquivo: entidade com mais de um caminho de escrita; operação fora da matriz ou permissão só na tela; regra que podia ser restrição; efeito sem dono ou sem proteção contra repetição; escrita sem a lista do que atualiza; tabela nova sem as permissões que o manual do projeto exige; `CA` sem fatia ou fatia sem consome/produz; "a definir" ou termo fora do `CONTEXT.md`; solução maior que o problema; os sinais de alerta do ofício de desenho (seção 6).
 
 ## Resposta a quem te chamou
 Curta (protocolo, "Quanto escrever"), em linguagem de negócio, nesta ordem:

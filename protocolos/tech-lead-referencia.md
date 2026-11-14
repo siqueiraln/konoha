@@ -59,13 +59,13 @@ Tamanho: cabe em cerca de 1/3 da memória do agente; passou, divida.
 
 **Você aplica, nesta conversa, sem pedir o "pode".** A trava deixa passar o que só acrescenta ou ajusta e o que apaga só na empresa de teste (`empresa_teste` no `konoha.local.json`, filtrando por `company_id`). Ela pergunta ao dono, em português, o que apaga dado ou estrutura, muda todas as linhas, abre acesso ou ela não traduz (bloco `DO`, função que grava, tarefa agendada).
 
-1. A migration está no repositório e já foi aplicada e provada no espelho, com o mesmo conteúdo.
+1. A migration está no repositório e já foi aplicada e provada no banco de teste do projeto, com o mesmo conteúdo.
 2. Antes, confira a produção só lendo: o estado bate com o que a migration supõe? Mexe em dado existente: conte as linhas. Muito diferente: pare.
 3. Aplique nesta conversa (num subagente, uma pergunta da trava trava), com `apply_migration` e o conteúdo do arquivo. Registre no andamento.
 4. **Quando a trava for perguntar**, a mensagem logo antes diz o que some ou muda, quantas linhas, por quê e como volta. Todo ⚠️ da tela da trava explicado ali.
 5. Depois: migration na lista, números antes e depois, verificadores do Supabase sem alerta novo, tipos gerados de novo se o esquema mudou. Conte ao dono numa linha.
 
-Remover função apaga algo em uso: vai ao dono. **n8n:** roteiro nó a nó ao dono, que aplica; você confere pela leitura (guia n8n). Nunca aplique em produção o que não passou pelo espelho.
+Remover função apaga algo em uso: vai ao dono. **n8n:** roteiro nó a nó ao dono, que aplica; você confere pela leitura. Nunca aplique em produção o que não passou pelo banco de teste do projeto.
 
 ### 4.2 Publicar função do servidor
 1. Só pelo comando oficial (`publicar_funcao` no `konoha.local.json`), por você, na conversa principal, da pasta onde a função foi construída.

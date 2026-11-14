@@ -2,7 +2,7 @@
 
 Lido por seção: leia só a que a tarefa toca. Fatos do Supabase de 2026-09-26; antes de decidir algo que dependa deles, confira com `search_docs`.
 
-**MCP do Supabase:** `search_docs` e a leitura do banco real (`list_tables`, `list_migrations`, `list_edge_functions`, `get_advisors`) são as fontes principais; leitura é livre. Confirme a qual projeto o MCP está ligado antes de usar. Alteração em produção só com autorização do dono para aquela mudança (referência do Tech Lead §4.1), aplicada pelo Tech Lead na conversa principal; o Implementador prepara. A trava `~/.claude/empresa-agentes/hooks/proteger-banco.py` bloqueia `execute_sql` que grava e pede o dono em `apply_migration`, `deploy_edge_function` e comandos que alteram o remoto.
+Material de partida (ver `LEIA-ME.md` desta pasta): quem aplica em produção, onde se testa e o que a trava faz são do projeto e do protocolo, não deste arquivo.
 
 ## 1. Modelagem
 - Modele pela forma real do dado: em projeto existente, consulte o banco antes de supor ("1 linha por mensagem" não é "1 linha por conversa").
