@@ -22,8 +22,16 @@ de estar na versão principal e sem trabalho pendente:
   arquivo alterado ou novo (fora sobras de ferramenta: deno.lock, supabase/.temp), branch com commit que não está na principal (fora
   PR seu juntado ou fechado), branch de outra pessoa no GitHub.
 
+Antes de limpar, **põe a pasta principal em dia com o GitHub** (em 15/11/2026 a
+do CRM estava 1.588 mudanças atrás e a designer lia um manual de estilo velho,
+porque os agentes trabalham em pastas separadas e ninguém atualiza a principal).
+Só avança, nunca junta nem descarta: a pasta tem de estar na `main`, sem commit
+que o GitHub não tenha, e nenhum arquivo que a atualização traz ou muda pode
+ter versão local (alterado, solto ou ignorado pelo git). Fora disso não mexe
+e anota o motivo no registro.
+
 Modos:
-    python limpeza-git.py [--simular]   na pasta do projeto: limpa agora e conta o que fez
+    python limpeza-git.py [--simular]   na pasta do projeto: atualiza e limpa agora e conta o que fez
     (gancho SessionStart)               lança a limpeza em segundo plano e volta na hora;
                                         só em projetos com `.claude/konoha.local.json`
 Registro em ~/.claude/empresa-agentes-estado/limpeza-git.log.
@@ -226,6 +234,48 @@ def executar(pasta, acoes):
     return feitas
 
 
+def caminhos(pasta, *args):
+    """Lista de caminhos de um comando git, sem aspas nem escape (nomes com acento ou espaço)."""
+    _, saida = git(pasta, "-c", "core.quotepath=false", *args, "-z", timeout=60)
+    return [c for c in saida.split("\0") if c]
+
+
+def atualizar_principal(principal, simular=False):
+    """Avança a pasta principal até origin/main. Devolve (situação, texto); situação é
+    "em dia", "atualizada", "atualizaria" ou "parada". Nunca junta, guarda nem descarta nada."""
+    _, branch = git(principal, "branch", "--show-current")
+    if branch != "main":
+        return "parada", f"a pasta principal está em '{branch or 'sem branch'}', não na main"
+    cod, alvo = git(principal, "rev-parse", "--verify", "-q", "origin/main")
+    if cod != 0:
+        return "parada", "não achei a main do GitHub"
+    _, ponta = git(principal, "rev-parse", "HEAD")
+    if ponta == alvo:
+        return "em dia", "a pasta principal já está igual ao GitHub"
+    if not contida_na_principal(principal, ponta):
+        return "parada", "a pasta principal tem commit que o GitHub não tem"
+    _, comum = git(principal, "rev-parse", "--path-format=absolute", "--git-dir")
+    if any(os.path.exists(os.path.join(comum, m)) for m in ("MERGE_HEAD", "rebase-merge", "rebase-apply", "CHERRY_PICK_HEAD")):
+        return "parada", "há uma operação do git pela metade na pasta principal"
+    _, atras = git(principal, "rev-list", "--count", "HEAD..origin/main")
+    mexidos = set(caminhos(principal, "diff", "--name-only", "--no-renames", "HEAD", "origin/main"))
+    locais = set(caminhos(principal, "diff", "--name-only", "HEAD"))  # alterado aqui, preparado ou não
+    choque = sorted(mexidos & locais)
+    if choque:
+        return "parada", f"{len(choque)} arquivo(s) alterado(s) aqui que o GitHub também mudou (ex.: {choque[0]})"
+    # Arquivo que o GitHub acrescenta e já existe no disco: o git recusa se for solto, mas SOBRESCREVE se for ignorado.
+    novos = caminhos(principal, "diff", "--name-only", "--no-renames", "--diff-filter=A", "HEAD", "origin/main")
+    no_disco = sorted(c for c in novos if os.path.lexists(os.path.join(principal, c)))
+    if no_disco:
+        return "parada", f"{len(no_disco)} arquivo(s) local(is) no lugar de arquivo que o GitHub acrescenta (ex.: {no_disco[0]})"
+    if simular:
+        return "atualizaria", f"a pasta principal avançaria {atras} mudança(s) até o GitHub"
+    cod, _ = git(principal, "merge", "--ff-only", "origin/main", timeout=300)
+    if cod != 0:
+        return "parada", "o git recusou avançar a pasta principal"
+    return "atualizada", f"a pasta principal avançou {atras} mudança(s) até o GitHub"
+
+
 def limpar(cwd, simular=False):
     cod, pasta = git(cwd, "rev-parse", "--show-toplevel")
     if cod != 0:
@@ -233,6 +283,13 @@ def limpar(cwd, simular=False):
     _, comum = git(cwd, "rev-parse", "--path-format=absolute", "--git-common-dir")
     principal = os.path.dirname(comum) if comum else pasta
     git(principal, "fetch", "--prune", "origin", timeout=60)
+    try:
+        situacao, texto = atualizar_principal(principal, simular)
+    except Exception as erro:
+        situacao, texto = "parada", f"erro ao atualizar a pasta principal: {type(erro).__name__}: {erro}"
+    if situacao != "em dia" and not simular:
+        registrar(f"{'ok ' if situacao == 'atualizada' else 'NÃO'} atualizar {principal} ({texto})")
+    limpar.atualizacao = texto
     acoes = planejar(principal, cwd, prs_juntados(principal), prs_fechados(principal))
     return acoes if simular else executar(principal, acoes)
 
@@ -257,6 +314,7 @@ def main():
         for tipo, alvo, motivo in acoes:
             print(f"{'apagaria' if simular else 'apagado'}: {tipo} {alvo} ({motivo})")
         print(("Simulação: " if simular else "Limpo: ") + resumo(acoes))
+        print("Pasta principal: " + getattr(limpar, "atualizacao", "não é um repositório git"))
         return
     try:  # gancho SessionStart: lança em segundo plano e volta na hora
         entrada = json.load(sys.stdin)

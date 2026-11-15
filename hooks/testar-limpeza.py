@@ -155,5 +155,103 @@ caso("fatia pendente continua lá", os.path.exists(os.path.join(wt11, "k.txt")))
 caso("pasta só com deno.lock solto: saiu", not os.path.exists(wt12))
 caso("trabalho não salvo continua lá", os.path.exists(os.path.join(wt2, "rascunho.txt")))
 
+
+# --- Pasta principal em dia com o GitHub ---
+origem2 = os.path.join(base, "origem2.git")
+subprocess.run(["git", "init", "-q", "--bare", "-b", "main", origem2], check=True)
+semente = os.path.join(base, "semente")
+subprocess.run(["git", "clone", "-q", origem2, semente], check=True, capture_output=True)
+g(semente, "checkout", "-q", "-b", "main")
+with open(os.path.join(semente, ".gitignore"), "w") as f:
+    f.write("ignorado.txt" + chr(10))
+g(semente, "add", ".gitignore")
+commit(semente, "manual.txt", "velho")
+commit(semente, "outro.txt", "igual")
+g(semente, "push", "-q", "origin", "main")
+velha = g(semente, "rev-parse", "HEAD")
+commit(semente, "manual.txt", "novo")
+commit(semente, "chegou.txt", "do github")
+with open(os.path.join(semente, "ignorado.txt"), "w") as f:
+    f.write("do github")
+g(semente, "add", "-f", "ignorado.txt")
+g(semente, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "ignorado")
+g(semente, "push", "-q", "origin", "main")
+nova = g(semente, "rev-parse", "HEAD")
+
+
+def atrasada(nome):
+    """Uma pasta principal parada no ponto velho, com o GitHub já no ponto novo."""
+    pasta = os.path.join(base, nome)
+    subprocess.run(["git", "clone", "-q", origem2, pasta], check=True, capture_output=True)
+    g(pasta, "reset", "-q", "--hard", velha)
+    return pasta
+
+
+def escreve(pasta, arquivo, texto):
+    with open(os.path.join(pasta, arquivo), "w") as f:
+        f.write(texto)
+
+
+def le(pasta, arquivo):
+    with open(os.path.join(pasta, arquivo)) as f:
+        return f.read()
+
+
+p = atrasada("p-limpa")
+sit, _ = L.atualizar_principal(p, simular=True)
+caso("atualizar, simulação: diz que avançaria e não mexe", sit == "atualizaria" and g(p, "rev-parse", "HEAD") == velha)
+sit, _ = L.atualizar_principal(p)
+caso("atualizar, pasta atrasada e limpa: avança até o GitHub", sit == "atualizada" and g(p, "rev-parse", "HEAD") == nova and le(p, "manual.txt") == "novo")
+caso("atualizar, pasta já igual: em dia", L.atualizar_principal(p)[0] == "em dia")
+
+p = atrasada("p-mudanca-ao-lado")
+escreve(p, "outro.txt", "meu")
+escreve(p, "rascunho.txt", "solto")
+sit, _ = L.atualizar_principal(p)
+caso("atualizar, mudança local em arquivo que o GitHub não tocou: avança e a mudança fica",
+     sit == "atualizada" and g(p, "rev-parse", "HEAD") == nova and le(p, "outro.txt") == "meu" and le(p, "rascunho.txt") == "solto")
+
+p = atrasada("p-choque")
+escreve(p, "manual.txt", "meu")
+sit, _ = L.atualizar_principal(p)
+caso("atualizar, mudança local em arquivo que o GitHub mudou: não mexe",
+     sit == "parada" and g(p, "rev-parse", "HEAD") == velha and le(p, "manual.txt") == "meu")
+
+p = atrasada("p-preparado")
+escreve(p, "manual.txt", "meu")
+g(p, "add", "manual.txt")
+sit, _ = L.atualizar_principal(p)
+caso("atualizar, mudança preparada (git add) em arquivo que o GitHub mudou: não mexe",
+     sit == "parada" and g(p, "rev-parse", "HEAD") == velha and le(p, "manual.txt") == "meu")
+
+p = atrasada("p-solto")
+escreve(p, "chegou.txt", "meu")
+sit, _ = L.atualizar_principal(p)
+caso("atualizar, arquivo solto no lugar de um que o GitHub acrescenta: não mexe",
+     sit == "parada" and g(p, "rev-parse", "HEAD") == velha and le(p, "chegou.txt") == "meu")
+
+p = atrasada("p-ignorado")
+escreve(p, "ignorado.txt", "meu")
+sit, _ = L.atualizar_principal(p)
+caso("atualizar, arquivo ignorado no lugar de um que o GitHub acrescenta: não mexe (o git sobrescreveria)",
+     sit == "parada" and g(p, "rev-parse", "HEAD") == velha and le(p, "ignorado.txt") == "meu")
+
+p = atrasada("p-commit-local")
+local = commit(p, "so-aqui.txt")
+sit, _ = L.atualizar_principal(p)
+caso("atualizar, commit local que o GitHub não tem: não mexe", sit == "parada" and g(p, "rev-parse", "HEAD") == local)
+
+p = atrasada("p-outra-branch")
+g(p, "checkout", "-q", "-b", "tarefa")
+sit, _ = L.atualizar_principal(p)
+caso("atualizar, pasta principal em outra branch: não mexe", sit == "parada" and g(p, "rev-parse", "HEAD") == velha)
+
+p = atrasada("p-pelo-limpar")
+L.ESTADO = os.path.join(base, "estado")
+L.prs_seus = lambda pasta, estado: {}
+L.limpar(p)
+caso("atualizar roda dentro da limpeza e deixa registro",
+     g(p, "rev-parse", "HEAD") == nova and "ok  atualizar" in open(os.path.join(L.ESTADO, "limpeza-git.log"), encoding="utf-8").read())
+
 print(f"\n{'TODOS PASSARAM' if not falhas else str(len(falhas)) + ' FALHARAM'}")
 sys.exit(1 if falhas else 0)
