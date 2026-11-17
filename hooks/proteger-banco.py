@@ -443,13 +443,29 @@ def decidir(chamada: dict):
     return None
 
 
+NA_NUVEM = (
+    "Na máquina da nuvem ninguém responde a pergunta, então este passo fica para o dono "
+    "aprovar quando voltar (decisão do dono, 17/11/2026). Não procure outro caminho: "
+    "termine todo o resto e ponha na entrega o que este passo faz, quantas linhas, por quê "
+    "e como volta. Motivo da trava: "
+)
+
+
+def na_nuvem(resultado, ambiente=None):
+    """Na nuvem (CLAUDE_CODE_REMOTE=true) não há quem responda: o que perguntaria vira bloqueio."""
+    ambiente = os.environ if ambiente is None else ambiente
+    if resultado and resultado[0] == "ask" and str(ambiente.get("CLAUDE_CODE_REMOTE", "")).lower() == "true":
+        return ("deny", NA_NUVEM + resultado[1])
+    return resultado
+
+
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     try:
         chamada = json.load(sys.stdin)
     except Exception:
         return
-    resultado = decidir(chamada)
+    resultado = na_nuvem(decidir(chamada))
     if resultado:
         decisao, motivo = resultado
         print(json.dumps({

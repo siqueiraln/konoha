@@ -321,7 +321,16 @@ def main() -> int:
         if obtido != esperado:
             falhas += 1
             print(f"FALHOU (sem espelho): {ferramenta} {entrada} -> esperado {esperado}, obtido {obtido}")
-    total = len(CASOS) + len(CASOS_SEM_ESPELHO)
+    nuvem = {"CLAUDE_CODE_REMOTE": "true"}
+    for res, amb, esperado in [
+        (("ask", "apaga"), nuvem, "deny"), (("ask", "apaga"), {}, "ask"),
+        (None, nuvem, None), (("deny", "x"), nuvem, "deny"),
+    ]:
+        r = trava.na_nuvem(res, amb)
+        if (r[0] if r else None) != esperado:
+            falhas += 1
+            print(f"FALHOU (nuvem): {res} {amb} -> esperado {esperado}")
+    total = len(CASOS) + len(CASOS_SEM_ESPELHO) + 4
     print(f"{total - falhas}/{total} casos passaram")
     return 1 if falhas else 0
 
