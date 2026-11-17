@@ -99,6 +99,31 @@ Depois, no projeto onde a vila vai trabalhar:
 
 Os ganchos entram em `~/.claude/settings.json` (veja o topo de cada arquivo em `hooks/`). O do Linear precisa da variável `LINEAR_API_KEY`.
 
+## No Cursor
+
+Os mesmos seis agentes já são subagentes. A conversa principal lê [`cursor/para-o-cursor.md`](cursor/para-o-cursor.md) e segue o Tech Lead. A ponte [`cursor/ganchos/ponte.py`](cursor/ganchos/ponte.py) liga as travas, o quadro e a limpeza aos ganchos do Cursor, sem segunda cópia da regra.
+
+No `~/.cursor/hooks.json` (seu, fora do git):
+
+```json
+{
+  "version": 1,
+  "hooks": {
+    "sessionStart": [
+      { "command": "python \"<pasta do projeto>/cursor/ganchos/ponte.py\" sessao", "timeout": 20 }
+    ],
+    "beforeShellExecution": [
+      { "command": "python \"<pasta do projeto>/cursor/ganchos/ponte.py\" shell", "timeout": 10 }
+    ],
+    "beforeMCPExecution": [
+      { "command": "python \"<pasta do projeto>/cursor/ganchos/ponte.py\" mcp", "timeout": 10 }
+    ]
+  }
+}
+```
+
+Conferir a ponte: `python cursor/ganchos/testar-ponte.py`.
+
 ---
 
 <p align="center"><i>"Eu não volto atrás na minha palavra. Esse é o meu jeito ninja."</i><br>— e o PR fica para o dono juntar.</p>

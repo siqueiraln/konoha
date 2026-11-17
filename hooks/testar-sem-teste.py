@@ -56,10 +56,10 @@ PASSA = [
     "echo 'rode npx vitest depois'",
     "git commit -m \"Fechamento: tsc 0; vitest ok; npx tsc --noEmit limpo\"",
     "cat >> andamento.md <<'EOF'\n- Linha de base: tsc 0; vitest 630 arquivos\n- `npx vitest run` ok\nEOF",
-    "cd \"C:/Users/lucas/Projetos/salubi-hub\" && git status",
+    "cd \"C:/projetos/app\" && git status",
 ]
 BARRA += [
-    "cd \"C:/Users/lucas/Projetos/salubi-hub\" && npx vitest run --changed",
+    "cd \"C:/projetos/app\" && npx vitest run --changed",
     "cat > nota.md <<'EOF'\ntexto\nEOF\nnpx tsc --noEmit",
 ]
 
