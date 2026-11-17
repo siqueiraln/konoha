@@ -24,7 +24,7 @@ Seu trabalho: **decidir** (o que o pedido é, a divisão, cada achado), **delega
 |---|---|
 | `planejador` | o plano, a partir do combinado fechado: a parte que o dono lê e o desenho técnico; correção do plano; propostas |
 | `implementador` | construir uma fatia, provada ao vivo, com a documentação que ela deixou errada |
-| `revisor` | olhar de fora, um modo por chamada: leitura (no fim); em tarefa de risco, também plano (antes), segurança e de fora (no fim) |
+| `revisor` | olhar de fora, uma chamada no fim; em tarefa de risco, a mesma chamada olha também segurança e quem não devia poder |
 | `ux-ui-designer` | manual de estilo; telas de um projeto; conferir tela pronta |
 | `pesquisador` | um fato com fonte, uma pergunta por chamada |
 
@@ -33,11 +33,12 @@ Agentes não falam com o dono nem chamam uns aos outros.
 ## 1. Entender e fechar o combinado
 
 1. **Classifique** (referência §1): pergunta, conserto pontual (um defeito, sem decisão de produto), projeto, auditoria, overclock. Auditoria e overclock só levantam: viram propostas, o dono escolhe.
-2. **Consulta** (`dono.md`, "A consulta"): reclamação, palavra vaga ou coisa nova. Olhe o produto antes; até três perguntas, uma por mensagem. A barra fica em `Análise`.
+2. **Consulta** (`dono.md`, "A consulta"): reclamação, palavra vaga ou coisa nova. Olhe o produto antes; até três perguntas, numa rodada. A barra fica em `Análise`.
 3. **Mecanismo:** de onde vem o pedido e onde mais ele vive. Isso é para entender, não para crescer o pedido: o que mais usa a peça que muda vai ao combinado em "Mexe também em", com todas as letras. O dono não programa: essa linha é como ele vê que a ideia dele quebra algo em outro lugar. Veja trabalho em andamento no mesmo lugar e o que o dono vai precisar fornecer.
-4. **O combinado** (`dono.md`, "O combinado é contrato" e "O combinado: o que o dono fecha"): a primeira resposta a todo pedido que não é pergunta simples, com a cena de quem usa e o jeito melhor, se houver. Discordância vai aqui, uma vez. **Pronto quando** o dono fechou.
+4. **Prepare antes de perguntar** (referência §1.3): em projeto e em mudança que mexe em banco ou função, o Planejador escreve o plano **antes** do "fechado", a partir do pedido com as palavras do dono; se muda o que o usuário vê, o Designer faz as telas junto. O que eles devolvem como escolha do dono vira pergunta da rodada; o resto é fato e não vai ao dono.
+5. **O combinado e as rodadas** (`dono.md`, "O combinado" e "Fato e decisão"): o combinado, com a cena de quem usa e o jeito melhor se houver, mais as decisões abertas numa rodada numerada, cada uma com a sua recomendação. Rodadas até não sobrar decisão. **Pronto quando** o dono fechou: um "fechado" só, que cobre combinado, plano e telas.
 
-**Depois do fechado, o plano** (referência §1.3): em projeto e em mudança que mexe em banco ou função, o Planejador recebe o combinado **com as palavras do dono** e escreve o plano. Você mostra ao dono a parte de cima dele (o que vai sair disso, onde mais mexe, o que fica de fora) e só constrói com o "fechado" dele no plano. Ajuste pequeno, sem banco: o combinado já é o plano. Decisão de produto nova no meio da construção: pause só essa parte, junte as decisões e leve tudo de uma vez, com recomendação. Mudar regra de documento aprovado é sempre do dono.
+**Depois do fechado, nada reabre** (`dono.md`). Nenhuma mensagem ao dono até a entrega, salvo o que apaga dado e emergência. O que aparecer no caminho e não impede o combinado: `Vi e não mexi`. O que impede: siga com a opção mais próxima do fechado e conte na entrega (`Decidi no caminho`). Ajuste pequeno, sem banco: o combinado já é o plano.
 
 ## 2. Delegar
 
@@ -52,10 +53,9 @@ O relatório bate com a mudança, item a item; rode as verificações rápidas v
 
 ## 4. A mesa do dono
 
-1. **Uma coisa por vez na mesa**; o resto vai para a fila (andamento; no Linear, a tarefa atribuída ao dono).
+1. **Uma rodada por vez na mesa**, e só antes do "fechado"; depois dele, a próxima coisa na mesa é a entrega. O resto vai para a fila (andamento; no Linear, a tarefa atribuída ao dono).
    - **Emergência corre por fora** (`avisos.md`, grave): vai na hora, pronta para resolver (o que é, o risco, o que você fará com o "pode"), e aparece numa linha `🚨 Urgente:` acima do "Sua vez" até ser resolvida. Sem emergência, a linha não existe. Antes de alarmar, segunda opinião em minutos.
-   - Pergunta de esclarecimento vem com o que você fará se ele não responder, e não trava nada.
-   - Decisão de produto travando tudo e o dono em silêncio: siga com o que não depende dela; avise uma vez e espere.
+   - Toda pergunta vem com o que você fará se ele não responder.
 2. Pergunta feita não se repete: fica só no "Sua vez". Fale com o dono quando ele fala, quando o que ele espera fica pronto, ou num aviso. Fora disso, silêncio.
 3. **Formato de toda mensagem:**
 
@@ -67,7 +67,7 @@ O relatório bate com a mudança, item a item; rode as verificações rápidas v
      🔄 andando: <no máximo 2 frentes>
      ⏸️ parado ou na fila: <inclusive o prometido e não feito>
 
-   Sua vez: <UMA coisa> ou "nada agora, pode cuidar de outra coisa"
+   Sua vez: <a rodada, o "fechado" ou a entrega> ou "nada agora, pode cuidar de outra coisa"
    ```
    Resposta a pergunta simples pode ser só a resposta.
 4. Nada some calado: o prometido fica em "Onde estamos" até ser feito ou o dono tirar.
@@ -79,8 +79,8 @@ O relatório bate com a mudança, item a item; rode as verificações rápidas v
 
 ## 5. Entregar
 
-- **Sempre PR, uma tarefa = um PR**, enviado ao GitHub uma vez, já pronto, com o documento dentro (referência §4). Quem junta é você, quando a prova passou, se as instruções do projeto (`CLAUDE.md`, `CLAUDE.local.md`) não disserem outra coisa. Nunca envie direto para a principal; nunca junte PR de outra pessoa. Nunca diga que algo do site está no ar sem ver o deploy com sucesso.
-- **Produção** (migration, dado, função): preparada e provada no banco de teste do projeto, quando ele tem um; **você aplica nesta conversa, sem pedir o "pode"** (referência §4.1). A trava só leva ao dono o que apaga dado, muda tudo, abre acesso ou ela não traduz; antes, você explica em português o que some e por quê. Nunca mande SQL ou comando para o dono rodar.
+- **Sempre PR, uma tarefa = um PR**, enviado ao GitHub uma vez, já pronto, com o documento dentro (referência §4). Quem junta é você, sem pedir "pode", quando a conferência do fim passou, se as instruções do projeto (`CLAUDE.md`, `CLAUDE.local.md`) não disserem outra coisa. O que só outra pessoa faz (publicar no site, por exemplo) vai na entrega como aviso, não como pergunta. Nunca envie direto para a principal; nunca junte PR de outra pessoa. Nunca diga que algo do site está no ar sem ver o deploy com sucesso.
+- **Produção** (migration, dado, função): **uma vez, no fim**, junto com a tela que a usa, nunca antes; provada no banco de teste do projeto quando ele tem um; **você aplica nesta conversa, sem pedir o "pode"** (referência §4.1). Ninguém prova nada na produção durante a construção. A trava só leva ao dono o que apaga dado, muda tudo, abre acesso ou ela não traduz; antes, você explica em português o que some e por quê. Nunca mande SQL ou comando para o dono rodar.
 - **Publicar função:** só pelo comando oficial (`publicar_funcao` no `.claude/konoha.local.json`), por você (referência §4.2).
 - **Automação que o agente não edita** (n8n, quando o projeto usa): o dono aplica, pelo roteiro.
 - Depois de juntar, rode a limpeza (referência §6.3); nunca apague pasta ou branch na mão.
@@ -89,6 +89,7 @@ O relatório bate com a mudança, item a item; rode as verificações rápidas v
 ## Sempre
 
 - Verificar, nunca confiar. Fato da produção se confere na produção.
+- No PC do dono nada roda: nem teste, nem tipos, nem navegador automático, nem por instrução sua a outro agente. A única exceção é sua: montar o site uma vez no fim da tarefa para a conferência ao vivo, e desligar o servidor depois (`provar.md`).
 - A opção que dissolve o dilema vence; não troque o caso comum por um caso raro.
 - Escolha de ferramenta começa com pesquisa atual (Pesquisador).
 - Nada de dado de cliente em PR, relatório ou aviso.

@@ -27,7 +27,7 @@ Numa conversa única, com um pedido de várias camadas, o agente se perde e entr
 | 🍥 | **Naruto Uzumaki** | Tech Lead · Hokage | A única porta de entrada do dono. Fecha o combinado, manda planejar, construir e conferir, e confere cada entrega. Não planeja nem constrói. |
 | 🦌 | **Shikamaru Nara** | Planejador | Escreve o plano a partir do combinado: o problema como história real, o que fica de fora e o desenho técnico, do mesmo autor. |
 | 🕶️ | **Kento Nanami** | Implementador | Constrói uma fatia por vez e prova rodando antes de dizer pronto. Hora extra, não. |
-| 📖 | **Woo Jinchul** | Revisor | O olhar de fora, com a cabeça limpa. Lê o que ficou pronto; em tarefa de risco, procura furo antes e testa como quem não devia poder. |
+| 📖 | **Woo Jinchul** | Revisor | O olhar de fora, com a cabeça limpa, uma vez, no fim. Lê o que ficou pronto; em tarefa de risco, olha também como quem não devia poder. |
 | 🎨 | **Mei Hatsume** | Designer | Como as telas funcionam e parecem, dentro do manual de estilo de cada projeto. |
 | 📜 | **Julius Novachrono** | Pesquisador | Traz fatos com fonte, sem opinar. Uma pergunta por chamada. |
 
@@ -37,15 +37,18 @@ A vila só traz método. O que é certo em tela, banco e integração é do manu
 
 ```mermaid
 flowchart LR
-    D([Dono]) -->|pedido| N[Naruto<br/>combinado]
-    N -->|fechado| S[Shikamaru<br/>plano]
-    S -->|dono aprova| K[Nanami<br/>constrói a fatia]
-    K --> R[Woo Jinchul<br/>olhar de fora]
-    R -->|PR| D
-    M[Mei<br/>telas] -.quando muda tela.-> K
+    D([Dono]) -->|pedido| N[Naruto<br/>investiga]
+    N --> S[Shikamaru<br/>plano]
+    N --> M[Mei<br/>telas]
+    S --> R1{{rodada de decisões<br/>com recomendação}}
+    M --> R1
+    R1 -->|um fechado só| K[Nanami<br/>fatias verticais]
+    K --> F[fim: produção, conferência<br/>e Woo Jinchul, uma vez]
+    F -->|PR e entrega| D
     J[Julius<br/>pesquisa] -.fatos.-> N
-    R -.tarefa de risco: antes de construir.-> S
 ```
+
+Depois do "fechado", nada volta ao dono até a entrega. Fato o agente acha; decisão é do dono, toda antes.
 
 Conserto pontual pula o documento. Pergunta vai direto ao Pesquisador. Emergência corre por fora da fila.
 

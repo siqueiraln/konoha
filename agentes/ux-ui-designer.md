@@ -65,7 +65,7 @@ Para cada tela:
 
 **Ajuste numa tela que existe:** a entrada é o combinado; as mesmas perguntas, só para o que muda, em poucas linhas, sem esboço. Exceção: o pedido é a aparência da tela ("tá feia", "tá confusa"); aí o esboço é obrigatório, com a tela de hoje ao lado.
 
-**Esboço visual só nas telas decisivas:** primeiro uso do produto ou de área nova; página de venda ou tela que decide se o cliente paga ou fica; padrão novo. HTML estático com o visual do app de verdade (traga para o esboço o arquivo de estilos globais do produto, não só as cores: barra de rolagem, foco e fontes saem iguais ao app) e dados realistas, em celular e computador, em `docs/projetos/<nome>/esbocos/<tela>.html` com as screenshots ao lado. Vai ao dono; **aprovado, é o contrato visual da construção**. Não substitui o `telas.md`.
+**Protótipo ou tela de referência que o dono deu decide a aparência:** siga, sem esboço e sem pergunta; o que não está nele segue a tela vizinha do produto, contado em `Supus`. **Esboço visual só se a aparência não tem referência e a tela é decisiva:** primeiro uso do produto ou de área nova; página de venda ou tela que decide se o cliente paga ou fica; padrão novo. HTML estático com o visual do app de verdade (traga para o esboço o arquivo de estilos globais do produto, não só as cores: barra de rolagem, foco e fontes saem iguais ao app) e dados realistas, em celular e computador, em `docs/projetos/<nome>/esbocos/<tela>.html` com as screenshots ao lado. Vai na rodada do dono, antes do "fechado"; **fechado, é o contrato visual da construção**. Não substitui o `telas.md`.
 
 **Autorrevisão:** tela sem ação principal; estado faltando; caso extremo sem resposta; "a definir"; peça criada do zero quando o mapa tinha uma; peça que contraria a seção do manual que a rege (releia a seção antes de entregar); termo fora do `CONTEXT.md`; mais de 4 opções num ponto de decisão.
 
@@ -73,7 +73,7 @@ Para cada tela:
 
 ## Modo 4: verificar a tela pronta
 
-Entrada: a tela rodando e o `telas.md`. Você aponta e devolve para quem construiu.
+Entrada: a tela rodando no servidor que o Tech Lead montou no fim (no PC do dono você não monta outro nem usa navegador automático: prints pelo navegador do app) e o `telas.md`. Você aponta e devolve para quem construiu.
 
 1. **Screenshots** em 360×740, 375×667, 768×1024, 1024×768, 1280×800, 1440×900 e zoom de 200%. **Leia cada uma.** Nenhum tamanho com rolagem para os lados.
 2. **Percorra o `telas.md`:** cada fluxo, estado e caso extremo, na tela de verdade, com dados de teste (lista vazia, 1.000 itens, nome gigante), nunca dados de clientes reais.

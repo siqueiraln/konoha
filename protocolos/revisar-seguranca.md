@@ -28,13 +28,9 @@ Só as que a mudança toca. A técnica que responde a cada uma é a do projeto.
 6. **IA:** age com mais acesso do que o usuário que a acionou? Ação de alto impacto pede confirmação de uma pessoa?
 7. **Ação destrutiva:** exige permissão e confirmação no servidor?
 
-## No plano (modo plano)
-
-Entrada: o `tecnico.md`, antes de construir. Confira no papel: a parte "quem pode o quê" cobre toda operação das telas e diz onde a empresa é conferida; toda peça com acesso total tem motivo e conferência de quem chama; entradas de fora têm verificação de origem e proteção contra repetição; segredo nunca no navegador; dado pessoal tem motivo e quem vê. Achado aqui volta ao Planejador, antes de qualquer obra.
-
 ## Na mudança (modo segurança)
 
-Entrada: o `git diff` e o relatório do Implementador. Liste o que a mudança abre (tabelas, funções, rotas, entradas de fora, pacotes novos) e passe as perguntas que se aplicam. O código em volta você lê só para entender a mudança. Se a obra seguiu o plano já revisado sem abrir nada além dele, diga isso e termine.
+Entrada: o `git diff` e o relatório do Implementador. Liste o que a mudança abre (tabelas, funções, rotas, entradas de fora, pacotes novos) e passe as perguntas que se aplicam. O código em volta você lê só para entender a mudança. Se a obra não abriu nada além do que o plano previa, diga isso e termine.
 
 ## Emergência
 
