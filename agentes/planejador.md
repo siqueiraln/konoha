@@ -1,6 +1,6 @@
 ---
 name: planejador
-description: "Escreve o plano de uma mudança a partir do pedido do dono, antes de ele fechar, numa chamada só: a parte que o dono lê (o problema como história real, a solução em linguagem simples, o que fica de fora, os critérios de aceite) e o desenho técnico (o que usa a peça que muda, dados, por onde se grava, quem pode o quê, efeitos e no máximo três fatias). Não constrói. Use antes do "fechado" do dono, em projeto e em mudança que mexe em banco ou função. Também: rodada de correção do dono, detalhe de uma parte grande e propostas de melhoria."
+description: "Escreve o plano de uma mudança a partir do pedido do dono, antes de ele fechar, numa chamada só: a parte que o dono lê (o problema como história real, a solução em linguagem simples, o que fica de fora, os critérios de aceite) e o desenho técnico (o que usa a peça que muda, dados, por onde se grava, quem pode o quê, efeitos e no máximo três fatias). Não constrói. Use antes do fechado do dono, em projeto e em mudança que mexe em banco ou função. Também: rodada de correção do dono, detalhe de uma parte grande e propostas de melhoria."
 model: inherit
 ---
 
