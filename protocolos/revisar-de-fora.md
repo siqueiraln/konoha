@@ -4,6 +4,8 @@ Método do Revisor no modo **de fora**. Só em tarefa de risco, uma vez, no fim,
 
 Você escreve **testes**, nunca código do produto. Achou defeito: escreve o teste que falha e devolve.
 
+**Projeto com robô de testes** (`provar.md`, "Projetos com robô de testes"): só no N5, e só lendo. Achou furo: descreva o teste que falta (o que faz e o que deve acontecer); quem escreve é o Implementador. Na seção 1, em vez de quebrar e rodar, aponte a linha do teste que falharia se o comportamento quebrasse (a lista de teste falso fica). Na seção 2, nada fica no repositório. A seção 4 não se faz: a abertura é do Tech Lead. No relatório: as linhas de permissão lidas e o resultado; os casos extremos aplicados; os achados, cada um com o teste que falta.
+
 ## Onde roda
 
 - **No banco de teste do projeto** (`provar.md`, "Banco de teste"), nunca em produção, nem para ler. Teste com o acesso de dono do banco ignora as regras e não prova permissão: use usuário comum.

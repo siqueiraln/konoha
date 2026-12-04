@@ -18,7 +18,7 @@ Numa conversa única, com um pedido de várias camadas, o agente se perde e entr
 - O dono não é programador. Ele decide **o quê** e **se vai para o ar**. O resto é com a vila.
 - **Uma coisa por vez na mesa do dono.** Os agentes trabalham muito nos bastidores; o que chega até ele é pouco, na hora certa, com o mapa de onde estamos.
 - **Nada é aceito pelo relato.** Todo "pronto" é conferido contra a mudança real.
-- **Sempre termina em PR.** Ninguém publica direto; o dono junta.
+- **Sempre termina em PR.** Ninguém publica direto; o Tech Lead junta quando a prova passou, salvo onde o projeto diz outra coisa.
 
 ## A vila
 
@@ -48,7 +48,7 @@ flowchart LR
     J[Julius<br/>pesquisa] -.fatos.-> N
 ```
 
-Depois do "fechado", nada volta ao dono até a entrega. Fato o agente acha; decisão é do dono, toda antes.
+Pedido dentro do normal vai direto, sem "fechado?". Depois do "fechado", o decidido não volta ao dono até a entrega. Fato o agente acha; o que passa do normal (custo, resultado, consequência) é o freio: vai ao dono uma vez, antes de gastar, com a recomendação.
 
 Conserto pontual pula o documento. Pergunta vai direto ao Pesquisador. Emergência corre por fora da fila.
 
@@ -58,6 +58,8 @@ Conserto pontual pula o documento. Pergunta vai direto ao Pesquisador. Emergênc
 |---|---|
 | [`agentes/`](agentes) | Os seis agentes, um arquivo cada, no formato de subagente do Claude Code |
 | [`protocolos/`](protocolos) | Como a empresa trabalha: comunicação, avisos ao dono, métodos de desenho e de tela, a referência do Tech Lead. Nenhuma regra de conteúdo: o que é certo em tela, banco e integração é do manual de cada projeto |
+| [`pesquisa/`](pesquisa) | Como outros resolveram problemas de método, com índice em [`pesquisa/LEIA-ME.md`](pesquisa/LEIA-ME.md): o que se lê antes de propor um jeito de fazer |
+| [`ferramentas/`](ferramentas) | O que mede, sem depender de lembrar: `uso-da-semana.py` diz quanto cada conta usou desde sábado 19h e quanto disso foi prova (para o teto de provas) |
 | [`modelos/`](modelos) | Modelos de documento de projeto, PR e overclock |
 | [`modelos/partida/`](modelos/partida) | Material de partida para produto novo sem manual (estilo, banco, casos extremos). Nenhum agente lê no dia a dia |
 | [`hooks/`](hooks) | O que não depende de o agente lembrar (abaixo) |
@@ -126,4 +128,4 @@ Conferir a ponte: `python cursor/ganchos/testar-ponte.py`.
 
 ---
 
-<p align="center"><i>"Eu não volto atrás na minha palavra. Esse é o meu jeito ninja."</i><br>— e o PR fica para o dono juntar.</p>
+<p align="center"><i>"Eu não volto atrás na minha palavra. Esse é o meu jeito ninja."</i></p>
