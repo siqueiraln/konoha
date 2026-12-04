@@ -298,6 +298,8 @@ def _sem_avisos(texto: str) -> str:
 
     Sem isto, uma palavra num aviso do Orca disparava costume fora de hora (04/12: "áudios" na lista de conversas).
     """
+    if "<task-notification>" in texto or texto.lstrip().startswith("[SYSTEM NOTIFICATION"):
+        return ""  # aviso de tarefa em segundo plano: não é pedido de ninguém
     if texto.startswith("[Orca") and ">>>" in texto:
         texto = texto.rsplit(">>>", 1)[1].strip()
     while texto.startswith("[Orca") and "]" in texto:
