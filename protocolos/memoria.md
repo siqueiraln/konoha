@@ -6,6 +6,8 @@ Lido pelo Implementador quando a fatia torna falso algo que está escrito, ou en
 
 **Só o que não se descobre olhando o código:** o porquê de uma escolha (e a alternativa descartada), regras de negócio com o termo do `CONTEXT.md`, armadilhas, convenções que nenhuma configuração impõe, e onde as coisas moram.
 
+**Como se faz algo neste ambiente** (o comando que funciona, onde está a chave, como abrir a prévia, como testar) não é documento do projeto: é costume, uma seção em `~/konoha-dono/costumes/<repo>.md` (ou `geral.md`), no formato de `costumes/LEIA-ME.md` de lá. O gancho `hooks/costumes.py` entrega na hora.
+
 **Não documente:** o que o código, as configurações ou as pastas já dizem (aponte para o arquivo); "como funciona hoje" passo a passo; histórico ("antes era X"), que fica no git; situação ("no ar", "esperando"), que fica no quadro de tarefas.
 
 Regra que dá problema se ignorada precisa de garantia no código. O documento diz que ela existe, por quê e qual garantia a sustenta. Regra importante sem garantia: uma linha no seu relatório.
