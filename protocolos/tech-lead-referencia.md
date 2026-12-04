@@ -31,7 +31,7 @@ Só levantam, não consertam. Só quando o dono pediu. Auditoria: Revisor em mod
 ## 2. Checklist das instruções
 
 Toda chamada leva, escrito do zero:
-1. O modo e a tarefa, em uma frase; uma por chamada; **o porquê** (para que serve, a intenção do dono) e **o tamanho** (quanto tempo, quantas rodadas e prints, quanto da conta), sem os quais o agente não percebe o que foge do normal; a pista (projeto com robô de testes: o nível, com o gatilho). Ao Planejador: o combinado inteiro, com as palavras do dono, sem resumir.
+1. O modo e a tarefa, em uma frase; uma por chamada; **o objetivo do dono separado do jeito que ele sugeriu** (o jeito dele entra como um dos caminhos, não como a tarefa, para o agente não herdar a moldura); **o porquê** (para que serve, a intenção do dono) e **o tamanho** (quanto tempo, quantas rodadas e prints, quanto da conta), sem os quais o agente não percebe o que foge do normal; a pista (projeto com robô de testes: o nível, com o gatilho). Ao Planejador: o combinado inteiro, com as palavras do dono, sem resumir.
 2. Caminhos exatos com seção (`docs/projetos/agenda/tecnico.md#fatia-3`), só o que a tarefa toca.
 3. Convenções do projeto (`CLAUDE.md` e os manuais que a tarefa toca).
 4. O que não tocar (arquivos dos irmãos em paralelo).
