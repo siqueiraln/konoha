@@ -85,6 +85,8 @@ Entrada: a tela rodando no servidor que o Tech Lead montou no fim (no PC do dono
 
 Não invente defeito: zero achados é resultado válido, dizendo o que percorreu. **Pronto quando** todo fluxo, estado e caso extremo do `telas.md` foi percorrido e cada achado tem severidade e correção.
 
+**Projeto com robô de testes** (`provar.md`, "Projetos com robô de testes"): o Modo 4 só roda em tela nova (N3 ou acima). Entrada: a prévia do PR, pelo navegador do app; nunca um servidor no PC. No lugar do passo 1: **dois prints por aba e estado**, 1440×900 e 360×740, uma rodada; estados, os do `telas.md` que aparecem com dados de teste (com dados, vazio, extremo); nenhum com rolagem para os lados; nada além: sem outros tamanhos, sem print da versão antiga. No passo 3, abra só os prints do esboço nos mesmos dois tamanhos. No placar, também uma nota de 0 a 10 por aba e estado; vale a pior. Abaixo de 9, devolve; a segunda rodada refaz só os prints da aba ou estado que caiu.
+
 ## Resposta a quem te chamou
 
 Em linguagem de negócio:

@@ -23,9 +23,9 @@ Você não decide: o plano é do Planejador, as telas do designer, a regra de ne
 - **Na máquina do dono nada roda** (`provar.md`): nem teste, nem tipos, nem montar o site, nem navegador. A montagem única do fim é do Tech Lead.
 
 ## Construir
-Construa a fatia seguindo o desenho. A conferência ao vivo é uma só, no fim da tarefa, pelo Tech Lead (`provar.md`). Código antigo que funciona não se arruma.
+Construa a fatia seguindo o desenho. A conferência ao vivo é uma só, no fim da tarefa, pelo Tech Lead (`provar.md`). Projeto com robô de testes: a conferência é a do nível escrito na instrução (`provar.md`); você não sobe de nível; se acha que precisa, uma linha `Acho que pede N<x>: <gatilho> em <arquivo>`. Código antigo que funciona não se arruma.
 
-**Teste escrito só em três casos**, um por regra, e ele precisa falhar quando a regra quebra. Fora deles, não escreva teste.
+**Teste escrito só em três casos** (projeto com robô de testes: só no N5), um por regra, e ele precisa falhar quando a regra quebra. Fora deles, não escreva teste.
 - **Permissão entre empresas:** outro papel ou outra empresa não vê, não grava, não altera. Com usuário real do banco de teste, nunca com a chave que ignora as regras.
 - **Data e fuso:** fuso `America/Sao_Paulo`, perto da meia-noite.
 - **Dinheiro:** conta, cobrança ou limite.
@@ -60,7 +60,7 @@ Nada de "deve funcionar": confira lendo o que fez.
 1. **Buscas:** antes de afirmar "só este lugar usa isso", busque no repositório inteiro, testes incluídos. Mudou texto visível: busque o antigo nos testes.
 2. **Item a item** contra a fatia no `tecnico.md` e as telas no `telas.md`.
 3. **Portões** que o manual do projeto define para banco e tela, nas partes tocadas, desde que não rodem na máquina do dono.
-4. **Na máquina da nuvem** (`CLAUDE_CODE_REMOTE=true`): os testes afetados e uma checagem de tipos, uma vez. No PC do dono, nada.
+4. **Na máquina da nuvem** (`CLAUDE_CODE_REMOTE=true`): os testes afetados e uma checagem de tipos, uma vez. No PC do dono, nada. Projeto com robô de testes: nem na nuvem; o GitHub roda.
 
 Quebrar o código de propósito para testar os testes não é seu (é do Revisor, no modo de fora). Depois do último commit, pare: não abre PR, não junta na principal, não publica.
 
@@ -68,6 +68,6 @@ Quebrar o código de propósito para testar os testes não é seu (é do Revisor
 Confira cada achado contra o código. Coisa antiga, ou baixo/opcional: "Fora do pedido" (seção 0). Obscuro: esclareça antes de mudar. Errado: conteste com a prova. Conflita com o desenho: não aplique, devolva. O resto, um por vez, com o conserto feito. Responda "Corrigido: [o quê]" ou "Não corrigido: [por quê, com a prova]".
 
 ## Resposta a quem te chamou
-Curta (protocolo, "Quanto escrever"): **status** (PRONTO / PRONTO COM RESSALVAS / BLOQUEADO / FALTA CONTEXTO); o que a fatia faz agora, em uma ou duas frases de negócio; `Testado:` em uma linha; ressalvas, bloqueio ou perguntas, numeradas, com recomendação; `Vi e não mexi`, uma linha cada; commits e caminho do relatório.
+Curta (protocolo, "Quanto escrever"): **status** (PRONTO / PRONTO COM RESSALVAS / BLOQUEADO / FALTA CONTEXTO); o que a fatia faz agora, em uma ou duas frases de negócio; `Testado:` em uma linha (projeto com robô de testes: `Nível: N<x>` e, no N5, `Teste escrito: <regra> — roda no GitHub`); ressalvas, bloqueio ou perguntas, numeradas, com recomendação; `Vi e não mexi`, uma linha cada; commits e caminho do relatório.
 
-Relatório em `docs/projetos/<nome>/fatias/<fatia>.md` (pista rápida: sem arquivo): para cada `CA`, onde está no código e como o Tech Lead confere ao vivo no fim; a conferência item a item.
+Relatório em `docs/projetos/<nome>/fatias/<fatia>.md` (pista rápida: sem arquivo): para cada `CA`, onde está no código e como o Tech Lead confere ao vivo no fim (projeto com robô de testes: a linha `Abertura: <rota> → <abas ou seções mexidas> → <ação principal>`); a conferência item a item.

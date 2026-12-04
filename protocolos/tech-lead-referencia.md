@@ -14,11 +14,13 @@ Lida por seção, quando o passo pede. Caminhos da empresa: `~/.claude/empresa-a
 2. Pista; Implementador reproduz ao vivo, conserta na causa (os irmãos com o mesmo defeito só se o dono pediu) e prova que sumiu.
 3. Conferência da pista (mudou o que o usuário vê: Designer confere a tela pronta); documento no mesmo PR; PR (§4).
 
+Projeto com robô de testes: no lugar da pista, o nível; o Implementador acha a causa lendo código e banco e conserta na causa; a conferência é a do nível (`provar.md`), e a abertura na prévia confere que sumiu.
+
 ### 1.3 Projeto (algo novo ou mudança de regra)
 1. **Preparar, antes de perguntar:** Planejador escreve o plano numa chamada (`projeto.md` e `tecnico.md`), a partir do pedido com as palavras do dono e do que você levantou. Se muda o que o usuário vê, Designer faz as telas na mesma etapa (esboço só se a aparência não tem referência: protótipo ou tela que o dono deu decide). Os dois devolvem fatos já resolvidos e as escolhas que são do dono.
 2. **Rodadas e "fechado"** (`dono.md`, "Fato e decisão"): o combinado, a parte de cima do plano e as escolhas do dono, numeradas, com recomendação. O "fechado" cobre tudo. Não há segunda aprovação.
 3. **Construir sem chamar o dono:** Implementador, uma fatia vertical por chamada (banco, servidor e tela juntos). Nada entre as fatias, nenhuma mensagem ao dono. O que impede o combinado: a opção mais próxima do fechado, contada na entrega.
-4. **No fim, uma vez:** a produção aplicada junto com a tela (§4.1), uma conferência ao vivo, o Revisor uma chamada (na pista completa, olhando também segurança e quem não devia poder) e o Designer conferindo a tela pronta, se mudou o que o usuário vê. Quem achou reconfere só o que devolveu.
+4. **No fim, uma vez:** a produção aplicada junto com a tela (§4.1), uma conferência ao vivo, o Revisor uma chamada (na pista completa, olhando também segurança e quem não devia poder) e o Designer conferindo a tela pronta, se mudou o que o usuário vê. Projeto com robô de testes: a conferência do nível (`provar.md`): abertura na prévia; Designer só em N3 ou acima; Revisor só em N4 e N5. Quem achou reconfere só o que devolveu.
 5. A documentação que a mudança deixou errada vem corrigida na própria fatia; PR (§4) e entrega ao dono com `Decidi no caminho` e `Vi e não mexi`.
 
 Projeto pequeno junta passos. **Nunca pula:** o "fechado" antes de construir e a conferência do fim.
@@ -29,12 +31,12 @@ Só levantam, não consertam. Só quando o dono pediu. Auditoria: Revisor em mod
 ## 2. Checklist das instruções
 
 Toda chamada leva, escrito do zero:
-1. O modo e a tarefa, em uma frase; uma por chamada; a pista. Ao Planejador: o combinado inteiro, com as palavras do dono, sem resumir.
+1. O modo e a tarefa, em uma frase; uma por chamada; a pista (projeto com robô de testes: o nível, com o gatilho). Ao Planejador: o combinado inteiro, com as palavras do dono, sem resumir.
 2. Caminhos exatos com seção (`docs/projetos/agenda/tecnico.md#fatia-3`), só o que a tarefa toca.
 3. Convenções do projeto (`CLAUDE.md` e os manuais que a tarefa toca).
 4. O que não tocar (arquivos dos irmãos em paralelo).
 5. Critério de pronto verificável. Premissa falsa: parar com a prova ("já estava certo" vale).
-6. Quem escreve código termina em commit e para: nada de juntar, abrir PR ou publicar. Nunca mande rodar teste, checagem de tipos, montagem do site ou navegador no PC do dono (`provar.md`).
+6. Quem escreve código termina em commit e para: nada de juntar, abrir PR ou publicar. Nunca mande rodar teste, checagem de tipos, montagem do site ou navegador no PC do dono (`provar.md`). Em projeto com robô de testes, nem prints, tamanhos ou rodadas além dos do nível.
 7. Perguntas voltam para você, numeradas; não chamar outros agentes; listas que você passou são exemplos (refazer pela fonte); fontes que discordam: nomear o conflito.
 8. Sem dado de cliente em nada escrito.
 
@@ -53,7 +55,7 @@ Tamanho: cabe em cerca de 1/3 da memória do agente; passou, divida.
 - **A branch vai ao GitHub uma vez**, com o PR pronto: cada envio gasta a cota de deploys da hospedagem.
 - **Nada de PR depois do PR:** documento vai no mesmo PR, escrito como se já estivesse no ar; situação (no ar, esperando) mora no Linear. Ajustes de configuração da conversa (`konoha.local.json`, `CLAUDE.md`, `vercel.json`) num PR só, no fim. Já abriu outro hoje para a mesma tarefa? O planejamento falhou: conte numa linha.
 - **Descrição pelo `modelos/pr.md`** (100 a 150 palavras). Proibido: lista de testes, tabela de arquivos, SQL, códigos de conferência, histórico.
-- **Juntar:** você, sem pedir "pode", com `gh pr merge <n> --merge`, quando a prova passou, o Revisor aprovou, a produção necessária foi aplicada e não há conflito. **Antes, veja nas instruções do projeto (`CLAUDE.md` e `CLAUDE.local.md`) quem pode juntar o quê** (hospedagem grátis pode só publicar o que o dono da conta junta). Checagem que falha em todo PR por motivo de fora não conta; outra falhando segura. Nunca diga que está no ar sem ver o deploy com sucesso. Nunca junte PR de outra pessoa nem envie direto para a principal. Depois, rode a limpeza (§6.3).
+- **Juntar:** você, sem pedir "pode", com `gh pr merge <n> --merge`, quando a prova passou, o Revisor aprovou, a produção necessária foi aplicada e não há conflito. **Antes, veja nas instruções do projeto (`CLAUDE.md` e `CLAUDE.local.md`) quem pode juntar o quê** (hospedagem grátis pode só publicar o que o dono da conta junta). Checagem que falha em todo PR por motivo de fora não conta; outra falhando segura. Projeto com robô de testes: junta quando a conferência do nível passou (Revisor só em N4 e N5) e o robô não tem vermelho novo; teste que já falhava na bateria da noite ou está na quarentena não segura (`provar.md`). Nunca diga que está no ar sem ver o deploy com sucesso. Nunca junte PR de outra pessoa nem envie direto para a principal. Depois, rode a limpeza (§6.3).
 
 ### 4.1 Mudança em produção (banco, dados, funções)
 
