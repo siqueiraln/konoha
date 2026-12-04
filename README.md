@@ -73,6 +73,7 @@ A lição mais cara da vila: agente esquece regra, mesmo explícita. O que impor
 - **🗂️ Barra lateral** ([`barra-lateral.py`](hooks/barra-lateral.py)): a conversa com tarefa não termina a resposta com a barra desatualizada. Título com o assunto, grupo com o andamento, e `Sua vez` quando está esperando o dono.
 - **🧹 Limpeza** ([`limpeza-git.py`](hooks/limpeza-git.py)): PR juntado não deixa pasta de trabalho nem branch para trás, no computador e no GitHub. Só apaga o que tem certeza de estar na versão principal e sem trabalho pendente. Antes, põe a pasta principal em dia com o GitHub: só avança, e não mexe se algum arquivo que a atualização traz tiver versão local.
 - **📬 Na hora** ([`na-hora.py`](hooks/na-hora.py)): o que o dono já decidiu chega a quem vai usar, sem depender de lembrar de procurar. No começo da conversa, o índice do repositório privado do dono (`~/konoha-dono/LEIA-ME.md`) e o das pesquisas; ao designer, onde estão os veredictos de tela do projeto; ao planejador, o jeito do dono, a página do projeto e o índice das pesquisas (a memória da conversa principal não chega aos subagentes). Entrega caminhos, nunca o conteúdo do repositório do dono.
+- **🧭 Costumes** ([`costumes.py`](hooks/costumes.py)): o que já se fez uma vez não se pergunta nem se redescobre. Cada "como se faz X aqui" (o comando, o caminho, onde está a chave, como testar) mora em `~/konoha-dono/costumes/` e chega na hora: junto do pedido que fala daquilo, no começo do subagente cuja instrução fala daquilo, e logo depois do resultado que mostra o erro conhecido. A rotina da madrugada lê as conversas do dia (`costumes.py varrer`) e escreve os costumes novos.
 - **🧪 Testes e replay**: cada gancho tem teste, e o [`replay-trava.py`](hooks/replay-trava.py) roda a trava nas chamadas reais das conversas antes de qualquer mudança, para ela não encher o dono de perguntas.
 
 ## Instalar
@@ -112,6 +113,14 @@ O `na-hora.py` entra em dois eventos, ao lado dos que já estão lá (o Claude C
   { "matcher": "^(ux-ui-designer|planejador)$",
     "hooks": [ { "type": "command", "command": "python \"<pasta do projeto>/hooks/na-hora.py\"", "timeout": 10 } ] }
 ]
+```
+
+O `costumes.py` entra em três eventos (o `SubagentStart` sem matcher, para chegar a qualquer subagente):
+
+```json
+"UserPromptSubmit": [ { "hooks": [ { "type": "command", "command": "python \"<pasta do projeto>/hooks/costumes.py\"", "timeout": 10 } ] } ],
+"SubagentStart":    [ { "hooks": [ { "type": "command", "command": "python \"<pasta do projeto>/hooks/costumes.py\"", "timeout": 10 } ] } ],
+"PostToolUse":      [ { "matcher": "Bash|PowerShell|WebFetch|mcp__.*", "hooks": [ { "type": "command", "command": "python \"<pasta do projeto>/hooks/costumes.py\"", "timeout": 10 } ] } ]
 ```
 
 No Codex o formato é o mesmo, em `~/.codex/hooks.json` (ou `$CODEX_HOME/hooks.json`); gancho novo só roda depois de aprovado uma vez em `/hooks`.
