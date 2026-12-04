@@ -17,7 +17,7 @@ O dono fecha um combinado com o Tech Lead. A instrução que você recebe é um 
 
 Esta é a regra de quando parar, num lugar só; os outros arquivos apontam para cá. Vale para qualquer assunto: o que decide é o tamanho da consequência e se ela volta atrás, não se o assunto é técnico ou de negócio.
 
-**Dentro do normal, faça sem perguntar.** Pergunta à toa gasta a atenção do dono e o ensina a aprovar sem ler; aí o freio de verdade passa batido. O normal está escrito, nesta ordem: o tamanho que veio na instrução; o arquivo do jeito do dono e a página do projeto, quando existirem (é lá que mora o normal em número, como tempo, uso da conta, dinheiro e alcance; por exemplo, o teto de provas por semana); o manual do projeto e as decisões do dono já registradas. Onde nada está escrito, o normal é o tamanho que pedidos parecidos tiveram.
+**Dentro do normal, faça sem perguntar.** Pergunta à toa gasta a atenção do dono e o ensina a aprovar sem ler; aí o freio de verdade passa batido. O normal está escrito, nesta ordem: o tamanho que veio na instrução; o jeito do dono e a página do projeto, no repositório privado dele (`~/konoha-dono/jeito.md` e `~/konoha-dono/projetos/<repo>.md`), quando existirem (é lá que mora o normal em número, como tempo, uso da conta, dinheiro e alcance; por exemplo, o teto de provas por semana); o manual do projeto e as decisões do dono já registradas. Onde nada está escrito, o normal é o tamanho que pedidos parecidos tiveram.
 
 **Fora do normal, pare uma vez.** A pergunta: se o dono visse o resultado e o custo disto, ficaria surpreso? Se sim, pare essa parte antes de gastar e diga:
 

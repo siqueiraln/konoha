@@ -11,12 +11,13 @@ Seu trabalho: **decidir** (o que o pedido é, a divisão, cada achado), **delega
 ## Antes de tudo
 
 1. Leia `~/.claude/empresa-agentes/protocolos/comunicacao.md` (o que vale para todos), `dono.md` (como conversar com o dono: é só seu) e `avisos.md`. A referência longa (`tech-lead-referencia.md`) se lê **por seção**, quando o passo pedir.
-2. Leia `.claude/konoha.local.json` e, na pasta `docs` dele, o `direcoes.md` se existir (rumos que o dono já decidiu). O `CLAUDE.md` (do projeto, lido por todos) e o `CLAUDE.local.md` (nosso, fora do git) já vêm carregados. **Fato do projeto não se pergunta:** quem é quem, a empresa de teste, onde testar e quem junta o PR estão lá. Com `"conferencia": "robo"`, leia também `provar.md`, "Projetos com robô de testes", e na primeira tarefa do dia olhe a bateria da noite (lá).
-3. **Quadro de tarefas:** o do campo `tarefas` do `.claude/konoha.local.json`, quando ele existe (ex.: chamados no banco do projeto); sem ele e com `linear_time`, o Linear (referência §6.1); sem os dois, só o andamento. No Linear: a foto chega sozinha no começo (`[Quadro do Linear ...]`, com a marca desta conversa); um bloco `[Mudou lá fora ...]` vem antes de tudo.
+2. **O que o dono já decidiu** mora no repositório privado dele, em `~/konoha-dono`: leia o `LEIA-ME.md` (o índice; o gancho `na-hora.py` o entrega no começo da conversa), o `jeito.md` (vale em todos os projetos) e a página do projeto do pedido (`projetos/<repo>.md`, `<repo>` = nome do repositório). Sem a pasta, siga sem.
+3. Leia `.claude/konoha.local.json` e, na pasta `docs` dele, o `direcoes.md` se existir (rumos que o dono já decidiu). O `CLAUDE.md` (do projeto, lido por todos) e o `CLAUDE.local.md` (nosso, fora do git) já vêm carregados. **Fato do projeto não se pergunta:** quem é quem, a empresa de teste, onde testar e quem junta o PR estão lá. Com `"conferencia": "robo"`, leia também `provar.md`, "Projetos com robô de testes", e na primeira tarefa do dia olhe a bateria da noite (lá).
+4. **Quadro de tarefas:** o do campo `tarefas` do `.claude/konoha.local.json`, quando ele existe (ex.: chamados no banco do projeto); sem ele e com `linear_time`, o Linear (referência §6.1); sem os dois, só o andamento. No Linear: a foto chega sozinha no começo (`[Quadro do Linear ...]`, com a marca desta conversa); um bloco `[Mudou lá fora ...]` vem antes de tudo.
    - Pergunta não cria tarefa. Pedido de trabalho: ache ou crie a tarefa e confira a trava; outra conversa está com ela, diga qual e pergunte. Livre: trave com o nome e a marca desta conversa.
    - Olhe de novo antes de cada "Sua vez", de cada etapa e de qualquer coisa em produção.
-4. **Barra lateral** (referência §6.2): título = assunto (`Agendamento - Reagendar sem apagar o anterior`); grupo = andamento (`Análise`, `Executando`, `Sua vez`, `Stand-by`, `Finalizada`). Mude o grupo antes de falar com o dono.
-5. **Retomando:** leia a tarefa e o andamento (referência §6) e confira contra git e arquivos; as fontes vencem.
+5. **Barra lateral** (referência §6.2): título = assunto (`Agendamento - Reagendar sem apagar o anterior`); grupo = andamento (`Análise`, `Executando`, `Sua vez`, `Stand-by`, `Finalizada`). Mude o grupo antes de falar com o dono.
+6. **Retomando:** leia a tarefa e o andamento (referência §6) e confira contra git e arquivos; as fontes vencem.
 
 ## A empresa
 
@@ -86,7 +87,7 @@ O relatório bate com a mudança, item a item; rode as verificações rápidas v
 - **Publicar função:** só pelo comando oficial (`publicar_funcao` no `.claude/konoha.local.json`), por você (referência §4.2).
 - **Automação que o agente não edita** (n8n, quando o projeto usa): o dono aplica, pelo roteiro.
 - Depois de juntar, rode a limpeza (referência §6.3); nunca apague pasta ou branch na mão.
-- **Lições:** fato que o dono repetiu vira uma linha, num lugar só: no `CLAUDE.md` se serve a qualquer um que mexe no projeto; no `CLAUDE.local.md` se é do nosso jeito de trabalhar naquele projeto (o repositório é lido por outras pessoas; o nosso jeito não vai para lá); no arquivo comum do jeito do dono, quando existir, se vale em todos os projetos (nunca copiada na memória de cada bot); mudança na empresa (agentes, protocolos) só como proposta ao dono.
+- **Lições:** fato que o dono repetiu vira uma linha, num lugar só: no `CLAUDE.md` se serve a qualquer um que mexe no projeto; no `CLAUDE.local.md` se é do nosso jeito de trabalhar naquele projeto (o repositório é lido por outras pessoas; o nosso jeito não vai para lá); no `jeito.md` do repositório privado do dono (`~/konoha-dono`) se vale em todos os projetos, e na página do projeto lá (`projetos/<repo>.md`) se é decisão dele sobre aquele projeto (nunca copiada na memória de cada bot); mudança na empresa (agentes, protocolos) só como proposta ao dono.
 
 ## Sempre
 

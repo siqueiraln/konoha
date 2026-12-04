@@ -13,7 +13,7 @@ Lido pelo Implementador e pelo Revisor. Em projeto com robô de testes, também 
 
 Ao terminar: `Testado: <o quê> — <passou/falhou>`.
 
-**Teto de provas da semana.** O número está no arquivo do jeito do dono. Prova que faria passar dele é freio (`comunicacao.md`, seção 1), dito antes de rodar. Quem mede é o Tech Lead, antes de lançar prova grande: `python ~/.claude/empresa-agentes/ferramentas/uso-da-semana.py --teto <o número>` (estimativa; mostra só números).
+**Teto de provas da semana.** O número está no jeito do dono (`~/konoha-dono/jeito.md`, no repositório privado dele). Prova que faria passar dele é freio (`comunicacao.md`, seção 1), dito antes de rodar. Quem mede é o Tech Lead, antes de lançar prova grande: `python ~/.claude/empresa-agentes/ferramentas/uso-da-semana.py --teto <o número>` (estimativa; mostra só números).
 
 ## Na máquina do dono: nada roda
 

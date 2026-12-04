@@ -1,6 +1,6 @@
 """Quanto cada conta do Claude usou desde o último sábado às 19h (Brasília), e quanto disso foi prova.
 
-Para que serve: o teto de provas da semana (o número mora no arquivo do jeito do dono)
+Para que serve: o teto de provas da semana (o número mora no jeito do dono, `~/konoha-dono/jeito.md`)
 só pode ser cumprido se alguém mede. Passou do teto, é freio (protocolos/comunicacao.md, seção 1).
 
 O que mede: o "peso" de uso de cada conversa, somando os tokens de cada resposta pelo
