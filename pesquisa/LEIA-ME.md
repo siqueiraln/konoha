@@ -19,3 +19,4 @@ Pesquisa nova de método entra nesta pasta com uma linha aqui: o assunto e quand
 | `referencias-de-telas.md` | Mobbin e alternativas para ver telas reais | o designer precisar de referência visual |
 | `aprovacao-que-se-julga.md` | aprovação humana que a pessoa consegue julgar: efeito calculado, "não sei" com nome, cansaço de aprovar | for mexer na trava ou em qualquer pergunta de "pode?" ao dono |
 | `mudanca-que-volta-atras.md` | tornar reversível mudança destrutiva no banco (cópia antes, PITR do Supabase, n8n e funções) | for decidir se algo grave pode passar por ser reversível |
+| `testar-agente-de-cliente.md` | provar mudança no agente de IA de um cliente sem chegar a gente real nem gastar o crédito dele (trocar só o canal; cópia só nascida do real) | for provar ou montar prova de agente de IA de cliente |
