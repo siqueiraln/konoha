@@ -17,3 +17,5 @@ Pesquisa nova de método entra nesta pasta com uma linha aqui: o assunto e quand
 | `tufte.md` | Edward Tufte: números e dados na tela | a tela mostrar números |
 | `refactoring-ui.md` | Refactoring UI: tela crua que vira boa | for melhorar a aparência de uma tela |
 | `referencias-de-telas.md` | Mobbin e alternativas para ver telas reais | o designer precisar de referência visual |
+| `aprovacao-que-se-julga.md` | aprovação humana que a pessoa consegue julgar: efeito calculado, "não sei" com nome, cansaço de aprovar | for mexer na trava ou em qualquer pergunta de "pode?" ao dono |
+| `mudanca-que-volta-atras.md` | tornar reversível mudança destrutiva no banco (cópia antes, PITR do Supabase, n8n e funções) | for decidir se algo grave pode passar por ser reversível |

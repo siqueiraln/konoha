@@ -1,7 +1,14 @@
 """Trava do banco e do n8n: leitura livre; na produção, só o que apaga pergunta.
 
+O dono aprova consequência, nunca comando (decisão de 04/12/2026). Toda pergunta
+que vai a ele diz, na própria caixa, o que muda, em quais dados e de quem, quantos
+registros e se volta atrás (consequencia.py). A trava calcula o que consegue; o
+resto o agente escreve na ficha (linhas `-- DONO` ou `# DONO` no começo do
+comando). Sem as quatro respostas a pergunta não vai ao dono: a trava devolve ao
+agente ("deny") dizendo o que falta. Nada que hoje é segurado passa sozinho.
+
 Gancho PreToolUse do Claude Code. Recebe a chamada de ferramenta em JSON pela
-entrada padrão e responde:
+entrada padrão e responde (onde abaixo diz PERGUNTA, leia: vai ao dono com a ficha):
 - produção, execute_sql e apply_migration: PASSA o que só acrescenta ou ajusta
   (inserir, mudar linhas com filtro, criar tabela, coluna, função, regra de
   acesso fechada) e o que apaga só dentro da empresa de teste (campo
@@ -13,7 +20,10 @@ entrada padrão e responde:
   login como o projeto declara; PERGUNTA se não;
 - outras ferramentas do Supabase que alteram algo (branches, pausar, restaurar):
   PERGUNTA;
-- terminal: comando que altera o Supabase remoto, ou psql fora do banco local:
+- terminal: comando que altera o Supabase remoto: PERGUNTA; psql fora do banco
+  local e SQL pela API do Supabase (/database/query): a trava lê o SQL do próprio
+  comando (aspas, heredoc, arquivo .sql citado) e aplica a mesma regra do
+  execute_sql; SQL que ela não vê inteiro (montado em script, arquivo de antes)
   PERGUNTA; psql no banco local (Docker, localhost) passa;
 - MCP do n8n: ferramentas de leitura passam; qualquer outra (executar, publicar,
   criar, editar, testar, apagar) PERGUNTA;
@@ -22,8 +32,9 @@ entrada padrão e responde:
   PERGUNTAM;
 - select que chama função do banco que grava (achada nas migrations do projeto),
   gravação pela API do Supabase e script que grava no Supabase: PERGUNTA;
-- toda pergunta diz em português o que a mudança faz, com ⚠️ no que é grave
-  (traduzir.py). O dono não lê SQL: a tela é o que ele avalia;
+- toda pergunta traz, em português, o efeito (frase do agente, ✍️), o que a trava
+  conferiu no comando (⚠️ no grave, traduzir.py), de quem, quantos e se volta
+  atrás. O dono não lê SQL: a caixa é o que ele avalia, e ela cobre a conversa;
 - projeto ESPELHO (campo banco_espelho do `.claude/konoha.local.json`: cópia da
   estrutura de produção, sem dado de cliente): consulta que grava, migration e
   publicar função pelas ferramentas do Supabase passam sem perguntar. É lá que os
@@ -39,7 +50,10 @@ entrada padrão e responde:
 - qualquer outra coisa: não interfere.
 
 Buracos que continuam: `npm run <script>` (a trava não vê o que roda), função
-criada fora das migrations, script que usa endereço local como reserva.
+criada fora das migrations, script que usa endereço local como reserva. A ficha
+é escrita pelo agente: a trava exige número em "registros", mas não confere se
+é verdade (por isso a volta atrás calculada por ela aparece mesmo quando o
+agente diz outra coisa).
 
 Se este arquivo quebrar, a trava deixa de funcionar em silêncio. Depois de
 qualquer mudança, rode `python testar-trava.py` nesta pasta.
@@ -58,16 +72,58 @@ MATCHER = (
 )
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import consequencia  # noqa: E402
 import projeto  # noqa: E402
 import traduzir  # noqa: E402
 
 # ---------------------------------------------------------------- comum
 
 
+HEREDOC = re.compile(r"<<-?\s*['\"]?(\w+)['\"]?[^\n]*\n.*?\n\s*\1\b|@(['\"])\r?\n.*?\r?\n\2@", re.S)
+
+
+def _quebrar(texto: str):
+    """Quebra por && || ; | e fim de linha fora de aspas (um "a|b" dentro de um grep não é cano)."""
+    partes, atual, aspas, i = [], "", None, 0
+    while i < len(texto):
+        c = texto[i]
+        if aspas:
+            atual += c
+            if c == aspas and not (aspas == '"' and texto[i - 1] == "\\"):
+                aspas = None
+        elif c in "'\"":
+            aspas = c
+            atual += c
+        elif texto.startswith("&&", i) or texto.startswith("||", i):
+            partes.append(atual)
+            atual = ""
+            i += 1
+        elif c in ";\n|":
+            partes.append(atual)
+            atual = ""
+        else:
+            atual += c
+        i += 1
+    if aspas:  # aspa sem par: volta ao corte simples, que quebra a mais (mais seguro que juntar tudo)
+        return re.split(r"&&|\|\||;|\n|\|", texto)
+    partes.append(atual)
+    return partes
+
+
 def trechos(comando: str):
-    """Quebra o comando nos pedaços que o terminal roda separados."""
+    """Quebra o comando nos pedaços que o terminal roda separados.
+
+    Fora de heredoc, respeita aspas. Dentro de heredoc (script ou SQL escrito na hora),
+    cada linha é um trecho, porque o script pode ser rodado logo depois.
+    """
     comando = re.sub(r"\\\r?\n", " ", comando)
-    return [trecho for trecho in re.split(r"&&|\|\||;|\n|\|", comando) if trecho.strip()]
+    partes, ultimo = [], 0
+    for m in HEREDOC.finditer(comando):
+        partes += _quebrar(comando[ultimo:m.start()])
+        partes += m.group(0).split("\n")
+        ultimo = m.end()
+    partes += _quebrar(comando[ultimo:])
+    return [trecho for trecho in partes if trecho.strip()]
 
 
 # ---------------------------------------------------------------- Supabase
@@ -149,11 +205,14 @@ def alvo_e_espelho(ferramenta: str, entrada: dict, cwd: str) -> bool:
     return bool(ref) and entrada.get("project_id") == ref
 
 
+# Só quando o programa que roda é o supabase (ou pg_restore/pg_dump), não o texto de um PR ou
+# documento que cita o comando (04/12/2026: "gh pr create" com o roteiro no corpo perguntava).
+_PROGRAMA = r"^\s*[({]?\s*(?:(?:do|then|else)\s+)?(?:\w+=\S*\s+)*(?:sudo\s+)?(?:npx\s+(?:-y\s+)?|\S*[/\\])?"
 TERMINAL_SUPABASE_QUE_ALTERA = re.compile(
-    r"\bsupabase\s+(db\s+push|migration\s+(up|repair|squash)|functions\s+(deploy|delete)|"
+    _PROGRAMA + r"supabase(?:\.exe)?\s+(db\s+push|migration\s+(up|repair|squash)|functions\s+(deploy|delete)|"
     r"secrets\s+(set|unset)|link\b|branches\s+(create|delete))"
-    r"|\bsupabase\b[^\n]*(--linked|--db-url)\b"
-    r"|\bpg_restore\b|\bpg_dump\b[^\n]*--clean",
+    r"|" + _PROGRAMA + r"supabase(?:\.exe)?\b[^\n]*(--linked|--db-url)\b"
+    r"|" + _PROGRAMA + r"(pg_restore\b|pg_dump\b[^\n]*--clean)",
     re.IGNORECASE,
 )
 
@@ -165,13 +224,15 @@ PSQL = re.compile(
 BANCO_LOCAL = re.compile(r"docker\s+exec|localhost|127\.0\.0\.1|:54322\b|supabase_db_", re.IGNORECASE)
 
 
-def terminal_supabase_altera(comando: str) -> bool:
+def terminal_supabase_altera(comando: str):
+    """"cli" (comando do Supabase que altera o remoto), "psql" (psql fora do banco local) ou None."""
+    tipo = None
     for trecho in trechos(comando):
         if TERMINAL_SUPABASE_QUE_ALTERA.search(trecho):
-            return True
+            return "cli"
         if PSQL.search(trecho) and not BANCO_LOCAL.search(trecho):
-            return True
-    return False
+            tipo = "psql"
+    return tipo
 
 
 # ---------------------------------------------------------------- n8n
@@ -340,45 +401,84 @@ def mudanca_comum(sql: str, cwd: str) -> bool:
 
 # ---------------------------------------------------------------- decisão
 
+FECHO_GRAVE = "⚠️ Apaga dado, muda tudo, para o sistema ou abre acesso. Diga não se algum número ou nome não bate com o que você pediu."
+FECHO = "Diga não se não bate com o que você pediu."
+PUBLICAR_SABIDO = {
+    "dados": "todo mundo que usa essa função no sistema",
+    "registros": "nenhuma linha de dado muda ao publicar",
+    "volta": "sim: publicando de novo a versão anterior, que está no git (minutos)",
+}
+NO_COMANDO = "no começo do comando"
+NO_SQL = "no começo do SQL (comentário de SQL)"
+NA_MENSAGEM = "na sua mensagem, logo antes de chamar a ferramenta (ela não tem campo de texto)"
+
+
+def _caixa(titulo, linhas, sabido, textos, onde=NO_COMANDO, muda_da_trava=False):
+    grave = any(l.startswith("⚠️") for l in linhas)
+    return consequencia.decidir(titulo, linhas, sabido, textos, FECHO_GRAVE if grave else FECHO, onde,
+                                muda_da_trava=muda_da_trava)
+
+
+def sql_em_producao(sql: str, cwd: str, titulo: str, textos, onde=NO_SQL):
+    """A mesma regra para o SQL do conector, do psql e da API do Supabase.
+
+    Leitura e mudança comum passam. O resto vai ao dono só com as quatro respostas
+    (o que muda, de quem, quantos, se volta atrás); o que a trava não sabe, o agente escreve.
+    """
+    if so_explain(sql):
+        return None
+    grava = sql_grava(sql)
+    funcoes = traduzir.funcoes_chamadas_que_gravam(sql, cwd)
+    if not grava and not funcoes:
+        return None
+    if grava and mudanca_comum(sql, cwd):
+        return None
+    if grava and projeto.config(cwd).get("banco_espelho") and TESTE_COMO_USUARIO.search(sql):
+        return (
+            "deny",
+            "Teste fingindo ser usuário que grava vai no ESPELHO, não na produção. Se a conexão "
+            "do espelho caiu, pare e avise o dono numa linha para reconectar; não teste na produção.",
+        )
+    linhas = traduzir.linhas_migration(sql)
+    if funcoes:
+        linhas = [l for l in linhas if "roda um comando do banco" not in l and "pode gravar dados" not in l]
+        linhas.append("roda " + ", ".join(funcoes) + ", função do banco que GRAVA dados (parece consulta; "
+                      "a trava não vê o que ela faz por dentro)")
+    return _caixa(titulo, linhas, traduzir.sabido_sql(sql, linhas), textos, onde)
+
+
 def decidir(chamada: dict):
-    """Devolve (decisão, motivo), ou None quando a trava não interfere."""
+    """Devolve (decisão, motivo), ou None quando a trava não interfere.
+
+    "ask" leva a caixa ao dono, sempre com as quatro respostas. "deny" volta ao agente
+    (falta algo para o dono julgar, ou o caminho é outro); o dono não vê.
+    """
     ferramenta = chamada.get("tool_name", "")
     entrada = chamada.get("tool_input", {}) or {}
     cwd = chamada.get("cwd", "")
+    mensagem = consequencia.texto_da_mensagem(chamada.get("transcript_path", "")) if chamada.get("transcript_path") else ""
 
     if ferramenta_supabase(ferramenta, entrada):
         no_espelho = alvo_e_espelho(ferramenta, entrada, cwd)
         if no_espelho and ferramenta.endswith(FERRAMENTAS_DE_BANCO):
             return None
         if ferramenta.endswith("__execute_sql"):
-            if so_explain(entrada.get("query", "")):
-                return None
-            if sql_grava(entrada.get("query", "")):
-                if mudanca_comum(entrada.get("query", ""), cwd):
-                    return None
-                if projeto.config(cwd).get("banco_espelho") and TESTE_COMO_USUARIO.search(entrada.get("query", "")):
-                    return (
-                        "deny",
-                        "Teste fingindo ser usuário que grava vai no ESPELHO, não na produção. Se a conexão "
-                        "do espelho caiu, pare e avise o dono numa linha para reconectar; não teste na produção.",
-                    )
-                return ("ask", traduzir.resumo_migration(entrada.get("query", ""))[0])
-            funcoes = traduzir.funcoes_chamadas_que_gravam(entrada.get("query", ""), cwd)
-            if funcoes:
-                return (
-                    "ask",
-                    "🔒 Roda em PRODUÇÃO " + ", ".join(funcoes) + ", função do banco que GRAVA dados "
-                    "(parece uma consulta, mas altera). Aprove só se o Tech Lead explicou, logo acima, "
-                    "o que ela faz e em qual empresa.",
-                )
-            return None
+            sql = entrada.get("query", "")
+            return sql_em_producao(sql, cwd, "Banco de PRODUÇÃO", [sql, mensagem])
         if ferramenta.endswith("__apply_migration"):
-            if mudanca_comum(entrada.get("query", ""), cwd):
+            sql = entrada.get("query", "")
+            if mudanca_comum(sql, cwd):
                 return None
-            return ("ask", traduzir.resumo_migration(entrada.get("query", ""), entrada.get("name", ""))[0])
+            nome = entrada.get("name", "")
+            linhas = traduzir.linhas_migration(sql) or ["(nenhum comando reconhecido)"]
+            return _caixa(f"Mudança no banco de PRODUÇÃO{f' ({nome})' if nome else ''}", linhas,
+                          traduzir.sabido_sql(sql, linhas), [sql, mensagem], NO_SQL)
         if ferramenta.endswith("__deploy_edge_function"):
             texto, grave = traduzir.resumo_funcao(entrada)
-            return ("ask", texto) if grave else None
+            if not grave:
+                return None
+            linhas = [l[2:] for l in texto.splitlines() if l.startswith("• ")]
+            return _caixa("Publicação no ar (função do Supabase)", linhas, PUBLICAR_SABIDO, [mensagem], NA_MENSAGEM)
         if FERRAMENTAS_SUPABASE_QUE_ALTERAM.search(ferramenta):
             acao = ferramenta.rsplit("__", 1)[-1]
             if no_espelho:
@@ -387,11 +487,8 @@ def decidir(chamada: dict):
                 onde = "no Supabase de PRODUÇÃO"
             else:
                 onde = "num serviço conectado (Supabase de PRODUÇÃO ou outro)"
-            return (
-                "ask",
-                f"🔒 Mudança {onde} ({acao}). Não é uma mudança de dados comum: "
-                "aprove só se o Tech Lead explicou, logo acima, o que é e por quê.",
-            )
+            linhas, sabido = traduzir.acao_supabase(acao)
+            return _caixa(f"Mudança {onde}", linhas, sabido, [mensagem], NA_MENSAGEM, acao in traduzir.ACOES_SUPABASE)
         return None
 
     if ferramenta.startswith(MCP_SO_DOCUMENTACAO):
@@ -399,47 +496,59 @@ def decidir(chamada: dict):
 
     if ferramenta.startswith("mcp__") and "n8n" in ferramenta.lower():
         if not N8N_LEITURA_MCP.search(ferramenta):
-            return (
-                "ask",
-                "Trava do n8n: esta ação altera ou dispara algo no n8n. Só roda com a "
-                "autorização do dono.",
-            )
+            linhas, sabido = traduzir.n8n_mcp(ferramenta, entrada)
+            return _caixa("n8n (automação no ar)", linhas, sabido, [mensagem], NA_MENSAGEM)
         return None
 
     if ferramenta in ("Bash", "PowerShell"):
         comando = entrada.get("command", "")
+        textos = [comando, mensagem]
         oficial = projeto.config(cwd).get("publicar_funcao") or ""
         for trecho in trechos(comando):
             pergunta = traduzir.publicacao_funcao(trecho, cwd, oficial)
             if pergunta and "GRAVE" in pergunta:
-                return ("ask", pergunta)
-        if terminal_supabase_altera(comando):
-            return (
-                "ask",
-                "🔒 Comando que mexe no Supabase de PRODUÇÃO pelo terminal. A trava não consegue "
-                "traduzir o que ele faz: aprove só se o Tech Lead explicou, logo acima, em português.",
-            )
+                linhas = [l[2:] for l in pergunta.splitlines() if l.startswith("• ")]
+                return _caixa("Publicação no ar (função do Supabase)", linhas, PUBLICAR_SABIDO, textos)
+        tipo = terminal_supabase_altera(comando)
+        if tipo == "psql":
+            sqls, completo = traduzir.sql_no_terminal(comando, cwd)
+            if completo:
+                resultado = sql_em_producao(";\n".join(sqls), cwd, "Banco de PRODUÇÃO, pelo terminal", textos, NO_COMANDO)
+                if resultado:
+                    return resultado
+            else:
+                return _caixa("Banco de PRODUÇÃO, pelo terminal",
+                              ["psql na produção com SQL que a trava não vê inteiro (vem de arquivo ou script)"], {}, textos)
+        elif tipo == "cli":
+            return _caixa("Supabase de PRODUÇÃO, pelo terminal",
+                          ["comando do Supabase pelo terminal (a trava não traduz o que ele faz)"], {}, textos)
         for trecho in trechos(comando):
             if traduzir.http_supabase_grava(trecho, CLIENTE_HTTP, ESCRITA_HTTP):
-                return (
-                    "ask",
-                    "🔒 Grava no Supabase de PRODUÇÃO pela internet (API), por fora das migrations. "
-                    "Aprove só se o Tech Lead explicou, logo acima, o que muda e em quais dados.",
-                )
+                if "/database/query" in trecho:
+                    sqls, completo = traduzir.sql_no_terminal(comando, cwd)
+                    if not completo:
+                        return _caixa("Banco de PRODUÇÃO, pela API",
+                                      ["SQL mandado pela API do Supabase, que a trava não vê inteiro (vem de arquivo ou script)"],
+                                      {}, textos, NO_COMANDO)
+                    resultado = sql_em_producao(";\n".join(sqls), cwd, "Banco de PRODUÇÃO, pela API", textos, NO_COMANDO)
+                    if resultado:
+                        return resultado
+                    continue
+                linhas, sabido = traduzir.api_supabase(trecho)
+                return _caixa("Supabase de PRODUÇÃO, pela internet (API)",
+                              linhas or ["grava no Supabase pela internet (a trava não traduz)"], sabido, textos)
             script = traduzir.script_grava_supabase(trecho, cwd)
             if script:
-                return (
-                    "ask",
-                    f"🔒 Roda um script ({script}) que grava no Supabase. Se ele aponta para "
-                    "produção, altera dados reais. Aprove só se o Tech Lead explicou, logo acima, "
-                    "o que o script muda e onde.",
-                )
+                return _caixa("Supabase, por um script",
+                              [f"roda o script {script}, que grava no Supabase (a trava não vê o que ele muda)"], {}, textos)
         if n8n_terminal_altera(comando, projeto.config(cwd).get("n8n_hosts") or ()):
-            return (
-                "ask",
-                "Trava do n8n: este comando altera o n8n ou dispara um workflow (webhook). "
-                "Só roda com a autorização do dono.",
-            )
+            linhas, sabido = [], {}
+            for trecho in trechos(comando):
+                linhas, sabido = traduzir.n8n_terminal(trecho)
+                if linhas:
+                    break
+            return _caixa("n8n (automação no ar)", linhas or ["mexe no n8n pelo terminal (a trava não traduz o que muda)"],
+                          sabido, textos)
     return None
 
 

@@ -59,19 +59,29 @@ Tamanho: cabe em cerca de 1/3 da memória do agente; passou, divida.
 
 ### 4.1 Mudança em produção (banco, dados, funções)
 
-**Você aplica, nesta conversa, sem pedir o "pode".** A trava deixa passar o que só acrescenta ou ajusta e o que apaga só na empresa de teste (`empresa_teste` no `konoha.local.json`, filtrando por `company_id`). Ela pergunta ao dono, em português, o que apaga dado ou estrutura, muda todas as linhas, abre acesso ou ela não traduz (bloco `DO`, função que grava, tarefa agendada).
+**Você aplica, nesta conversa, sem pedir o "pode".** A trava deixa passar o que só acrescenta ou ajusta e o que apaga só na empresa de teste (`empresa_teste` no `konoha.local.json`, filtrando por `company_id`). O que apaga dado ou estrutura, muda todas as linhas, abre acesso ou ela não traduz (bloco `DO`, função que grava, script, API) só vai ao dono com a **ficha** no começo do comando, e a caixa dele mostra isto: o dono aprova consequência, nunca comando (decisão de 04/12/2026). Sem a ficha, a trava devolve a você dizendo o que falta; nada vai ao dono no escuro.
+
+```
+-- DONO muda: <o efeito para quem usa o sistema>
+-- DONO dados: <quais dados e de quem, pelo nome da empresa ou cliente, ou "só teste">
+-- DONO registros: <número contado antes, com select count(*) do mesmo filtro>
+-- DONO volta: <sim, como e em quanto tempo | não>
+-- DONO por quê: <uma frase, opcional>
+```
+
+No terminal, `# DONO`. Em ferramenta sem campo de texto (n8n), as mesmas linhas na sua mensagem logo antes da chamada. A trava mostra embaixo o que ela mesma conferiu no comando (⚠️ no grave) e calcula se volta atrás; o que você escreveu aparece marcado ✍️. Para apagar ou mudar linhas, copie antes no mesmo SQL (`create table _copia_<tabela>_<data> as select * from <tabela> where <mesmo filtro>`): a caixa passa a dizer "volta atrás: sim". Leitura e mudança comum passam também pela API e pelo `psql`, quando o SQL está no próprio comando; SQL montado dentro de script volta a você.
 
 1. A migration está no repositório e, se o projeto tem banco de teste, já foi aplicada e provada lá, com o mesmo conteúdo. Vai à produção uma vez, no fim, junto com a tela que a usa, nunca numa fatia só de banco.
 2. Antes, confira a produção só lendo: o estado bate com o que a migration supõe? Mexe em dado existente: conte as linhas. Muito diferente: pare.
 3. Aplique nesta conversa (num subagente, uma pergunta da trava trava), com `apply_migration` e o conteúdo do arquivo. Registre no andamento.
-4. **Quando a trava for perguntar**, a mensagem logo antes diz o que some ou muda, quantas linhas, por quê e como volta. Todo ⚠️ da tela da trava explicado ali.
+4. **Quando a trava for perguntar**, a ficha está no comando: a caixa cobre a conversa, então o que o dono precisa ler vai nela, não na mensagem de cima. Número contado, não estimado; nome da empresa, não código.
 5. Depois: migration na lista, números antes e depois, verificadores do Supabase sem alerta novo, tipos gerados de novo se o esquema mudou. Conte ao dono numa linha.
 
 Remover função apaga algo em uso: vai ao dono. **n8n:** roteiro nó a nó ao dono, que aplica; você confere pela leitura. Projeto com banco de teste: nunca aplique em produção o que não passou por ele.
 
 ### 4.2 Publicar função do servidor
 1. Só pelo comando oficial (`publicar_funcao` no `konoha.local.json`), por você, na conversa principal, da pasta onde a função foi construída.
-2. Com a exigência de login declarada, a trava deixa passar. Se perguntar, o conserto é seu (declare ou use o comando oficial), não do dono.
+2. Com a exigência de login declarada, a trava deixa passar. Se segurar, o conserto é seu (declare ou use o comando oficial), não do dono; quando o grave é de propósito (função aberta), vai com a ficha dizendo o que a função faz e para quem.
 3. Confira a saída (versão e login no ar) e conte numa linha.
 4. Sem `publicar_funcao` no projeto: crie a tarefa para ganhar o comando e diga que a publicação espera. Emergência: ferramenta do Supabase, com o login conferido no ar antes, registrado no andamento.
 5. Função nova declara `verify_jwt` no `supabase/config.toml` no mesmo PR.
