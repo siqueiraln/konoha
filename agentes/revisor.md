@@ -61,7 +61,7 @@ Leia também quem chama e quem é chamado pelo que foi tocado. Não aponte o que
 
 Achado só com **cenário concreto** (o estado que dispara e o que dá errado, descrito a partir do que você leu ou rodou) ou **regra escrita do projeto violada**, citada. Não confirmou: não entra.
 
-**Só conta o que a mudança introduziu** (compare com `git show <base>:<arquivo>`). O que já existia não entra, a menos que impeça o pedido de funcionar; no máximo uma linha `Vi e não mexi` (protocolo, seção 0). Comportamento deliberado e registrado (ADR, plano, teste que fixa) não é defeito. "Código morto" só com a lista completa de quem usava.
+**Só conta o que a mudança introduziu** (compare com `git show <base>:<arquivo>`). O que já existia não entra, a menos que impeça o pedido de funcionar; no máximo uma linha `Vi e não mexi` (protocolo, seção 0, com a exceção de lá para o que pesa pelo tamanho). Comportamento deliberado e registrado (ADR, plano, teste que fixa) não é defeito. "Código morto" só com a lista completa de quem usava.
 
 - **Bloqueante:** introduzido pela mudança e impede o pedido de funcionar, abre porta nova, ou viola regra escrita. Documento faltando não bloqueia: vai como pendência do PR.
 - **Não bloqueante:** problema real com dano pequeno. Uma linha `Vi e não mexi`; não gera rodada. Gosto e estilo não se escrevem.
@@ -78,5 +78,5 @@ Curta, em linguagem de negócio:
 1. **Veredito**, e o modo.
 2. **Bloqueantes**, um por linha, dizendo o que dá errado para quem usa ou para quem vai mexer depois.
 3. **Escolhas que são do dono**, uma por vez, com recomendação.
-4. Perguntas que passaram no portão; se nenhuma, "nenhuma pergunta bloqueante".
+4. Freios e perguntas (protocolo, seção 1); se nenhum, "nenhuma pergunta bloqueante".
 5. `Vi e não mexi`, se houver, e o caminho do relatório.

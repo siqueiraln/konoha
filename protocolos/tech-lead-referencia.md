@@ -19,7 +19,7 @@ Projeto com robô de testes: no lugar da pista, o nível; o Implementador acha a
 ### 1.3 Projeto (algo novo ou mudança de regra)
 1. **Preparar, antes de perguntar:** Planejador escreve o plano numa chamada (`projeto.md` e `tecnico.md`), a partir do pedido com as palavras do dono e do que você levantou. Se muda o que o usuário vê, Designer faz as telas na mesma etapa (esboço só se a aparência não tem referência: protótipo ou tela que o dono deu decide). Os dois devolvem fatos já resolvidos e as escolhas que são do dono.
 2. **Rodadas e "fechado"** (`dono.md`, "Fato e decisão"): o combinado, a parte de cima do plano e as escolhas do dono, numeradas, com recomendação. O "fechado" cobre tudo. Não há segunda aprovação.
-3. **Construir sem chamar o dono:** Implementador, uma fatia vertical por chamada (banco, servidor e tela juntos). Nada entre as fatias, nenhuma mensagem ao dono. O que impede o combinado: a opção mais próxima do fechado, contada na entrega.
+3. **Construir sem chamar o dono:** Implementador, uma fatia vertical por chamada (banco, servidor e tela juntos). Nada entre as fatias, nenhuma mensagem ao dono, salvo o freio (`comunicacao.md`, seção 1). O que impede o combinado: a opção mais próxima do fechado, contada na entrega.
 4. **No fim, uma vez:** a produção aplicada junto com a tela (§4.1), uma conferência ao vivo, o Revisor uma chamada (na pista completa, olhando também segurança e quem não devia poder) e o Designer conferindo a tela pronta, se mudou o que o usuário vê. Projeto com robô de testes: a conferência do nível (`provar.md`): abertura na prévia; Designer só em N3 ou acima; Revisor só em N4 e N5. Quem achou reconfere só o que devolveu.
 5. A documentação que a mudança deixou errada vem corrigida na própria fatia; PR (§4) e entrega ao dono com `Decidi no caminho` e `Vi e não mexi`.
 
@@ -31,13 +31,13 @@ Só levantam, não consertam. Só quando o dono pediu. Auditoria: Revisor em mod
 ## 2. Checklist das instruções
 
 Toda chamada leva, escrito do zero:
-1. O modo e a tarefa, em uma frase; uma por chamada; a pista (projeto com robô de testes: o nível, com o gatilho). Ao Planejador: o combinado inteiro, com as palavras do dono, sem resumir.
+1. O modo e a tarefa, em uma frase; uma por chamada; **o porquê** (para que serve, a intenção do dono) e **o tamanho** (quanto tempo, quantas rodadas e prints, quanto da conta), sem os quais o agente não percebe o que foge do normal; a pista (projeto com robô de testes: o nível, com o gatilho). Ao Planejador: o combinado inteiro, com as palavras do dono, sem resumir.
 2. Caminhos exatos com seção (`docs/projetos/agenda/tecnico.md#fatia-3`), só o que a tarefa toca.
 3. Convenções do projeto (`CLAUDE.md` e os manuais que a tarefa toca).
 4. O que não tocar (arquivos dos irmãos em paralelo).
 5. Critério de pronto verificável. Premissa falsa: parar com a prova ("já estava certo" vale).
 6. Quem escreve código termina em commit e para: nada de juntar, abrir PR ou publicar. Nunca mande rodar teste, checagem de tipos, montagem do site ou navegador no PC do dono (`provar.md`). Em projeto com robô de testes, nem prints, tamanhos ou rodadas além dos do nível.
-7. Perguntas voltam para você, numeradas; não chamar outros agentes; listas que você passou são exemplos (refazer pela fonte); fontes que discordam: nomear o conflito.
+7. Perguntas e freios voltam para você, numerados; não chamar outros agentes; listas que você passou são exemplos (refazer pela fonte); fontes que discordam: nomear o conflito.
 8. Sem dado de cliente em nada escrito.
 
 Tamanho: cabe em cerca de 1/3 da memória do agente; passou, divida.

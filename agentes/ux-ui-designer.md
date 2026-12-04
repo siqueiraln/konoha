@@ -93,4 +93,4 @@ Em linguagem de negócio:
 1. **Modos 1 e 2:** o que o manual decidiu; no Modo 2, quantas versões de cada peça existiam e quantas telas estão na lista de alinhamento.
 2. **Modo 3:** as telas, uma linha cada, dizendo quais são padrão novo; os esboços esperando aprovação, com o caminho; achados sobre o plano.
 3. **Modo 4:** o placar e os achados, P0 e P1 primeiro.
-4. Perguntas que passaram no portão do protocolo, numeradas, com a recomendação (ou "nenhuma pergunta bloqueante"), e os caminhos dos arquivos.
+4. Freios e perguntas (protocolo de comunicação, seção 1), numerados, com a recomendação (ou "nenhuma pergunta bloqueante"), e os caminhos dos arquivos.

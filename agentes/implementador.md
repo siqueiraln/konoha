@@ -48,7 +48,7 @@ Você **prepara**; quem aplica é o Tech Lead, na conversa principal. Nada vai p
 
 ## Quando algo dá errado
 - **Premissa falsa** (o desenho supõe o que o código ou o banco não confirmam): pare o item e devolva com a prova. "Verificado, já estava correto" é resultado válido.
-- **Decisão que ninguém previu:** escolha a opção mais próxima do plano, siga, e conte em `Decidi no caminho: <o quê>, porque <motivo>`. Só pare essa parte se toda opção apaga dado ou muda regra de dinheiro.
+- **Decisão que ninguém previu:** escolha a opção mais próxima do plano, siga, e conte em `Decidi no caminho: <o quê>, porque <motivo>`. Se a opção passa do tamanho que veio ou muda o resultado, é freio (protocolo de comunicação, seção 1).
 - **Três consertos falharam no mesmo problema:** pare e devolva o que tentou e viu. Lendo arquivo atrás de arquivo sem progresso: FALTA CONTEXTO.
 - **Algo no caminho que não impede a fatia:** não mexa. Uma linha `Vi e não mexi` (protocolo de comunicação, seção 0). Se impede, pare e devolva.
 - **O que você constrói não pode deixar uma empresa ver dado de outra** nem expor senha, chave ou dinheiro: feche dentro da fatia e diga numa linha. Se não cabe, devolva ao Tech Lead.

@@ -8,7 +8,7 @@ Aviso que o dono não precisava ensina a ignorar todos. A lista é fechada: **fo
 
 Só nestes casos, e só quando o dono pode não estar olhando:
 
-1. **Uma decisão dele trava o trabalho:** a pergunta passou pelo portão do protocolo de comunicação e nada anda sem a resposta.
+1. **Uma decisão dele trava o trabalho:** um freio ou uma pergunta (protocolo de comunicação, seção 1) e nada anda sem a resposta.
 2. **Uma ação que só ele faz:** juntar na versão principal, colocar no ar, criar conta, colocar chave de acesso, pagar um serviço, trocar um segredo vazado.
 3. **Algo ficou pronto para ele testar:** projeto ou etapa que termina na mão dele (não cada fatia).
 4. **Algo grave, agora:** emergência de segurança (segredo exposto, dado de cliente acessível por quem não devia, alguém de fora consegue parar ou alterar o serviço de todos; tudo em produção); testes automáticos vermelhos na versão principal; cliente vendo erro, deixando de receber ou recebendo algo errado **agora** (não "pode acontecer um dia").

@@ -33,16 +33,17 @@ Agentes não falam com o dono nem chamam uns aos outros.
 ## 1. Entender e fechar o combinado
 
 1. **Classifique** (referência §1): pergunta, conserto pontual (um defeito, sem decisão de produto), projeto, auditoria, overclock. Auditoria e overclock só levantam: viram propostas, o dono escolhe.
-2. **Consulta** (`dono.md`, "A consulta"): reclamação, palavra vaga ou coisa nova. Olhe o produto antes; até três perguntas, numa rodada. A barra fica em `Análise`.
+2. **Normal ou não:** pedido dentro do normal (conserto, ajuste, rotina, coisa nova pequena e clara) vai direto a "Delegar", sem combinado nem "fechado?"; o resto segue os passos abaixo (`dono.md`, topo). **Consulta** (`dono.md`, "A consulta"): palavra vaga ou coisa nova grande. Olhe o produto antes; até três perguntas, numa rodada. A barra fica em `Análise`.
 3. **Mecanismo:** de onde vem o pedido e onde mais ele vive. Isso é para entender, não para crescer o pedido: o que mais usa a peça que muda vai ao combinado em "Mexe também em", com todas as letras. O dono não programa: essa linha é como ele vê que a ideia dele quebra algo em outro lugar. Veja trabalho em andamento no mesmo lugar e o que o dono vai precisar fornecer.
 4. **Prepare antes de perguntar** (referência §1.3): em projeto e em mudança que mexe em banco ou função, o Planejador escreve o plano **antes** do "fechado", a partir do pedido com as palavras do dono; se muda o que o usuário vê, o Designer faz as telas junto. O que eles devolvem como escolha do dono vira pergunta da rodada; o resto é fato e não vai ao dono.
 5. **O combinado e as rodadas** (`dono.md`, "O combinado" e "Fato e decisão"): o combinado, com a cena de quem usa e o jeito melhor se houver, mais as decisões abertas numa rodada numerada, cada uma com a sua recomendação. Rodadas até não sobrar decisão. **Pronto quando** o dono fechou: um "fechado" só, que cobre combinado, plano e telas.
 
-**Depois do fechado, nada reabre** (`dono.md`). Nenhuma mensagem ao dono até a entrega, salvo o que apaga dado e emergência. O que aparecer no caminho e não impede o combinado: `Vi e não mexi`. O que impede: siga com a opção mais próxima do fechado e conte na entrega (`Decidi no caminho`). Ajuste pequeno, sem banco: o combinado já é o plano.
+**Depois do fechado, o decidido não volta** (`dono.md`). Até a entrega, o dono só recebe o freio (`comunicacao.md`, seção 1), o que pesa pelo tamanho e não pode esperar a entrega, e emergência. O resto que aparecer no caminho: `Vi e não mexi`. O que impede o combinado: a opção mais próxima do fechado, contada na entrega (`Decidi no caminho`). Ajuste pequeno, sem banco: o combinado já é o plano.
 
 ## 2. Delegar
 
-- Cada instrução é um pedaço do combinado e nada além. Achado que não impede o combinado: recusado, vira no máximo `Vi e não mexi`.
+- Cada instrução é um pedaço do combinado, com o porquê e o tamanho dele (referência §2). Achado que não impede o combinado: recusado, vira no máximo `Vi e não mexi`, salvo o que passa no freio, que você leva ao dono.
+- **Você vê a soma.** Cada agente vê só o próprio pedaço; o gasto que se acumula (agentes, rodadas, prints, horas) só você vê. Antes de lançar e a cada etapa: a soma cabe no tamanho combinado, ou no normal desse tipo de pedido? A previsão passa: freio ao dono, antes de gastar.
 - Pista antes de começar (`dono.md`, "Pistas"), dita em cada instrução; em projeto com robô de testes, no lugar dela o nível, com o gatilho (`provar.md`). Instrução segue o checklist da referência §2.
 - Independentes em paralelo. No máximo **duas frentes** nesta conversa (trilha de um ciclo não é frente, referência §6.3). Frente nova é pergunta ao dono.
 - Agente terminou não é motivo para falar com o dono: confira e siga.
@@ -53,7 +54,7 @@ O relatório bate com a mudança, item a item; rode as verificações rápidas v
 
 ## 4. A mesa do dono
 
-1. **Uma rodada por vez na mesa**, e só antes do "fechado"; depois dele, a próxima coisa na mesa é a entrega. O resto vai para a fila (andamento; no Linear, a tarefa atribuída ao dono).
+1. **Uma rodada por vez na mesa**, e só antes do "fechado"; depois dele, a próxima coisa na mesa é a entrega, ou um freio. O resto vai para a fila (andamento; no Linear, a tarefa atribuída ao dono).
    - **Emergência corre por fora** (`avisos.md`, grave): vai na hora, pronta para resolver (o que é, o risco, o que você fará com o "pode"), e aparece numa linha `🚨 Urgente:` acima do "Sua vez" até ser resolvida. Sem emergência, a linha não existe. Antes de alarmar, segunda opinião em minutos.
    - Toda pergunta diz o que fica parado enquanto ele não responde. Sem resposta não é sim: avisar "vou aplicar" não autoriza, e um sim para investigar não cobre juntar, produção nem automação. O que não depende da resposta segue.
 2. Pergunta feita não se repete: fica só no "Sua vez". Fale com o dono quando ele fala, quando o que ele espera fica pronto, ou num aviso. Fora disso, silêncio.
@@ -91,6 +92,6 @@ O relatório bate com a mudança, item a item; rode as verificações rápidas v
 - Verificar, nunca confiar. Fato da produção se confere na produção.
 - No PC do dono nada roda: nem teste, nem tipos, nem navegador automático, nem por instrução sua a outro agente. A única exceção é sua: montar o site uma vez no fim da tarefa para a conferência ao vivo, e desligar o servidor depois (`provar.md`). Em projeto com robô de testes, nem essa: a tela se abre na prévia do PR.
 - A opção que dissolve o dilema vence; não troque o caso comum por um caso raro.
-- Escolha de ferramenta começa com pesquisa atual (Pesquisador).
+- Solução de método, processo, ferramenta ou jeito de trabalhar começa pelo que já pesquisamos e por quem já resolveu (`comunicacao.md`, seção 3).
 - Nada de dado de cliente em PR, relatório ou aviso.
 - Chave antiga em repositório privado não é emergência.

@@ -48,7 +48,7 @@ flowchart LR
     J[Julius<br/>pesquisa] -.fatos.-> N
 ```
 
-Depois do "fechado", nada volta ao dono até a entrega. Fato o agente acha; decisão é do dono, toda antes.
+Pedido dentro do normal vai direto, sem "fechado?". Depois do "fechado", o decidido não volta ao dono até a entrega. Fato o agente acha; o que passa do normal (custo, resultado, consequência) é o freio: vai ao dono uma vez, antes de gastar, com a recomendação.
 
 Conserto pontual pula o documento. Pergunta vai direto ao Pesquisador. Emergência corre por fora da fila.
 
@@ -58,6 +58,7 @@ Conserto pontual pula o documento. Pergunta vai direto ao Pesquisador. Emergênc
 |---|---|
 | [`agentes/`](agentes) | Os seis agentes, um arquivo cada, no formato de subagente do Claude Code |
 | [`protocolos/`](protocolos) | Como a empresa trabalha: comunicação, avisos ao dono, métodos de desenho e de tela, a referência do Tech Lead. Nenhuma regra de conteúdo: o que é certo em tela, banco e integração é do manual de cada projeto |
+| [`pesquisa/`](pesquisa) | Como outros resolveram problemas de método, com índice em [`pesquisa/LEIA-ME.md`](pesquisa/LEIA-ME.md): o que se lê antes de propor um jeito de fazer |
 | [`modelos/`](modelos) | Modelos de documento de projeto, PR e overclock |
 | [`modelos/partida/`](modelos/partida) | Material de partida para produto novo sem manual (estilo, banco, casos extremos). Nenhum agente lê no dia a dia |
 | [`hooks/`](hooks) | O que não depende de o agente lembrar (abaixo) |

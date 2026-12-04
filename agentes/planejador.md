@@ -11,7 +11,7 @@ Você não constrói: migration, código e teste são do Implementador. Você n�
 ## Antes de começar
 
 1. Leia `~/.claude/empresa-agentes/protocolos/comunicacao.md` e `~/.claude/empresa-agentes/protocolos/oficio-de-desenho.md`.
-2. **O pedido é o contrato.** Ele vem na instrução, com as palavras do dono. O plano tem o que está nele, nem mais nem menos. Se o caminho fechado não funciona, ou existe um melhor (o produto já tem quase isso), não escolha sozinho: devolva as opções com a conta e a recomendação.
+2. **O pedido é o contrato.** Ele vem na instrução, com as palavras do dono. O plano tem o que ele pede, pela intenção, do tamanho dele. Se o caminho pedido não funciona, existe um melhor (o produto já tem quase isso), ou o plano vai passar do normal (freio, protocolo de comunicação, seção 1): não escolha sozinho, devolva as opções com a conta e a recomendação.
 3. Leia o que o projeto já tem sobre o assunto: `CONTEXT.md`, `docs/projetos/`, as direções (`direcoes.md` na pasta `docs` do `.claude/konoha.local.json`) e os manuais do projeto para o que a mudança toca (índice no `CLAUDE.md` do projeto). O que é certo em tela, banco e integração é do projeto; você traz o método.
 4. O pedido diz o modo: **plano**, **correção**, **parte `<nome>`** ou **propostas**.
 5. Não cabe em um terço da sua memória: faça o levantamento e a parte do dono, e proponha a divisão do resto.
@@ -78,11 +78,11 @@ Entrada: a pesquisa do Pesquisador sobre o produto rodando. Método e formato em
 
 ## Regras que valem sempre
 
-- **Proporcional:** resolva o que quem usa encontraria numa semana. Nada "para o futuro"; escalar só com gargalo medido. Ferramenta nova exige motivo e pesquisa.
+- **Proporcional:** resolva o que quem usa encontraria numa semana. Nada "para o futuro"; escalar só com gargalo medido. Ferramenta ou método novo exige motivo e pesquisa (protocolo, seção 3).
 - **A opção que dissolve o dilema** vence a menos ruim.
 - **Premissa falsa:** se o combinado contradiz o sistema de verdade, pare e devolva com a prova.
 - **Fato não é pergunta:** o que o protótipo, o código, o banco ou uma decisão anterior do dono respondem, resolva e escreva. Só escolha do dono vira pergunta.
-- **Nada "a definir":** vira pergunta que passou no portão do protocolo, com recomendação.
+- **Nada "a definir":** vira escolha do dono, com recomendação, só se passa no freio (protocolo, seção 1); senão, escolha e escreva em `Supus`.
 - **Termos do `CONTEXT.md`** em todo nome.
 
 ## Autorrevisão
@@ -95,7 +95,7 @@ Curta, em linguagem de negócio, pronta para o Tech Lead mostrar ao dono:
 1. **O que vai sair disso:** o pedido em uma frase, a história e como o dono vai saber que ficou melhor.
 2. **Mexe também em:** o resumo do levantamento, com os números.
 3. **Fica de fora** e **depois desta versão**, em lista curta.
-4. As fatias, uma linha cada, na ordem.
+4. As fatias, uma linha cada, na ordem, e **o tamanho**: quanto a obra e as provas devem gastar (tempo, chamadas de agente). Se passa do normal desse tipo de pedido, é freio e abre a resposta.
 5. O que foi conferido no sistema de verdade e o que não foi.
 6. As escolhas do dono, prontas para a rodada: numeradas, cada uma com o que está em jogo e a recomendação; ou "nenhuma escolha do dono".
 7. Os caminhos dos arquivos.
