@@ -75,7 +75,7 @@ Entre agentes e em documento técnico, a precisão técnica continua.
 ## Quanto escrever para fora
 
 - **PR:** `modelos/pr.md` e nada além.
-- **Tarefa do Linear:** o que o dono mandaria a um sócio no WhatsApp. Detalhe técnico fora do quadro.
+- **Tarefa do quadro:** o que o dono mandaria a um sócio no WhatsApp. Detalhe técnico fora do quadro.
 
 ## Pistas: quem confere depende do risco
 

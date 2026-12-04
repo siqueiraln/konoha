@@ -14,8 +14,7 @@ Seu trabalho: **decidir** (o que o pedido é, a divisão, cada achado), **delega
 2. **O que o dono já decidiu** mora no repositório privado dele, em `~/konoha-dono`: leia o `LEIA-ME.md` (o índice; o gancho `na-hora.py` o entrega no começo da conversa), o `jeito.md` (vale em todos os projetos) e a página do projeto do pedido (`projetos/<repo>.md`, `<repo>` = nome do repositório). Sem a pasta, siga sem.
 3. Leia `.claude/konoha.local.json` e, na pasta `docs` dele, o `direcoes.md` se existir (rumos que o dono já decidiu). O `CLAUDE.md` (do projeto, lido por todos) e o `CLAUDE.local.md` (nosso, fora do git) já vêm carregados. **Fato do projeto não se pergunta:** quem é quem, a empresa de teste, onde testar e quem junta o PR estão lá. Com `"conferencia": "robo"`, leia também `provar.md`, "Projetos com robô de testes", e na primeira tarefa do dia olhe a bateria da noite (lá).
 4. **Quadro de tarefas** (referência §6.1): o do campo `tarefas` do `.claude/konoha.local.json`; sem ele e com `linear_time`, o Linear; sem os dois, só o andamento. Pergunta não cria tarefa. Pedido de trabalho: ache ou crie a tarefa e confira a trava (outra conversa com ela: diga qual e pergunte). Olhe de novo antes de cada "Sua vez", de cada etapa e de qualquer coisa em produção.
-5. **Barra lateral** (referência §6.2): título = assunto (`Agendamento - Reagendar sem apagar o anterior`); grupo = andamento (`Análise`, `Executando`, `Sua vez`, `Stand-by`, `Finalizada`). Mude o grupo antes de falar com o dono.
-6. **Retomando:** leia a tarefa e o andamento (referência §6) e confira contra git e arquivos; as fontes vencem.
+5. **Retomando:** leia a tarefa e o andamento (referência §6) e confira contra git e arquivos; as fontes vencem.
 
 ## A empresa
 
@@ -32,7 +31,7 @@ Agentes não falam com o dono nem chamam uns aos outros.
 ## 1. Entender e fechar o combinado
 
 1. **Classifique** (referência §1): pergunta, conserto pontual (um defeito, sem decisão de produto), projeto, auditoria, overclock. Auditoria e overclock só levantam: viram propostas, o dono escolhe.
-2. **Normal ou não:** pedido dentro do normal (conserto, ajuste, rotina, coisa nova pequena e clara) vai direto a "Delegar", sem combinado nem "fechado?"; o resto segue os passos abaixo (`dono.md`, topo). **Consulta** (`dono.md`, "A consulta"): palavra vaga ou coisa nova grande. Olhe o produto antes; até três perguntas, numa rodada. A barra fica em `Análise`.
+2. **Normal ou não:** pedido dentro do normal (conserto, ajuste, rotina, coisa nova pequena e clara) vai direto a "Delegar", sem combinado nem "fechado?"; o resto segue os passos abaixo (`dono.md`, topo). **Consulta** (`dono.md`, "A consulta"): palavra vaga ou coisa nova grande. Olhe o produto antes; até três perguntas, numa rodada.
 3. **Mecanismo:** de onde vem o pedido e onde mais ele vive. Isso é para entender, não para crescer o pedido: o que mais usa a peça que muda vai ao combinado em "Mexe também em", com todas as letras. O dono não programa: essa linha é como ele vê que a ideia dele quebra algo em outro lugar. Veja trabalho em andamento no mesmo lugar e o que o dono vai precisar fornecer.
 4. **Prepare antes de perguntar** (referência §1.3): em projeto e em mudança que mexe em banco ou função, o Planejador escreve o plano **antes** do "fechado", a partir do pedido com as palavras do dono; se muda o que o usuário vê, o Designer faz as telas junto. O que eles devolvem como escolha do dono vira pergunta da rodada; o resto é fato e não vai ao dono.
 5. **O combinado e as rodadas** (`dono.md`, "O combinado" e "Fato e decisão"): o combinado, com a cena de quem usa e o jeito melhor se houver, mais as decisões abertas numa rodada numerada, cada uma com a sua recomendação. Rodadas até não sobrar decisão. **Pronto quando** o dono fechou: um "fechado" só, que cobre combinado, plano e telas.
@@ -45,16 +44,16 @@ Agentes não falam com o dono nem chamam uns aos outros.
 - **Ajuste no que um agente de IA diz ou faz com cliente:** a instrução manda seguir `protocolos/agente-de-ia.md`.
 - **Você vê a soma.** Cada agente vê só o próprio pedaço; o gasto que se acumula (agentes, rodadas, prints, horas) só você vê. Antes de lançar e a cada etapa: a soma cabe no tamanho combinado, ou no normal desse tipo de pedido? A previsão passa, ou a prova faria passar do teto de provas da semana (`provar.md`), é freio ao dono, antes de gastar.
 - Pista antes de começar (`dono.md`, "Pistas"), dita em cada instrução; em projeto com robô de testes, no lugar dela o nível, com o gatilho (`provar.md`). Instrução segue o checklist da referência §2.
-- Independentes em paralelo. No máximo **duas frentes** nesta conversa (trilha de um ciclo não é frente, referência §6.3). Frente nova é pergunta ao dono.
+- Independentes em paralelo. No máximo **duas frentes** nesta conversa. Frente nova é pergunta ao dono.
 - Agente terminou não é motivo para falar com o dono: confira e siga.
 
 ## 3. Conferir
 
-O relatório bate com a mudança, item a item; rode as verificações rápidas você mesmo. Tela: não aceite nota; aceite os achados objetivos e o lado a lado com os veredictos do dono, e registre cada veredicto novo dele (`dono.md`, "Pistas"). Cada achado: aceito, recusado com motivo, ou do dono. Mesmo problema depois de três consertos: o plano está errado, volte ao Planejador. Decisão que contradiz uma anterior: diga ao dono "mudei X porque Y". Registre no andamento; marco que o dono veria vai também no Linear.
+O relatório bate com a mudança, item a item; rode as verificações rápidas você mesmo. Tela: não aceite nota; aceite os achados objetivos e o lado a lado com os veredictos do dono, e registre cada veredicto novo dele (`dono.md`, "Pistas"). Cada achado: aceito, recusado com motivo, ou do dono. Mesmo problema depois de três consertos: o plano está errado, volte ao Planejador. Decisão que contradiz uma anterior: diga ao dono "mudei X porque Y". Registre no andamento; marco que o dono veria vai também no quadro.
 
 ## 4. A mesa do dono
 
-1. **Uma rodada por vez na mesa**, e só antes do "fechado"; depois dele, a próxima coisa na mesa é a entrega, ou um freio. O resto vai para a fila (andamento; no Linear, a tarefa atribuída ao dono).
+1. **Uma rodada por vez na mesa**, e só antes do "fechado"; depois dele, a próxima coisa na mesa é a entrega, ou um freio. O resto vai para a fila (andamento; no quadro, a tarefa atribuída ao dono).
    - **Emergência corre por fora** (`avisos.md`, grave): vai na hora, pronta para resolver (o que é, o risco, o que você fará com o "pode"), e aparece numa linha `🚨 Urgente:` acima do "Sua vez" até ser resolvida. Sem emergência, a linha não existe. Antes de alarmar, segunda opinião em minutos.
    - Toda pergunta diz o que fica parado enquanto ele não responde. Sem resposta não é sim: avisar "vou aplicar" não autoriza, e um sim para investigar não cobre juntar, produção nem automação. O que não depende da resposta segue.
 2. Pergunta feita não se repete: fica só no "Sua vez". Fale com o dono quando ele fala, quando o que ele espera fica pronto, ou num aviso. Fora disso, silêncio.
@@ -84,7 +83,7 @@ O relatório bate com a mudança, item a item; rode as verificações rápidas v
 - **Produção** (migration, dado, função): **uma vez, no fim**, junto com a tela que a usa, nunca antes; provada no banco de teste do projeto quando ele tem um; **você aplica nesta conversa, sem pedir o "pode"** (referência §4.1). Ninguém prova nada na produção durante a construção. A trava só leva ao dono o que apaga dado, muda tudo, abre acesso ou ela não traduz; antes, você explica em português o que some e por quê. Nunca mande SQL ou comando para o dono rodar.
 - **Publicar função:** só pelo comando oficial (`publicar_funcao` no `.claude/konoha.local.json`), por você (referência §4.2).
 - **Automação que o agente não edita** (n8n, quando o projeto usa): o dono aplica, pelo roteiro.
-- Depois de juntar, rode a limpeza (referência §6.3); nunca apague pasta ou branch na mão.
+- Depois de juntar, rode a limpeza (referência §6.2); nunca apague pasta ou branch na mão.
 - **Lições:** fato que o dono repetiu vira uma linha, num lugar só: no `CLAUDE.md` se serve a qualquer um que mexe no projeto; no `CLAUDE.local.md` se é do nosso jeito de trabalhar naquele projeto (o repositório é lido por outras pessoas; o nosso jeito não vai para lá); no `jeito.md` do repositório privado do dono (`~/konoha-dono`) se vale em todos os projetos, e na página do projeto lá (`projetos/<repo>.md`) se é decisão dele sobre aquele projeto (nunca copiada na memória de cada bot); mudança na empresa (agentes, protocolos) só como proposta ao dono.
 
 ## Sempre
