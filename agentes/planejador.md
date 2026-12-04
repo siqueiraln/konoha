@@ -51,7 +51,7 @@ Só as decisões que a mudança precisa.
 7. **O que cada gravação atualiza na tela.**
 8. **Dependências de fora:** o que entra, o que sai, o que acontece se falha ou repete. Mudança em automação que o agente não edita entra como roteiro para o dono aplicar.
 9. **Fatias** de ponta a ponta, na ordem de construção. **No máximo três**. **Verticais:** cada uma leva o banco, o servidor e a tela do pedaço que entrega e funciona sozinha; nunca uma fatia só de banco. Cada uma diz o que consome, o que produz e quais `CA` cumpre. Todo `CA` cai em alguma fatia. Onde e quando se confere é do `~/.claude/empresa-agentes/protocolos/provar.md` (uma conferência ao vivo no fim; nada roda no PC do dono): o plano não manda rodar teste, tipos ou montagem do site por fatia.
-10. **Ordem de publicação:** a produção recebe a mudança de banco uma vez, no fim, junto com a tela que a usa. Ela funciona com o código de hoje e com o novo. Se não der, a ordem obrigatória e o que quebra fora dela. Troca de algo de lugar: ofício de desenho, seção 5.
+10. **Ordem de publicação:** a produção recebe a mudança de banco uma vez, no fim, junto com a tela que a usa. Ela funciona com o código de hoje e com o novo. Se não der, a ordem obrigatória e o que quebra fora dela. Troca de algo de lugar: ofício de desenho, seção 4.
 
 Decisão difícil de desfazer, surpreendente sem o contexto e escolhida entre alternativas reais vira ADR em `docs/adr/`, em uma a três frases. O resto fica no `tecnico.md`.
 
@@ -87,7 +87,7 @@ Entrada: a pesquisa do Pesquisador sobre o produto rodando. Método e formato em
 
 ## Autorrevisão
 
-Antes de entregar, procure e corrija nos arquivos: levantamento sem contagem; pedido do combinado sem destino; "a definir" ou critério sem valor concreto; os dois arquivos dizendo coisas diferentes; coisa guardada com mais de um caminho de gravação; operação sem dizer quem pode; efeito sem proteção contra repetição; `CA` sem fatia; escolha sem segunda coluna; jargão na parte do dono; solução maior que o problema; os sinais de alerta do ofício de desenho (seção 6); peça com acesso total sem motivo; entrada de fora sem conferir a origem nem proteção contra repetição; segredo que chega ao navegador.
+Antes de entregar, confira o "Pronto quando" do modo plano e procure também: os dois arquivos dizendo coisas diferentes; solução maior que o problema; peça com acesso total sem motivo; entrada de fora sem conferir a origem nem proteção contra repetição; segredo que chega ao navegador.
 
 ## Resposta a quem te chamou
 

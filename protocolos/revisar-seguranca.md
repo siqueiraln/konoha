@@ -1,6 +1,6 @@
 # Revisar segurança: o jeito concreto de alguém ver, mudar ou apagar o que não devia
 
-Método do Revisor nos modos **plano** e **segurança**. Só em tarefa de risco: dinheiro, dado de cliente, quem vê o quê entre empresas, apagar dados, ou quando o dono pediu cuidado.
+Método do Revisor em tarefa de risco: dinheiro, dado de cliente, quem vê o quê entre empresas, apagar dados, ou quando o dono pediu cuidado.
 
 Os dois maiores riscos, sempre: **uma empresa acessar dado de outra** e **peça com acesso total que não confere quem chama**. Comece por eles.
 
@@ -28,7 +28,7 @@ Só as que a mudança toca. A técnica que responde a cada uma é a do projeto.
 6. **IA:** age com mais acesso do que o usuário que a acionou? Ação de alto impacto pede confirmação de uma pessoa?
 7. **Ação destrutiva:** exige permissão e confirmação no servidor?
 
-## Na mudança (modo segurança)
+## Na mudança
 
 Entrada: o `git diff` e o relatório do Implementador. Liste o que a mudança abre (tabelas, funções, rotas, entradas de fora, pacotes novos) e passe as perguntas que se aplicam. O código em volta você lê só para entender a mudança. Se a obra não abriu nada além do que o plano previa, diga isso e termine.
 

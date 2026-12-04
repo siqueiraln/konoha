@@ -2,9 +2,9 @@
 
 Isto é método, não gosto. O que é certo em cor, borda, tamanho de letra, rolagem, componente e tom de texto está no manual de estilo do projeto, e ele vence sempre. Ponto que o manual não cobre: siga a tela vizinha do produto e conte numa linha.
 
-Vale no Modo 3 (antes do `telas.md` e do esboço) e no Modo 4 (vira item da conferência objetiva). Métodos de Steve Krug, Edward Tufte e Refactoring UI; fontes em `pesquisa/krug.md`, `pesquisa/tufte.md` e `pesquisa/refactoring-ui.md`.
+Vale no Modo 3 (antes do `telas.md` e do esboço) e no Modo 4 (vira item da conferência objetiva). Fontes em `pesquisa/krug.md`, `pesquisa/tufte.md` e `pesquisa/refactoring-ui.md`.
 
-Ordem: entender, hierarquia, palavras, números, testar. Uma mudança por vez; guarde a versão antiga e compare as duas lado a lado no fim. Em projeto com robô de testes, isso é só no Modo 3: no Modo 4 não se tira print da versão antiga.
+Ordem: entender, hierarquia, palavras, números. Uma mudança por vez; guarde a versão antiga e compare as duas lado a lado no fim. Em projeto com robô de testes, isso é só no Modo 3: no Modo 4 não se tira print da versão antiga.
 
 ## 1. A pergunta da tela
 
@@ -28,7 +28,3 @@ Ordem: entender, hierarquia, palavras, números, testar. Uma mudança por vez; g
 
 - Comparado com o quê? Número sozinho não diz se é bom. Ao lado dele, a referência: a meta, a média, a semana passada, o total ("lida por 3 de 62"). Confira cada número da tela, um por um; a referência que o produto não tem vira pergunta no `telas.md`, nunca número inventado.
 - O que se compara fica na mesma vista, não em telas ou abas seguidas.
-
-## 5. Testar com gente (sugestão ao dono, no Modo 4)
-
-Uma pessoa que usa o produto recebe uma tarefa real, usa a tela pensando em voz alta, e ninguém ajuda. Anote onde ela trava; os 3 piores problemas por pessoa. Conserto: a menor mudança que evita o problema visto. Três pessoas bastam; uma já é muito melhor que nenhuma.

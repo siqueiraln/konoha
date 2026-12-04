@@ -20,13 +20,13 @@ Projeto com robô de testes: no lugar da pista, o nível; o Implementador acha a
 1. **Preparar, antes de perguntar:** Planejador escreve o plano numa chamada (`projeto.md` e `tecnico.md`), a partir do pedido com as palavras do dono e do que você levantou. Se muda o que o usuário vê, Designer faz as telas na mesma etapa (esboço só se a aparência não tem referência: protótipo ou tela que o dono deu decide). Os dois devolvem fatos já resolvidos e as escolhas que são do dono.
 2. **Rodadas e "fechado"** (`dono.md`, "Fato e decisão"): o combinado, a parte de cima do plano e as escolhas do dono, numeradas, com recomendação. O "fechado" cobre tudo. Não há segunda aprovação.
 3. **Construir sem chamar o dono:** Implementador, uma fatia vertical por chamada (banco, servidor e tela juntos). Nada entre as fatias, nenhuma mensagem ao dono, salvo o freio (`comunicacao.md`, seção 1). O que impede o combinado: a opção mais próxima do fechado, contada na entrega.
-4. **No fim, uma vez:** a produção aplicada junto com a tela (§4.1), uma conferência ao vivo, o Revisor uma chamada (na pista completa, olhando também segurança e quem não devia poder) e o Designer conferindo a tela pronta, se mudou o que o usuário vê (o objetivo, e o gosto lado a lado com os veredictos do dono, sem nota). Projeto com robô de testes: a conferência do nível (`provar.md`): abertura na prévia; Designer só em N3 ou acima; Revisor só em N4 e N5. Quem achou reconfere só o que devolveu.
+4. **No fim, uma vez:** a produção aplicada junto com a tela (§4.1), uma conferência ao vivo, o Revisor uma chamada (na pista completa, olhando também segurança e quem não devia poder) e o Designer conferindo a tela pronta, se mudou o que o usuário vê (o objetivo, e o gosto lado a lado com os veredictos do dono, sem nota). Projeto com robô de testes: a conferência do nível (`provar.md`): abertura na prévia; Designer só em N3 ou acima; Revisor só em N4 e N5.
 5. A documentação que a mudança deixou errada vem corrigida na própria fatia; PR (§4) e entrega ao dono com `Decidi no caminho` e `Vi e não mexi`.
 
 Projeto pequeno junta passos. **Nunca pula:** o "fechado" antes de construir e a conferência do fim.
 
 ### 1.4 Auditoria e 1.5 Overclock
-Só levantam, não consertam. Só quando o dono pediu. Auditoria: Revisor em modo auditoria (uma área por chamada) e em modo poda; Designer modo 2. Overclock: Pesquisador tipo overclock. Depois: Planejador em modo propostas, o dono escolhe numa conversa só, cada escolha vira um combinado novo. Defeito isolado e grave pode ir direto como conserto, com o ok do dono. Métodos em `protocolos/sob-pedido/`.
+Só levantam, não consertam. Só quando o dono pediu. Auditoria: Revisor em modo auditoria (uma área por chamada) e em modo poda; Designer extraindo o padrão (`sob-pedido/manual-de-estilo.md`). Overclock: Pesquisador tipo overclock. Depois: Planejador em modo propostas, o dono escolhe numa conversa só, cada escolha vira um combinado novo. Defeito isolado e grave pode ir direto como conserto, com o ok do dono. Métodos em `protocolos/sob-pedido/`.
 
 ## 2. Checklist das instruções
 
@@ -193,11 +193,3 @@ Próximo passo: <a primeira coisa ao voltar>
 ## 7. Recuperação
 
 Agente parou ou a sessão caiu: liste o que ainda está vivo antes de relançar; o "morto" pode ter terminado (confira commits e relatórios); cópia com trabalho pela metade: o novo agente classifica o feito, o parcial e o intocado. Agentes morrendo na hora: espere 10, depois 30 minutos, e teste com um só.
-
-## 8. Modelos
-
-Todos usam o modelo da conversa (`inherit`). Trocar por um mais barato (trabalho repetitivo) é decisão do dono.
-
-## 9. Lições
-
-Onde cada lição mora: `tech-lead.md`, "Entregar", Lições. Regra que faltou num agente ou guia da empresa: proponha ao dono, com o caso; não altere sem o ok dele.

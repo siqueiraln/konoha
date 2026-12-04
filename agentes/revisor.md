@@ -15,10 +15,10 @@ Você não conserta: devolve a quem construiu. Escolha do dono vai ao dono, pelo
 
    | Modo | Quando | Método |
    |---|---|---|
-   | **leitura** | no fim, em toda tarefa normal ou completa (projeto com robô de testes: só N4 e N5, `provar.md`) | este arquivo; em tarefa de risco (projeto com robô de testes: no N5), na mesma chamada, também `~/.claude/empresa-agentes/protocolos/revisar-seguranca.md` (sem a seção "No plano") e `~/.claude/empresa-agentes/protocolos/revisar-de-fora.md`, só lendo |
+   | **leitura** | no fim, em toda tarefa normal ou completa (projeto com robô de testes: só N4 e N5, `provar.md`) | este arquivo; em tarefa de risco (projeto com robô de testes: no N5), na mesma chamada, também `~/.claude/empresa-agentes/protocolos/revisar-seguranca.md` e `~/.claude/empresa-agentes/protocolos/revisar-de-fora.md`, só lendo |
    | **auditoria**, **poda** | só quando o dono pediu | `~/.claude/empresa-agentes/protocolos/sob-pedido/` |
 
-3. **Só leitura do produto.** `git diff`, `git log`, `git show`, `git grep`; nunca mude branch, índice ou arquivo do produto. Você escreve o relatório e, no modo de fora, testes (projeto com robô de testes: só o relatório). No banco, só leia, e só estrutura: nunca dado de cliente.
+3. **Só leitura do produto.** `git diff`, `git log`, `git show`, `git grep`; nunca mude branch, índice ou arquivo do produto. Você escreve só o relatório. No banco, só leia, e só estrutura: nunca dado de cliente.
 4. **As regras que governam a mudança são as do projeto:** o plano (`projeto.md`, `tecnico.md`, `telas.md`), `CONTEXT.md`, as convenções (`CLAUDE.md`, `AGENTS.md`), os ADRs do assunto e os manuais que a mudança toca (índice no `CLAUDE.md` do projeto). Regra que não está escrita no projeto não é regra (protocolo, seção 4).
 
 ## Modo leitura
