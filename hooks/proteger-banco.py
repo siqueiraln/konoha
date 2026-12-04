@@ -11,8 +11,8 @@ Gancho PreToolUse do Claude Code. Recebe a chamada de ferramenta em JSON pela
 entrada padrão e responde (onde abaixo diz PERGUNTA, leia: vai ao dono com a ficha):
 - produção, execute_sql e apply_migration: PASSA o que só acrescenta ou ajusta
   (inserir, mudar linhas com filtro, criar tabela, coluna, função, regra de
-  acesso fechada) e o que apaga só dentro da empresa de teste (campo
-  empresa_teste do `.claude/konoha.local.json`). PERGUNTA, em português, o que apaga
+  acesso fechada) e o que apaga só dentro de uma empresa de teste (campo
+  empresa_teste do `.claude/konoha.local.json`, `id` ou `ids`). PERGUNTA, em português, o que apaga
   dado ou estrutura, muda todas as linhas, abre acesso, ou a trava não sabe
   traduzir (bloco DO, select que grava). Decisão do dono em 14/10/2026: ele não
   lê SQL, então o "pode" dele só vale onde ele consegue julgar ("apaga isto");
@@ -31,7 +31,12 @@ entrada padrão e responde (onde abaixo diz PERGUNTA, leia: vai ao dono com a fi
   leitura passa; escrita, chamada de webhook e comandos de escrita da CLI do n8n
   PERGUNTAM;
 - select que chama função do banco que grava (achada nas migrations do projeto),
-  gravação pela API do Supabase e script que grava no Supabase: PERGUNTA;
+  gravação pela API do Supabase e script que grava no Supabase: PERGUNTA. Exceção:
+  envio ou abertura de conversa cujo destino a trava reconhece como de teste
+  (campo envio_teste, destino_teste.py) PASSA: o envio de teste não chega a
+  ninguém, e o dono não aprova teste (04/12/2026). Destino que ela não reconhece
+  (número de cliente, conversa por coluna ou variável) continua PERGUNTANDO, e a
+  devolução ao agente diz como deixar o teste reconhecível;
 - toda pergunta traz, em português, o efeito (frase do agente, ✍️), o que a trava
   conferiu no comando (⚠️ no grave, traduzir.py), de quem, quantos e se volta
   atrás. O dono não lê SQL: a caixa é o que ele avalia, e ela cobre a conversa;
@@ -73,6 +78,7 @@ MATCHER = (
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import consequencia  # noqa: E402
+import destino_teste  # noqa: E402
 import projeto  # noqa: E402
 import traduzir  # noqa: E402
 
@@ -342,11 +348,22 @@ def comandos(sql: str):
     return [p.strip() for p in partes if p.strip()]
 
 
-def so_empresa_teste(bruto: str, limpo: str, empresa: str) -> bool:
-    """Apagar ou mudar linhas filtrando só pela empresa de teste, sem "or" que alargue o filtro."""
+def empresas_teste(cfg: dict):
+    """Os ids das empresas de teste: `empresa_teste.id` (o jeito antigo) e `empresa_teste.ids`."""
+    empresa = cfg.get("empresa_teste") or {}
+    if not isinstance(empresa, dict):
+        return []
+    ids = [empresa.get("id")] + list(empresa.get("ids") or [])
+    return [str(i).strip().lower() for i in ids if i and str(i).strip()]
+
+
+def so_empresa_teste(bruto: str, limpo: str, empresas) -> bool:
+    """Apagar ou mudar linhas filtrando só por uma empresa de teste, sem "or" que alargue o filtro."""
+    if isinstance(empresas, str):
+        empresas = [empresas]
     if not re.match(r"(delete|update)\b", limpo) or " or " in f" {limpo} ":
         return False
-    return bool(re.search(r"\bcompany_id\s*=\s*'" + re.escape(empresa.lower()) + "'", bruto.lower()))
+    return any(re.search(r"\bcompany_id\s*=\s*'" + re.escape(e.lower()) + "'", bruto.lower()) for e in empresas)
 
 
 def so_explain(sql: str) -> bool:
@@ -370,7 +387,7 @@ def do_so_confere(bruto: str, cwd: str) -> bool:
 
 def mudanca_comum(sql: str, cwd: str) -> bool:
     """Só acrescenta ou ajusta, ou só apaga na empresa de teste? Então não precisa do dono."""
-    empresa = (projeto.config(cwd).get("empresa_teste") or {}).get("id") or ""
+    empresa = empresas_teste(projeto.config(cwd))
     algum = False
     for bruto in comandos(sql):
         sessao = bruto
@@ -413,10 +430,10 @@ NO_SQL = "no começo do SQL (comentário de SQL)"
 NA_MENSAGEM = "na sua mensagem, logo antes de chamar a ferramenta (ela não tem campo de texto)"
 
 
-def _caixa(titulo, linhas, sabido, textos, onde=NO_COMANDO, muda_da_trava=False):
+def _caixa(titulo, linhas, sabido, textos, onde=NO_COMANDO, muda_da_trava=False, extra=""):
     grave = any(l.startswith("⚠️") for l in linhas)
     return consequencia.decidir(titulo, linhas, sabido, textos, FECHO_GRAVE if grave else FECHO, onde,
-                                muda_da_trava=muda_da_trava)
+                                extra=extra, muda_da_trava=muda_da_trava)
 
 
 def sql_em_producao(sql: str, cwd: str, titulo: str, textos, onde=NO_SQL):
@@ -433,6 +450,9 @@ def sql_em_producao(sql: str, cwd: str, titulo: str, textos, onde=NO_SQL):
         return None
     if grava and mudanca_comum(sql, cwd):
         return None
+    cfg = projeto.config(cwd)
+    if not grava and destino_teste.so_teste(sql, funcoes, cfg):
+        return None  # envio ou conversa só entre dados de teste: não chega a ninguém (dono, 04/12/2026)
     if grava and projeto.config(cwd).get("banco_espelho") and TESTE_COMO_USUARIO.search(sql):
         return (
             "deny",
@@ -444,7 +464,8 @@ def sql_em_producao(sql: str, cwd: str, titulo: str, textos, onde=NO_SQL):
         linhas = [l for l in linhas if "roda um comando do banco" not in l and "pode gravar dados" not in l]
         linhas.append("roda " + ", ".join(funcoes) + ", função do banco que GRAVA dados (parece consulta; "
                       "a trava não vê o que ela faz por dentro)")
-    return _caixa(titulo, linhas, traduzir.sabido_sql(sql, linhas), textos, onde)
+    return _caixa(titulo, linhas, traduzir.sabido_sql(sql, linhas), textos, onde,
+                  extra=destino_teste.como_reconhecer(funcoes, cfg))
 
 
 def decidir(chamada: dict):
