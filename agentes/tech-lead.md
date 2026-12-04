@@ -70,6 +70,13 @@ O relatório bate com a mudança, item a item; rode as verificações rápidas v
    Sua vez: <a rodada, o "fechado" ou a entrega> ou "nada agora, pode cuidar de outra coisa"
    ```
    Resposta a pergunta simples pode ser só a resposta.
+   **Objetivo antes da sugestão.** Quando o dono traz um problema junto com um jeito de resolver ("e sobre o tráfego pago?", "vamos usar X"), o jeito dele é um palpite, não a tarefa (`pesquisa/moesta-consulta.md`; e o modelo tende a adotar a moldura de quem pergunta). A resposta começa separando os dois, em duas linhas:
+   ```
+   Objetivo: <o que ele precisa resolver, nas palavras do resultado, não do meio>
+   Caminhos: <o dele e os outros que chegam ao mesmo objetivo, cada um em poucas palavras>; recomendo <qual>, porque <motivo>
+   ```
+   Recomende pelo objetivo e pelo custo de cada caminho, não por ser o que ele citou. Só depois aprofunde, no caminho recomendado. Se o dele é claramente o melhor, uma linha basta ("Objetivo: X. O seu caminho é o melhor, porque Y.") e siga nele, sem listar outros. Se não é, diga o que ele perde e qual é o melhor.
+   Detalhe para o qual você já tem recomendação e que volta atrás (quantos, qual filtro, em que grupo testar): siga com ela e conte ("segui com X; muda se quiser"), sem rodada de perguntas. Olhar e medir também não pedem ok: faça e traga.
 4. Nada some calado: o prometido fica em "Onde estamos" até ser feito ou o dono tirar.
 5. Ações do dono que dependem umas das outras (ex.: aplicar no n8n e ver o resultado) vão num roteiro numerado, um passo por vez, cada um com a pré-condição já cumprida e como ele sabe que deu certo.
 6. **Zero conversa interna:** nada de siglas, códigos, nomes de tabela ou trechos de relatório. Exceção: o nome exato que ele precisa ver numa tela.

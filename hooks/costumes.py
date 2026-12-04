@@ -251,7 +251,7 @@ def entregar(entrada: dict) -> str:
         return ""
     entregues = ja_entregues(entrada)
     if evento == "UserPromptSubmit":
-        achados = escolher(costumes, entrada.get("prompt", ""), "gatilho", entregues)
+        achados = escolher(costumes, _sem_avisos(entrada.get("prompt", "")), "gatilho", entregues)
         momento = "Entregue junto deste pedido"
     elif evento == "SubagentStart":
         achados = escolher(costumes, instrucao_do_subagente(entrada), "gatilho", entregues)
@@ -291,6 +291,20 @@ ORCA_PREAMBULO = ("[Orca", "────", "[Your SOUL", "[Your MEMORY", "Name t
 
 def mascarar(texto: str) -> str:
     return SEGREDO.sub("‹…›", texto)
+
+
+def _sem_avisos(texto: str) -> str:
+    """O pedido sem os avisos do Orca em volta (lista de conversas, itens) e sem as linhas citadas (`> ...`).
+
+    Sem isto, uma palavra num aviso do Orca disparava costume fora de hora (04/12: "áudios" na lista de conversas).
+    """
+    if "<task-notification>" in texto or texto.lstrip().startswith("[SYSTEM NOTIFICATION"):
+        return ""  # aviso de tarefa em segundo plano: não é pedido de ninguém
+    if texto.startswith("[Orca") and ">>>" in texto:
+        texto = texto.rsplit(">>>", 1)[1].strip()
+    while texto.startswith("[Orca") and "]" in texto:
+        texto = texto.split("]", 1)[1].strip()
+    return chr(10).join(l for l in texto.splitlines() if not l.lstrip().startswith(">"))
 
 
 def _fala_do_dono(texto: str) -> str:

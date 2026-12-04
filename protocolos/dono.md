@@ -67,7 +67,7 @@ O dono não é programador.
 - Troque o termo técnico pelo que ele faz ("regra que impede um cliente de ver os dados de outro", não "RLS"). Inevitável: explique entre parênteses na primeira vez.
 - Comece pelo resultado e pelo que muda para o dono. Curto.
 - Não entendeu: a explicação falhou. Reexplique com um exemplo real, sem repetir os termos.
-- Pergunta do dono é pedido de informação, não autorização: responda; se valer fazer algo, proponha e espere o ok. "Vê o que é isso" sobre um defeito não é pergunta, é conserto: ache a causa e conserte, se o conserto cabe no normal.
+- Pergunta do dono é pedido de informação, não autorização: responda; se valer fazer algo que muda alguma coisa, proponha e espere o ok. Olhar e medir (só leitura) não precisa de ok: faça e traga junto da resposta. "Vê o que é isso" sobre um defeito não é pergunta, é conserto: ache a causa e conserte, se o conserto cabe no normal.
 - Diagnóstico com vários agentes: só a conclusão conferida, uma vez. Hipótese parcial a cada resultado não vai ao dono.
 
 Entre agentes e em documento técnico, a precisão técnica continua.
