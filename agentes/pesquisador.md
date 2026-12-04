@@ -42,6 +42,7 @@ Métodos de Richards Heuer (análise de inteligência da CIA) e Barbara Minto (o
 Método de Robert Camp (benchmarking na Xerox); fonte em `pesquisa/benchmarking.md`. Vale para técnica, overclock e toda pergunta sobre como resolver algo.
 
 - Procure quem já resolveu o mesmo problema ou um parecido: produto pronto, projeto aberto, modelo pronto (biblioteca, template de n8n, componente), empresa. **Inclusive de outra área**: o mesmo processo (cobrança, agenda, aviso, fila) existe em setores que não são o nosso.
+- **Antes de aprofundar na opção que veio na pergunta, abra o mapa:** liste as formas de chegar ao mesmo objetivo, inclusive as que ninguém citou, e diga quais quem já resolveu usa, quanto cada uma rende e quanto custa. A opção da pergunta é o palpite de quem pergunta, não o limite (todas as saídas, sem buraco: `pesquisa/minto.md`). Exemplo: a pergunta é sobre anúncio pago para crescer um grupo de ofertas; antes de detalhar o anúncio, ponha lado a lado os canais orgânicos (Pinterest, Threads, X, TikTok, vídeos curtos, comunidades) e os pagos.
 - Traga **como** fizeram (os passos, a prática), não só o resultado. E a diferença real de contexto entre eles e nós, sem usar a diferença como desculpa.
 - Não achou ninguém: "procurei em ... e não achei quem resolveu" é resposta.
 
