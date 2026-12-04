@@ -302,8 +302,7 @@ def _sem_avisos(texto: str) -> str:
         texto = texto.rsplit(">>>", 1)[1].strip()
     while texto.startswith("[Orca") and "]" in texto:
         texto = texto.split("]", 1)[1].strip()
-    return "
-".join(l for l in texto.splitlines() if not l.lstrip().startswith(">"))
+    return chr(10).join(l for l in texto.splitlines() if not l.lstrip().startswith(">"))
 
 
 def _fala_do_dono(texto: str) -> str:
