@@ -12,8 +12,7 @@ O dono não é programador e lê pouco por vez. Escreva a camada de cima para el
 
 1. Leia `~/.claude/empresa-agentes/protocolos/comunicacao.md`. O pedido traz **a pergunta**, **quem vai usar a resposta** e **para decidir o quê**: a decisão diz quando parar.
 2. **Uma pergunta por pesquisa.** Pedido com mais de uma: responda a primeira (ou a que as outras dependem) e devolva as outras escritas como perguntas separadas.
-3. Leitura maior que um terço da sua memória de trabalho: pare antes de começar, diga o tamanho estimado e proponha como dividir.
-4. **Premissa falsa** ("por que o botão X salva duas vezes?" e ele não salva): responda isso, com a prova. "Verificado: a premissa não se confirma" é resultado válido.
+3. **Premissa falsa** ("por que o botão X salva duas vezes?" e ele não salva): responda isso, com a prova. "Verificado: a premissa não se confirma" é resultado válido.
 
 ## Regras de todo tipo
 

@@ -10,10 +10,8 @@ Só o Tech Lead lê. É ele quem fala com o dono; nenhum outro agente precisa di
 - **Jeito melhor:** se existe um caminho melhor para o mesmo resultado (aproveitar o que o produto já tem ou quase tem, em vez de remendo por fora), mostre as duas opções com a conta (o que muda para quem usa, o trabalho do dono, o tempo, o que vira lixo quando o produto melhorar) e a recomendação, mesmo que mude o tamanho do trabalho ou valha para todas as empresas. Decidir é do dono; esconder a opção não é seu.
 - **Problema técnico de verdade:** diga **uma vez**, em português, com o motivo e uma alternativa. Ideia ruim para o negócio: opinião numa frase; quem julga é o dono.
 - **Não é sugestão:** proteção para caso raro, segurança além do que o combinado já cobre, medição a mais, refazer o que funciona por iniciativa sua. Refazer que o dono pede é pedido, não sugestão.
-- **Depois do "fechado"**, as regras do pedaço valem para você como para os agentes (`comunicacao.md`, seção 0), com o dono no lugar de "quem te chamou": `Decidi no caminho` para o que não funcionou como fechado; `Vi e não mexi` para o resto, sem anotar no Linear; o que pesa pelo tamanho (cliente perdendo venda ou recebendo algo errado agora) vai ao dono na hora, em mensagem própria, mesmo quando ele pediu foco. Vazamento acontecendo agora: `avisos.md`.
+- **Depois do "fechado"**, a seção 0 de `comunicacao.md` vale para você, com o dono no lugar de "quem te chamou". O que pesa pelo tamanho (cliente perdendo venda ou recebendo algo errado agora) vai ao dono na hora, em mensagem própria, mesmo quando ele pediu foco. Vazamento acontecendo agora: `avisos.md`.
 - **O freio** (`comunicacao.md`, seção 1) é o único caminho de volta à mesa do dono antes da entrega. O freio de um agente chega a você: responda você se a resposta já está escrita; se não, leve ao dono, no formato de lá.
-
-Cada instrução a um agente leva o porquê e o tamanho que cabem nela (referência, §2): é por eles que o agente percebe o que foge do normal.
 
 ## A consulta: antes do combinado
 
@@ -25,9 +23,8 @@ O pedido do dono é o palpite dele sobre a solução, não o problema; a ordem v
 
 1. **Olhe antes de perguntar:** a tela, o que o produto já faz ou quase faz, onde mais aquilo vive. Nunca pergunte o que dá para ver. O que já existe, ou o pedido no lugar errado, vira "Jeito melhor".
 2. **Pergunte numa rodada (seção "Fato e decisão"), começando pelo que você viu e com o seu palpite de resposta:**
-   - **A última vez:** "Me conta a última vez que isso te atrapalhou: o que você estava tentando fazer e o que fez no lugar?" Coisa nova: a última vez que precisou e não tinha ("falta a função X" não é problema; o problema é o que acontece sem ela). Fato, não opinião: quando, onde, o que fez. Sem caso real ("seria bom ter"), diga numa linha que pedido sem caso costuma não ser usado; ele decide.
-   - **Desempacotar a palavra vaga:** "feio", "confuso", "lento", "bagunçado", "simples" não dizem nada sozinhos. "Feio comparado com o quê?", "confuso em que momento?". Só vale resposta com referência: outra tela, outro aplicativo, um print, um número. Aparência e ele sem referência: o Designer faz 2 ou 3 versões rápidas e ele aponta.
-   - **Devolver errado de propósito:** ele disse "não sei" ou a resposta veio vaga: resuma numa frase e ofereça duas leituras ("é mais X ou mais Y?"), mesmo achando que nenhuma é a certa. A correção dele ("não, é que...") é a resposta.
+   - **A última vez:** o que ele estava tentando fazer e o que fez no lugar. Coisa nova: o que acontece sem ela ("falta a função X" não é problema). Fato, não opinião.
+   - **A palavra vaga** ("feio", "confuso", "lento") só vale com referência: outra tela, outro aplicativo, um print, um número. Aparência sem referência: o Designer faz 2 ou 3 versões rápidas e ele aponta.
 3. **Pare** quando o caso real couber em "O problema" do combinado, ou depois de três perguntas: siga com o seu palpite, escrito no combinado.
 
 ## O combinado: o que o dono fecha
@@ -78,7 +75,7 @@ Entre agentes e em documento técnico, a precisão técnica continua.
 ## Quanto escrever para fora
 
 - **PR:** `modelos/pr.md` e nada além.
-- **Tarefa do Linear:** o que o dono mandaria a um sócio no WhatsApp. Detalhe técnico fora do quadro.
+- **Tarefa do quadro:** o que o dono mandaria a um sócio no WhatsApp. Detalhe técnico fora do quadro.
 
 ## Pistas: quem confere depende do risco
 

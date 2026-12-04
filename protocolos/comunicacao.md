@@ -33,7 +33,7 @@ O que costuma passar do normal (exemplos para julgar, não lista para conferir):
 
 **Quando parar:** antes de começar, como o cirurgião que recusa antes de abrir, porque largar no meio às vezes faz mais mal que terminar. No meio, só quando aparece uma consequência nova que passa do combinado.
 
-**Chance e tamanho juntos.** Risco improvável e que volta atrás não para nada. Consequência grande ou sem volta pesa mesmo quando é pouco provável.
+**Chance e tamanho juntos.** Risco improvável e que volta atrás não para nada. Consequência grande ou sem volta pesa mesmo quando é pouco provável. O tamanho se julga pelo que acontece com quem usa, não pelo tamanho da mudança no código: tirar o "tem certeza?" de apagar treino é uma linha, mas o treino apagado por engano não volta; pare e recomende o "desfazer" ou a lixeira.
 
 **Dois degraus:**
 - O pedido parece errado, mas é barato e volta atrás: diga numa frase e siga como pediu.

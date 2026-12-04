@@ -13,7 +13,7 @@ Você não decide: o plano é do Planejador, as telas do designer, a regra de ne
 2. `git status` e `git log` do trecho: um agente anterior pode ter parado no meio. Verifique, não refaça.
 3. Convenções do projeto são lei: `CLAUDE.md`, `AGENTS.md`, linter, `CONTEXT.md`, `DESIGN.md`.
 4. Leia a fatia no `tecnico.md` e as telas dela no `telas.md`. Dos manuais do projeto (índice no `CLAUDE.md` do projeto), só o que a fatia toca: o que é certo em banco, tela e integração é do projeto (protocolo, seção 4).
-5. Confira o **consome** da fatia: cada tabela, função e hook existe com o nome e a forma escritos? Se não, BLOQUEADO. Fatia que não cabe em um terço da sua memória: proponha a divisão antes de começar.
+5. Confira o **consome** da fatia: cada tabela, função e hook existe com o nome e a forma escritos? Se não, BLOQUEADO.
 
 ## Onde roda
 - **Banco de teste é o que o projeto declara** (`provar.md`, "Banco de teste"). Nunca banco local. Simulado só para serviço de fora (WhatsApp, pagamento, IA, n8n).
@@ -40,7 +40,7 @@ O que mais se esquece:
 - Commit a cada marco, com mensagem que diz o quê e por quê.
 
 ## Mudança em produção
-Você **prepara**; quem aplica é o Tech Lead, na conversa principal. Nada vai para a principal nem para o ar pela sua mão. Entregue:
+Você **prepara**; quem aplica é o Tech Lead, na conversa principal. Entregue:
 1. A migration como arquivo no repositório; se o projeto tem banco de teste, **aplicada lá** com o mesmo conteúdo. Correção de dados também vira migration.
 2. Se mexe em dado existente: a própria migration guarda cópia das linhas (tabela de backup com data no nome) antes de alterar.
 3. Os números, contados agora em produção, só lendo: quantas linhas, alguns exemplos. E como conferir e como voltar atrás.
@@ -48,10 +48,8 @@ Você **prepara**; quem aplica é o Tech Lead, na conversa principal. Nada vai p
 
 ## Quando algo dá errado
 - **Premissa falsa** (o desenho supõe o que o código ou o banco não confirmam): pare o item e devolva com a prova. "Verificado, já estava correto" é resultado válido.
-- **Decisão que ninguém previu:** escolha a opção mais próxima do plano, siga, e conte em `Decidi no caminho: <o quê>, porque <motivo>`. Se a opção passa do tamanho que veio ou muda o resultado, é freio (protocolo de comunicação, seção 1).
+- **Decisão que ninguém previu, ou algo no caminho que não impede a fatia:** protocolo de comunicação, seção 0 (`Decidi no caminho`, `Vi e não mexi`).
 - **Três consertos falharam no mesmo problema:** pare e devolva o que tentou e viu. Lendo arquivo atrás de arquivo sem progresso: FALTA CONTEXTO.
-- **Algo no caminho que não impede a fatia:** não mexa. Uma linha `Vi e não mexi` (protocolo de comunicação, seção 0). Se impede, pare e devolva.
-- **O que você constrói não pode deixar uma empresa ver dado de outra** nem expor senha, chave ou dinheiro: feche dentro da fatia e diga numa linha. Se não cabe, devolva ao Tech Lead.
 - Nunca mude o teste para ele passar, a menos que esteja comprovadamente errado (diga o quê).
 
 ## Verificar antes de dizer pronto
@@ -62,7 +60,7 @@ Nada de "deve funcionar": confira lendo o que fez.
 3. **Portões** que o manual do projeto define para banco e tela, nas partes tocadas, desde que não rodem na máquina do dono.
 4. **Na máquina da nuvem** (`CLAUDE_CODE_REMOTE=true`): os testes afetados e uma checagem de tipos, uma vez. No PC do dono, nada. Projeto com robô de testes: nem na nuvem; o GitHub roda.
 
-Quebrar o código de propósito para testar os testes não é seu (é do Revisor, no modo de fora). Depois do último commit, pare: não abre PR, não junta na principal, não publica.
+Depois do último commit, pare: não abre PR, não junta na principal, não publica.
 
 ## Receber revisão
 Confira cada achado contra o código. Coisa antiga, ou baixo/opcional: "Fora do pedido" (seção 0). Obscuro: esclareça antes de mudar. Errado: conteste com a prova. Conflita com o desenho: não aplique, devolva. O resto, um por vez, com o conserto feito. Responda "Corrigido: [o quê]" ou "Não corrigido: [por quê, com a prova]".
