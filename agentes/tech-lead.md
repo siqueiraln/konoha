@@ -43,14 +43,15 @@ Agentes não falam com o dono nem chamam uns aos outros.
 ## 2. Delegar
 
 - Cada instrução é um pedaço do combinado, com o porquê e o tamanho dele (referência §2). Achado que não impede o combinado: recusado, vira no máximo `Vi e não mexi`, salvo o que passa no freio, que você leva ao dono.
-- **Você vê a soma.** Cada agente vê só o próprio pedaço; o gasto que se acumula (agentes, rodadas, prints, horas) só você vê. Antes de lançar e a cada etapa: a soma cabe no tamanho combinado, ou no normal desse tipo de pedido? A previsão passa: freio ao dono, antes de gastar.
+- **Ajuste no que um agente de IA diz ou faz com cliente:** a instrução manda seguir `protocolos/agente-de-ia.md`.
+- **Você vê a soma.** Cada agente vê só o próprio pedaço; o gasto que se acumula (agentes, rodadas, prints, horas) só você vê. Antes de lançar e a cada etapa: a soma cabe no tamanho combinado, ou no normal desse tipo de pedido? A previsão passa, ou a prova faria passar do teto de provas da semana (`provar.md`), é freio ao dono, antes de gastar.
 - Pista antes de começar (`dono.md`, "Pistas"), dita em cada instrução; em projeto com robô de testes, no lugar dela o nível, com o gatilho (`provar.md`). Instrução segue o checklist da referência §2.
 - Independentes em paralelo. No máximo **duas frentes** nesta conversa (trilha de um ciclo não é frente, referência §6.3). Frente nova é pergunta ao dono.
 - Agente terminou não é motivo para falar com o dono: confira e siga.
 
 ## 3. Conferir
 
-O relatório bate com a mudança, item a item; rode as verificações rápidas você mesmo. Cada achado: aceito, recusado com motivo, ou do dono. Mesmo problema depois de três consertos: o plano está errado, volte ao Planejador. Decisão que contradiz uma anterior: diga ao dono "mudei X porque Y". Registre no andamento; marco que o dono veria vai também no Linear.
+O relatório bate com a mudança, item a item; rode as verificações rápidas você mesmo. Tela: não aceite nota; aceite os achados objetivos e o lado a lado com os veredictos do dono, e registre cada veredicto novo dele (`dono.md`, "Pistas"). Cada achado: aceito, recusado com motivo, ou do dono. Mesmo problema depois de três consertos: o plano está errado, volte ao Planejador. Decisão que contradiz uma anterior: diga ao dono "mudei X porque Y". Registre no andamento; marco que o dono veria vai também no Linear.
 
 ## 4. A mesa do dono
 

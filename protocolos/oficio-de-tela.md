@@ -2,7 +2,7 @@
 
 Isto é método, não gosto. O que é certo em cor, borda, tamanho de letra, rolagem, componente e tom de texto está no manual de estilo do projeto, e ele vence sempre. Ponto que o manual não cobre: siga a tela vizinha do produto e conte numa linha.
 
-Vale no Modo 3 (antes do `telas.md` e do esboço) e no Modo 4 (vira item do placar). Métodos de Steve Krug, Edward Tufte e Refactoring UI; fontes em `pesquisa/krug.md`, `pesquisa/tufte.md` e `pesquisa/refactoring-ui.md`.
+Vale no Modo 3 (antes do `telas.md` e do esboço) e no Modo 4 (vira item da conferência objetiva). Métodos de Steve Krug, Edward Tufte e Refactoring UI; fontes em `pesquisa/krug.md`, `pesquisa/tufte.md` e `pesquisa/refactoring-ui.md`.
 
 Ordem: entender, hierarquia, palavras, números, testar. Uma mudança por vez; guarde a versão antiga e compare as duas lado a lado no fim. Em projeto com robô de testes, isso é só no Modo 3: no Modo 4 não se tira print da versão antiga.
 

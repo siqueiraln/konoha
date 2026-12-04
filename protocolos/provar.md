@@ -13,6 +13,8 @@ Lido pelo Implementador e pelo Revisor. Em projeto com robô de testes, também 
 
 Ao terminar: `Testado: <o quê> — <passou/falhou>`.
 
+**Teto de provas da semana.** O número está no arquivo do jeito do dono. Prova que faria passar dele é freio (`comunicacao.md`, seção 1), dito antes de rodar. Quem mede é o Tech Lead, antes de lançar prova grande: `python ~/.claude/empresa-agentes/ferramentas/uso-da-semana.py --teto <o número>` (estimativa; mostra só números).
+
 ## Na máquina do dono: nada roda
 
 O computador do dono não roda teste, checagem de tipos nem navegador automático (Playwright). **Uma exceção, por tarefa, no fim:** o Tech Lead monta o site uma vez, liga o servidor, faz a conferência ao vivo no navegador do app e desliga o servidor. Construtor, Revisor e Designer não montam o site no PC. A checagem automática do GitHub no PR confere o que ela confere. **Na máquina da nuvem** (variável `CLAUDE_CODE_REMOTE=true`): os testes que a mudança afeta e uma checagem de tipos, uma vez por entrega; nunca a bateria inteira.
@@ -43,7 +45,7 @@ O nível sai dos arquivos da mudança (`git diff --name-status origin/<principal
 |---|---|---|
 | **N1** | Todo arquivo em `docs/**`, `*.md`, `CONTEXT.md` ou `.claude/**`; ou `git diff -w --ignore-blank-lines` do código sai vazio. | O robô roda o que já roda. Nenhum agente confere. O Tech Lead junta. |
 | **N2** | Código do app (`src/**`, `public/**`, estilos, `tailwind.config.*`) e nenhum gatilho de N3 a N5. | O robô roda os testes ligados aos arquivos mudados. A abertura na prévia (abaixo). |
-| **N3** | O combinado ("O que você vai ver no fim") cria tela, aba, painel ou janela que não existe hoje; ou o diff **acrescenta** (status `A`) arquivo de rota ou página (`src/pages/*.tsx`, `src/app/**/page.tsx`). | N2, mais o Designer no Modo 4, uma rodada: 2 prints (1440×900 e 360×740) por aba e estado, nota 9+ e vale a pior. O Tech Lead olha os prints antes de aceitar a nota. |
+| **N3** | O combinado ("O que você vai ver no fim") cria tela, aba, painel ou janela que não existe hoje; ou o diff **acrescenta** (status `A`) arquivo de rota ou página (`src/pages/*.tsx`, `src/app/**/page.tsx`). | N2, mais o Designer no Modo 4, uma rodada: 2 prints (1440×900 e 360×740) por aba e estado, o que quebra, o que fere o manual e o padrão, e o lado a lado com os veredictos do dono, sem nota (`ux-ui-designer.md`, Modo 4). O Tech Lead olha os prints antes de aceitar. |
 | **N4** | O diff toca `supabase/migrations/**`, `supabase/functions/**` ou outra pasta de código que roda no servidor; ou a instrução traz roteiro de n8n. | N2, ou N3 se há tela nova. A migration passa antes pelo banco de teste do projeto. Na abertura, o Tech Lead confere a linha que a ação gravou, no banco para onde a prévia aponta, uma vez. O Revisor no modo leitura, uma chamada. |
 | **N5** | (a) Migration com `create policy`, `alter policy`, `drop policy`, `row level security`, `security definer`, `grant ` ou `revoke `; (b) diff com `at time zone`, `timezone`, `America/Sao_Paulo`, `toZonedTime`, `formatInTimeZone` ou `date_trunc`; (c) o plano (sem plano, o combinado) cria ou muda regra de valor, cobrança ou limite, de quem pode o quê entre empresas, ou de conta com data e hora; (d) migration com `delete from`, `truncate`, `drop table` ou `drop column` (só liga a parte de segurança do Revisor, sem teste escrito). | N4, mais um teste escrito por regra de (a) a (c), pelo Implementador, que passa a rodar no robô a cada mudança. O Revisor, na mesma chamada, lê também `revisar-seguranca.md` e `revisar-de-fora.md`, só lendo. |
 
