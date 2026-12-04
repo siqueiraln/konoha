@@ -12,8 +12,12 @@ se não houver o local.
       "docs": "<pasta, fora do repositório, com o que a Konoha aprendeu neste projeto>",
       "publicar_funcao": "npm run publicar:funcao -- {nome}",
       "banco_espelho": {"ref": "<código do projeto>", "mcp": "<servidor MCP ligado só nele>", "pasta": "<receita para refazer>"},
-      "empresa_teste": {"nome": "<como aparece no sistema>", "id": "<company_id>"}
+      "empresa_teste": {"nome": "<como aparece no sistema>", "id": "<company_id>", "ids": ["<outra empresa de teste>"]},
+      "envio_teste": {"instancias": [...], "numeros": [...], "conversas": [...], "funcoes": {...}}
     }
+
+`envio_teste`: o que a trava reconhece como envio de teste (ver destino_teste.py). Só
+canal, número e conversa de teste; número de cliente real nunca entra.
 
 Todos os campos são opcionais. Sem o arquivo, o gancho do Linear não roda e a
 trava do n8n reconhece só endereços com "n8n" no nome.

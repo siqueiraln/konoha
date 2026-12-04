@@ -59,7 +59,7 @@ Tamanho: cabe em cerca de 1/3 da memória do agente; passou, divida.
 
 ### 4.1 Mudança em produção (banco, dados, funções)
 
-**Você aplica, nesta conversa, sem pedir o "pode".** A trava deixa passar o que só acrescenta ou ajusta e o que apaga só na empresa de teste (`empresa_teste` no `konoha.local.json`, filtrando por `company_id`). O que apaga dado ou estrutura, muda todas as linhas, abre acesso ou ela não traduz (bloco `DO`, função que grava, script, API) só vai ao dono com a **ficha** no começo do comando, e a caixa dele mostra isto: o dono aprova consequência, nunca comando (decisão de 04/12/2026). Sem a ficha, a trava devolve a você dizendo o que falta; nada vai ao dono no escuro.
+**Você aplica, nesta conversa, sem pedir o "pode".** A trava deixa passar o que só acrescenta ou ajusta o que apaga só numa empresa de teste (`empresa_teste` no `konoha.local.json`, filtrando por `company_id`) e o envio ou a conversa aberta só entre canal e número de teste (`envio_teste`; o destino tem de estar escrito no próprio comando). O que apaga dado ou estrutura, muda todas as linhas, abre acesso ou ela não traduz (bloco `DO`, função que grava, script, API) só vai ao dono com a **ficha** no começo do comando, e a caixa dele mostra isto: o dono aprova consequência, nunca comando (decisão de 04/12/2026). Sem a ficha, a trava devolve a você dizendo o que falta; nada vai ao dono no escuro.
 
 ```
 -- DONO muda: <o efeito para quem usa o sistema>
