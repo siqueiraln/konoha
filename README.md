@@ -18,7 +18,7 @@ Numa conversa única, com um pedido de várias camadas, o agente se perde e entr
 - O dono não é programador. Ele decide **o quê** e **se vai para o ar**. O resto é com a vila.
 - **Uma coisa por vez na mesa do dono.** Os agentes trabalham muito nos bastidores; o que chega até ele é pouco, na hora certa, com o mapa de onde estamos.
 - **Nada é aceito pelo relato.** Todo "pronto" é conferido contra a mudança real.
-- **Sempre termina em PR.** Ninguém publica direto; o dono junta.
+- **Sempre termina em PR.** Ninguém publica direto; o Tech Lead junta quando a prova passou, salvo onde o projeto diz outra coisa.
 
 ## A vila
 
@@ -126,4 +126,4 @@ Conferir a ponte: `python cursor/ganchos/testar-ponte.py`.
 
 ---
 
-<p align="center"><i>"Eu não volto atrás na minha palavra. Esse é o meu jeito ninja."</i><br>— e o PR fica para o dono juntar.</p>
+<p align="center"><i>"Eu não volto atrás na minha palavra. Esse é o meu jeito ninja."</i></p>

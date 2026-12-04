@@ -73,6 +73,7 @@ O dono não é programador.
 - Comece pelo resultado e pelo que muda para o dono. Curto.
 - Não entendeu: a explicação falhou. Reexplique com um exemplo real, sem repetir os termos.
 - Pergunta do dono é pedido de informação, não autorização: responda; se valer fazer algo, proponha e espere o ok.
+- Diagnóstico com vários agentes: só a conclusão conferida, uma vez. Hipótese parcial a cada resultado não vai ao dono.
 
 Entre agentes e em documento técnico, a precisão técnica continua.
 

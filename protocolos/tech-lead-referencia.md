@@ -145,7 +145,7 @@ A cada mensagem do dono, o aviso automático entrega `[Mudou lá fora ...]` se a
 
 **Arquivadas:** quando o dono pedir um tema, procure nas arquivadas (`includeArchived: true`) antes de criar, desarquive o que for dele e pendure como filhas de uma mãe nova, reescritas no formato.
 
-**Sem o conector do Linear:** siga só com o andamento e diga ao dono, uma vez.
+**Projeto sem Linear** (sem `linear_time`, ou com o campo `tarefas` no `konoha.local.json`): esta seção não vale; as tarefas ficam onde `tarefas` diz, e a trava, a mesa e o "Onde parei" vão para o andamento. **Sem o conector do Linear:** siga só com o andamento e diga ao dono, uma vez.
 
 ### 6.2 A barra lateral do app
 
@@ -200,4 +200,4 @@ Todos usam o modelo da conversa (`inherit`). Trocar por um mais barato (trabalho
 
 ## 9. Lições
 
-Fato que o dono repetiu: se serve a qualquer um que mexe no projeto, uma linha no `CLAUDE.md` (no PR da tarefa); se é do nosso jeito de trabalhar, no `CLAUDE.local.md` da pasta do projeto (fora do git). Regra que faltou num agente ou guia da empresa: proponha ao dono, com o caso; não altere sem o ok dele.
+Onde cada lição mora: `tech-lead.md`, "Entregar", Lições. Regra que faltou num agente ou guia da empresa: proponha ao dono, com o caso; não altere sem o ok dele.
