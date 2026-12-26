@@ -27,6 +27,8 @@ Entrega (gancho do Claude Code; o Codex aceita o mesmo formato onde tem o evento
   chega a ele).
 - PostToolUse: o comando ou a resposta casa com um `Sinal:` (o erro conhecido, por exemplo a
   prévia mandando para o login da Vercel) -> o costume entra logo depois daquele resultado.
+- PostToolUseFailure: o mesmo, quando a ferramenta falha (o Claude Code não dispara o PostToolUse
+  nesse caso): o `Sinal:` é procurado no comando e no texto do erro.
 Cada costume chega uma vez por conversa (e por subagente). No máximo 3 por vez.
 O texto é fato ("já se fez assim"), nunca ordem de sistema. Nada é gravado fora da pasta
 temporária (o registro do que já foi entregue). Qualquer erro vira silêncio.
@@ -260,6 +262,13 @@ def entregar(entrada: dict) -> str:
         visto = _texto(entrada.get("tool_input"))[:20000] + "\n" + _texto(entrada.get("tool_response"))[:20000]
         achados = escolher(costumes, visto, "sinal", entregues)
         momento = "Entregue depois deste resultado"
+    elif evento == "PostToolUseFailure":
+        # O erro é texto com quebras de linha; a resposta do PostToolUse costuma vir em JSON, numa linha só.
+        # Vai nas duas formas, para o mesmo `Sinal:` casar nos dois eventos.
+        erro = _texto(entrada.get("error") or "")[:20000]
+        visto = _texto(entrada.get("tool_input"))[:20000] + "\n" + erro + "\n" + json.dumps(erro, ensure_ascii=False)
+        achados = escolher(costumes, visto, "sinal", entregues)
+        momento = "Entregue depois desta falha"
     else:
         return ""
     texto = montar(achados, momento)
